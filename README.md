@@ -22,16 +22,12 @@ The model implements hierarchical Valence-Arousal (VA) prediction with skip conn
 ```
 .
 ├── DimABSAModel.py              # Model architecture
-├── run_task2&3_trainer_multilingual.py  # Main training script
+├── run_task2&3_trainer_multilingual.py  
+|--- tasA_main_code_file.py # Main training script
 ├── DataProcess.py               # Data preprocessing utilities
 ├── Utils.py                     # Helper functions
 ├── requirements.txt             # Python dependencies
-├── train_english_only.sh        # English models training script
-├── train_all_track_a.sh         # All Track A models training
-├── train_track_a_gpu0.sh        # GPU 0 specific training
-├── monitor_training.sh          # Training monitoring script
-├── setup_and_train.sh           # Setup and training automation
-└── docs/                        # Documentation files
+
 ```
 
 ## Quick Start
