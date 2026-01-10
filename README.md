@@ -168,17 +168,4 @@ After training, predictions are saved to:
 }
 ```
 
-## Training Tips
-
-1. **Memory Management**: If you encounter OOM errors, reduce `batch_size` to 2 or 1
-2. **GPU Availability**: The training scripts check GPU availability automatically
-3. **English Focus**: Use `train_english_only.sh` for faster training on English datasets
-4. **Monitoring**: Use `monitor_training.sh` to track progress without interrupting training
-
-## Dependencies
-
-- Python >= 3.8
-- PyTorch >= 1.9.0
-- Transformers >= 4.20.0
-- NumPy >= 1.21.0
 
