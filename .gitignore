@@ -20,9 +20,9 @@ model/*.pth
 model/*.bin
 model/*.pt
 
-# Data files (should not be in repo)
-data/*.jsonl
-data/*.json
+# Data files - allowing dataset folder in repo
+# data/*.jsonl
+# data/*.json
 
 # Output files (generated during training/inference)
 tasks/subtask_2/*.jsonl
