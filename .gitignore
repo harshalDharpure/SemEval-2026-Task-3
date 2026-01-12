@@ -1,1 +1,57 @@
 *.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+log/
+logs/
+
+# Model files (too large for git)
+model/
+models/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.pb
+
+# Data files (if large)
+data/
+*.csv
+*.tsv
+*.json.gz
+
+# Predictions
+predictions/
+*.pred
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# OS
+.DS_Store
+Thumbs.db

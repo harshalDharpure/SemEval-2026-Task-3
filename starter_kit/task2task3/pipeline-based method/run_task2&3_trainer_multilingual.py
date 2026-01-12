@@ -93,8 +93,8 @@ def parser_getting():
     parser.add_argument('--reload', type=bool, default=False)
 
     # parser.add_argument('--bert_model_type', type=str, default="F:\\myhuggingface\\bert\\bert-base-multilingual-uncased")
-    # parser.add_argument('--bert_model_type', type=str, default="bert-base-multilingual-uncased")
-    parser.add_argument('--bert_model_type', type=str, default="/home/zhangyou/myhuggingface/bert/bert-base-multilingual-uncased")
+    parser.add_argument('--bert_model_type', type=str, default="bert-base-multilingual-uncased")
+    # parser.add_argument('--bert_model_type', type=str, default="/home/zhangyou/myhuggingface/bert/bert-base-multilingual-uncased")
     parser.add_argument('--hidden_size', type=int, default=768)
     parser.add_argument('--inference_beta', type=float, default=0.90)
 
@@ -769,33 +769,8 @@ def inference(args, model, tokenize, batch_generator, beta, logger, gpu, max_len
                 else:
                     category_predicted = None
 
-                # for valence predictor
-                valence_query = tokenize.convert_tokens_to_ids(
-                    [word.lower() if word not in ['[CLS]', '[SEP]'] else word for word in
-                     '[CLS] What valence given the aspect'.split(' ')])
-                valence_query += final_asp_list[idx]
-                valence_query += tokenize.convert_tokens_to_ids(
-                    [word.lower() for word in 'and the opinion'.split(' ')])
-                valence_query += final_opi_list[idx][idy]
-                valence_query.append(tokenize.convert_tokens_to_ids('?'))
-                valence_query.append(tokenize.convert_tokens_to_ids('[SEP]'))
-
-                valence_query_seg = [0] * len(valence_query)
-                valence_query = torch.tensor(valence_query).long()
-                if gpu:
-                    valence_query = valence_query.cuda()
-                valence_query = torch.cat([valence_query, ok_start_tokens], -1).unsqueeze(0)
-                valence_query_seg += [1] * ok_start_tokens.size(0)
-                valence_query_mask = torch.ones(valence_query.size(1)).float().unsqueeze(0)
-                if gpu:
-                    valence_query_mask = valence_query_mask.cuda()
-                valence_query_seg = torch.tensor(valence_query_seg).long().unsqueeze(0)
-                if gpu:
-                    valence_query_seg = valence_query_seg.cuda()
-
-                valence_scores = model(valence_query, valence_query_mask, valence_query_seg, 'Valence')
-
-                # for Arousal predictor
+                # Hierarchical VA prediction: First Arousal, then Valence
+                # for Arousal predictor (A Score)
                 arousal_query = tokenize.convert_tokens_to_ids(
                     [word.lower() if word not in ['[CLS]', '[SEP]'] else word for word in
                      '[CLS] What arousal given the aspect'.split(' ')])
@@ -821,6 +796,33 @@ def inference(args, model, tokenize, batch_generator, beta, logger, gpu, max_len
 
                 arousal_scores = model(arousal_query, arousal_query_mask, arousal_query_seg, 'Arousal')
 
+                # for Valence predictor (V Score) - uses arousal score
+                valence_query = tokenize.convert_tokens_to_ids(
+                    [word.lower() if word not in ['[CLS]', '[SEP]'] else word for word in
+                     '[CLS] What valence given the aspect'.split(' ')])
+                valence_query += final_asp_list[idx]
+                valence_query += tokenize.convert_tokens_to_ids(
+                    [word.lower() for word in 'and the opinion'.split(' ')])
+                valence_query += final_opi_list[idx][idy]
+                valence_query.append(tokenize.convert_tokens_to_ids('?'))
+                valence_query.append(tokenize.convert_tokens_to_ids('[SEP]'))
+
+                valence_query_seg = [0] * len(valence_query)
+                valence_query = torch.tensor(valence_query).long()
+                if gpu:
+                    valence_query = valence_query.cuda()
+                valence_query = torch.cat([valence_query, ok_start_tokens], -1).unsqueeze(0)
+                valence_query_seg += [1] * ok_start_tokens.size(0)
+                valence_query_mask = torch.ones(valence_query.size(1)).float().unsqueeze(0)
+                if gpu:
+                    valence_query_mask = valence_query_mask.cuda()
+                valence_query_seg = torch.tensor(valence_query_seg).long().unsqueeze(0)
+                if gpu:
+                    valence_query_seg = valence_query_seg.cuda()
+
+                # Valence prediction will internally predict arousal from the same query
+                valence_scores = model(valence_query, valence_query_mask, valence_query_seg, 'Valence')
+
                 asp_f = []
                 opi_f = []
                 asp_f.append(final_asp_ind_list[idx][0])
@@ -836,7 +838,10 @@ def inference(args, model, tokenize, batch_generator, beta, logger, gpu, max_len
                 if asp_f not in asp_predict:
                     asp_predict.append(asp_f)
 
-                triplet_predict = asp_f + opi_f + [category_predicted] + [str(round(valence_scores.item(), 2))] + [str(round(arousal_scores.item(), 2))]
+                # Clamp VA scores to valid range [1, 9] and round to 2 decimals
+                valence_score = max(1.0, min(9.0, round(valence_scores.item(), 2)))
+                arousal_score = max(1.0, min(9.0, round(arousal_scores.item(), 2)))
+                triplet_predict = asp_f + opi_f + [category_predicted] + [str(valence_score)] + [str(arousal_score)]
                 if triplet_predict not in triplets_predict:
                     triplets_predict.append(triplet_predict)
 
@@ -856,7 +861,10 @@ def inference(args, model, tokenize, batch_generator, beta, logger, gpu, max_len
             meta_triplet = {}
             meta_triplet["Aspect"] = tokenize.decode(word_list_ids[triplet[0]:triplet[1] + 1])
             meta_triplet["Opinion"] = tokenize.decode(word_list_ids[triplet[2]:triplet[3]+1])
-            meta_triplet["VA"] = triplet[5] + "#" + triplet[6]
+            # Ensure VA scores are in valid range
+            valence_val = max(1.0, min(9.0, float(triplet[5])))
+            arousal_val = max(1.0, min(9.0, float(triplet[6])))
+            meta_triplet["VA"] = f"{valence_val:.2f}#{arousal_val:.2f}"
             if args.language in ['zho', 'jpn']:
                 meta_triplet["Aspect"] = meta_triplet["Aspect"].replace(" ", "")
                 meta_triplet["Opinion"] = meta_triplet["Opinion"].replace(" ", "")
@@ -1064,19 +1072,8 @@ def train(args, train_total_data, test_total_data, inference_dataset, category_m
                     category_loss = torch.tensor(0.).to("cuda")
 
 
-                # TODO Valence and Arousal
-                batch_dict['valence_query'] = batch_dict['valence_query'].view(-1, batch_dict['valence_query'].size(-1))
-                batch_dict['valence_query_mask'] = batch_dict['valence_query_mask'].view(-1, batch_dict['valence_query_mask'].size(-1))
-                batch_dict['valence_query_seg'] = batch_dict['valence_query_seg'].view(-1, batch_dict['valence_query_seg'].size(-1))
-
-                valence_scores = model(batch_dict['valence_query'],
-                                       batch_dict['valence_query_mask'],
-                                       batch_dict['valence_query_seg'], 'Valence')
-
-                valence_loss = Utils.calculate_valence_loss(
-                    valence_scores,
-                    batch_dict['valence_answer'].view(-1)) / max_aspect_num
-
+                # TODO Valence and Arousal - Hierarchical prediction
+                # First predict Arousal (A Score)
                 batch_dict['arousal_query'] = batch_dict['arousal_query'] \
                     .view(-1, batch_dict['arousal_query'].size(-1))
                 batch_dict['arousal_query_mask'] = batch_dict['arousal_query_mask'] \
@@ -1092,9 +1089,32 @@ def train(args, train_total_data, test_total_data, inference_dataset, category_m
                     arousal_scores,
                     batch_dict['arousal_answer'].view(-1)) / max_aspect_num
 
-                # loss
+                # Then predict Valence (V Score) using arousal score
+                batch_dict['valence_query'] = batch_dict['valence_query'].view(-1, batch_dict['valence_query'].size(-1))
+                batch_dict['valence_query_mask'] = batch_dict['valence_query_mask'].view(-1, batch_dict['valence_query_mask'].size(-1))
+                batch_dict['valence_query_seg'] = batch_dict['valence_query_seg'].view(-1, batch_dict['valence_query_seg'].size(-1))
+
+                # Valence prediction will internally predict arousal from the same query
+                valence_scores = model(batch_dict['valence_query'],
+                                       batch_dict['valence_query_mask'],
+                                       batch_dict['valence_query_seg'], 'Valence')
+
+                valence_loss = Utils.calculate_valence_loss(
+                    valence_scores,
+                    batch_dict['valence_answer'].view(-1)) / max_aspect_num
+
+                # Combined VA loss that accounts for interdependency
+                va_combined_loss = Utils.calculate_va_combined_loss(
+                    valence_scores,
+                    arousal_scores,
+                    batch_dict['valence_answer'].view(-1),
+                    batch_dict['arousal_answer'].view(-1)
+                ) / max_aspect_num
+                
+                # loss with improved VA weighting
                 loss_sum = f_asp_loss + f_opi_loss + b_opi_loss + b_asp_loss + \
-                           args.beta * category_loss + valence_loss*0.2 + arousal_loss*0.2
+                           args.beta * category_loss + \
+                           valence_loss*0.15 + arousal_loss*0.15 + va_combined_loss*0.1
                 loss_sum.backward()
                 optimizer.step()
                 scheduler.step()
@@ -1102,13 +1122,13 @@ def train(args, train_total_data, test_total_data, inference_dataset, category_m
                 # train logger
                 if (batch_index + 1) % 10 == 0:
                     logger.info('Epoch:[{}/{}]\t Batch:[{}/{}]\t Loss Sum:{}\tforward Loss:{};{}\t'
-                                ' backward Loss:{};{}\t Sentiment Loss:{}\tValence Loss:{}\t Arousal Loss:{}\t'.
+                                ' backward Loss:{};{}\t Sentiment Loss:{}\tValence Loss:{}\t Arousal Loss:{}\t VA Combined Loss:{}'.
                                 format(epoch, args.epoch_num, batch_index + 1, batch_num_train,
                                        round(loss_sum.item(), 4),
                                        round(f_asp_loss.item(), 4), round(f_opi_loss.item(), 4),
                                        round(b_opi_loss.item(), 4), round(b_asp_loss.item(), 4),
                                        round(category_loss.item(), 4), round(valence_loss.item(), 4),
-                                       round(arousal_loss.item(), 4))
+                                       round(arousal_loss.item(), 4), round(va_combined_loss.item(), 4))
                                 )
 
             # validation

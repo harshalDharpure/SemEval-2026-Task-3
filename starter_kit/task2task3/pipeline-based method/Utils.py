@@ -233,13 +233,36 @@ def calculate_category_loss(pred_category, gold_category):
 
 
 def calculate_valence_loss(pred_valence, gold_valence):
-    # return F.cross_entropy(pred_valence, gold_valence.long(), reduction='sum', ignore_index=-1)
+    # Clamp predictions to valid range [1, 9]
+    pred_valence = torch.clamp(pred_valence, min=1.0, max=9.0)
     return F.mse_loss(pred_valence, gold_valence.float(), reduction='sum')
 
 
 def calculate_arousal_loss(pred_arousal, gold_arousal):
-    # return F.cross_entropy(pred_arousal, gold_arousal.long(), reduction='sum', ignore_index=-1)
+    # Clamp predictions to valid range [1, 9]
+    pred_arousal = torch.clamp(pred_arousal, min=1.0, max=9.0)
     return F.mse_loss(pred_arousal, gold_arousal.float(), reduction='sum')
+
+
+def calculate_va_combined_loss(pred_valence, pred_arousal, gold_valence, gold_arousal):
+    """
+    Combined VA loss that considers the Euclidean distance in VA space.
+    This accounts for the interdependency between Valence and Arousal.
+    """
+    # Clamp predictions to valid range [1, 9]
+    pred_valence = torch.clamp(pred_valence, min=1.0, max=9.0)
+    pred_arousal = torch.clamp(pred_arousal, min=1.0, max=9.0)
+    
+    # Calculate Euclidean distance in VA space
+    va_distance = torch.sqrt((pred_valence - gold_valence.float())**2 + 
+                             (pred_arousal - gold_arousal.float())**2)
+    
+    # Normalize by maximum possible distance (8*sqrt(2) = ~11.31)
+    max_distance = 8.0 * math.sqrt(2)
+    normalized_distance = va_distance / max_distance
+    
+    # Use MSE on normalized distance
+    return F.mse_loss(normalized_distance, torch.zeros_like(normalized_distance), reduction='sum')
 
 
 def get_logger(filename, verbosity=1, name=None):
