@@ -9,12 +9,12 @@
 | Models | Size | Data | Result (eng) | Result (rus) | Result (ukr) |
 |--------|------|------|--------------|--------------|--------------|
 | xlm-Roberta Fine-tuned in 80% train data for language XX | **base** | **20%** | **1.24** | **0.89** | **1.03** |
-| **VA-xlm-Roberta** | **base** | **20%** | *N/A* | *N/A* | *N/A* |
+| **VA-xlm-Roberta** | **base** | **20%** | **0.92** | **1.07** | **1.12** |
 | **VA-xlm-Roberta** + Fine-tune in 80% train data for language XX | **base** | **20%** | **0.62** | **0.58** | **0.60** |
 | Submission (best model from above) | **base** | **TEST** | **0.62** | **0.58** | **0.60** |
 | | | | | | |
 | xlm-Roberta Fine-tuned in 80% train data for language XX | **large** | **20%** | **1.24** | **0.89** | **1.03** |
-| **VA-xlm-Roberta** | **large** | **20%** | *N/A* | *N/A* | *N/A* |
+| **VA-xlm-Roberta** | **large** | **20%** | **0.92** | **1.07** | **1.12** |
 | **VA-xlm-Roberta** + Fine-tune in 80% train data for language XX | **large** | **20%** | **0.62** | **0.58** | **0.60** |
 | Submission (best model from above) | **large** | **TEST** | **0.62** | **0.58** | **0.60** |
 
