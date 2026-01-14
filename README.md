@@ -1,6 +1,6 @@
 # SemEval-2026 Task 3: Dimensional Aspect-Based Sentiment Analysis (DimABSA)
 
-This repository contains the implementation for **Task 2 (DimASTE)** and **Task 3 (DimASQP)** of the SemEval-2026 Track A competition.
+This repository contains the implementation for **Task 1 (DimASR)**, **Task 2 (DimASTE)** and **Task 3 (DimASQP)** of the SemEval-2026 Track A competition.
 
 ## Overview
 
@@ -17,18 +17,66 @@ The model implements hierarchical Valence-Arousal (VA) prediction with skip conn
 - **Multilingual Support**: Works with English, Chinese, and Japanese
 - **Optimized for GPU**: Includes memory-efficient training scripts
 
-## Project Structure
+## Project Structure (Top-Level)
 
 ```
 .
-├── DimABSAModel.py              # Model architecture
-├── run_task2&3_trainer_multilingual.py  
-|--- tasA_main_code_file.py # Main training script
-├── DataProcess.py               # Data preprocessing utilities
-├── Utils.py                     # Helper functions
+├── starter_kit/
+│   ├── task1/                   # Subtask 1: DimASR (Dimensional Aspect Sentiment Regression)
+│   │   ├── README.md           # Detailed Task 1 documentation
+│   │   ├── SYSTEM_DESCRIPTION.md  # Full system explanation (for research/meetings)
+│   │   ├── data/               # 80/20 split data (train_80, test_20)
+│   │   ├── pretraining/        # Multilingual VA pretraining
+│   │   ├── finetuning/         # Language/domain-specific fine-tuning
+│   │   ├── experiments/        # All experiment outputs (JSON/CSV/JSONL)
+│   │   └── ensemble/           # Ensemble experiments (Exp1 + Exp3)
+│   └── task2task3/             # Subtasks 2 & 3 (DimASTE, DimASQP)
+│       ├── pipeline_method/    # Pipeline-based method for Track A
+│       └── LLM-based method/   # LLM-based approach (if used)
+├── DataProcess.py               # Legacy preprocessing utilities (Task 2/3)
+├── Utils.py                     # Legacy helper functions (Task 2/3)
 ├── requirements.txt             # Python dependencies
 
 ```
+
+---
+
+## Quick Start – Task 1 (DimASR) Main Pipeline
+
+If you want to **reproduce the main DimASR results** from our experiments:
+
+```bash
+cd starter_kit/task1
+
+# (Optional) create & activate virtualenv
+python3 -m venv venv
+source venv/bin/activate
+pip install -r ../../requirements.txt
+
+# 1) Split official training data into 80% train / 20% test
+python3 data/split_dataset.py \
+  --input_dir ../../task-dataset/track_a/subtask_1 \
+  --output_dir data \
+  --languages eng rus ukr \
+  --test_size 0.2 \
+  --seed 42
+
+# 2) Run pretraining + fine-tuning experiments (Exp1, Exp2, Exp3)
+python3 run_all_experiments.py \
+  --experiments all \
+  --languages eng rus ukr \
+  --domains restaurant
+```
+
+Key outputs:
+- Metrics & configs: `starter_kit/task1/experiments/`
+- Best models (local only, not in git): under experiment subfolders and `pretraining/models/`, `finetuning/models/`
+- System explanation for research/meetings: `starter_kit/task1/SYSTEM_DESCRIPTION.md`
+
+For a deep dive into the Task 1 architecture, training pipeline, datasets, and experiments, see:
+- `starter_kit/task1/README.md`
+- `starter_kit/task1/SYSTEM_DESCRIPTION.md`
+
 
 ## Quick Start
 
