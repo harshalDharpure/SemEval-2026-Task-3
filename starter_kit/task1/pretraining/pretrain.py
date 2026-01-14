@@ -14,7 +14,9 @@ from torch.utils.data import Dataset, DataLoader
 from transformers import AutoModel, AutoTokenizer, AutoConfig
 from tqdm import tqdm
 import numpy as np
+import csv
 from sklearn.metrics import mean_squared_error
+from datetime import datetime
 
 # Configuration
 class CFG:
@@ -132,20 +134,52 @@ def load_jsonl(file_path):
     return data
 
 def process_data(jsonl_data):
-    """Process JSONL data into training format"""
+    """Process JSONL data into training format - handles both Aspect_VA and Quadruplet formats"""
     processed = []
     for record in jsonl_data:
         text = record['Text']
-        for aspect_va in record.get('Aspect_VA', []):
-            aspect = aspect_va['Aspect']
-            va_str = aspect_va['VA']
-            valence, arousal = map(float, va_str.split('#'))
-            processed.append({
-                'Text': text,
-                'Aspect': aspect,
-                'Valence': valence,
-                'Arousal': arousal
-            })
+        
+        # Handle Aspect_VA format (Task 1)
+        if 'Aspect_VA' in record:
+            for aspect_va in record.get('Aspect_VA', []):
+                aspect = aspect_va['Aspect']
+                va_str = aspect_va['VA']
+                valence, arousal = map(float, va_str.split('#'))
+                processed.append({
+                    'Text': text,
+                    'Aspect': aspect,
+                    'Valence': valence,
+                    'Arousal': arousal
+                })
+        
+        # Handle Quadruplet format (Task 3) - extract Aspect and VA
+        elif 'Quadruplet' in record:
+            for quad in record.get('Quadruplet', []):
+                aspect = quad.get('Aspect', 'NULL')
+                if aspect != 'NULL':  # Skip NULL aspects
+                    va_str = quad['VA']
+                    valence, arousal = map(float, va_str.split('#'))
+                    processed.append({
+                        'Text': text,
+                        'Aspect': aspect,
+                        'Valence': valence,
+                        'Arousal': arousal
+                    })
+        
+        # Handle Triplet format (Task 2) - extract Aspect and VA
+        elif 'Triplet' in record:
+            for triplet in record.get('Triplet', []):
+                aspect = triplet.get('Aspect', 'NULL')
+                if aspect != 'NULL':  # Skip NULL aspects
+                    va_str = triplet['VA']
+                    valence, arousal = map(float, va_str.split('#'))
+                    processed.append({
+                        'Text': text,
+                        'Aspect': aspect,
+                        'Valence': valence,
+                        'Arousal': arousal
+                    })
+    
     return processed
 
 def train_epoch(model, dataloader, criterion, optimizer, device):
@@ -260,6 +294,47 @@ def main():
     train_loader = DataLoader(train_dataset, batch_size=CFG.batch_size, shuffle=True)
     val_loader = DataLoader(val_dataset, batch_size=CFG.batch_size, shuffle=False)
     
+    # Create results directory
+    results_dir = os.path.join(args.output_dir, 'results')
+    os.makedirs(results_dir, exist_ok=True)
+    
+    # Initialize results storage files
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    results_json = os.path.join(results_dir, f'pretraining_results_{timestamp}.json')
+    results_csv = os.path.join(results_dir, f'pretraining_metrics_{timestamp}.csv')
+    results_log = os.path.join(results_dir, f'pretraining_log_{timestamp}.txt')
+    config_file = os.path.join(results_dir, f'training_config_{timestamp}.json')
+    
+    # Save training configuration
+    config = {
+        'model_name': CFG.model_name,
+        'max_len': CFG.max_len,
+        'batch_size': CFG.batch_size,
+        'epochs': CFG.epochs,
+        'learning_rate': CFG.lr,
+        'dropout': CFG.dropout,
+        'fc_dropout': CFG.fc_dropout,
+        'languages': args.languages,
+        'domains': args.domains,
+        'total_samples': len(all_data),
+        'train_samples': len(train_data),
+        'val_samples': len(val_data),
+        'start_time': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    }
+    with open(config_file, 'w', encoding='utf-8') as f:
+        json.dump(config, f, indent=2, ensure_ascii=False)
+    
+    # Initialize CSV file
+    with open(results_csv, 'w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['Epoch', 'Train_Loss', 'Val_Loss', 'Val_RMSE', 'Is_Best', 'Timestamp'])
+    
+    # Initialize results dictionary
+    training_results = {
+        'config': config,
+        'epochs_data': []
+    }
+    
     # Training setup
     criterion = nn.MSELoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=CFG.lr)
@@ -267,20 +342,69 @@ def main():
     # Training loop
     best_rmse = float('inf')
     print("\nStarting pretraining...")
+    print(f"Results will be saved to: {results_dir}")
     
-    for epoch in range(CFG.epochs):
-        print(f"\nEpoch {epoch+1}/{CFG.epochs}")
-        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
-        val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
+    # Open log file
+    with open(results_log, 'w', encoding='utf-8') as log_file:
+        log_file.write(f"Pretraining Log - Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        log_file.write(f"{'='*60}\n")
+        log_file.write(f"Model: {CFG.model_name}\n")
+        log_file.write(f"Languages: {', '.join(args.languages)}\n")
+        log_file.write(f"Total samples: {len(all_data)}\n")
+        log_file.write(f"{'='*60}\n\n")
         
-        print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f}")
-        
-        # Save best model
-        if val_rmse < best_rmse:
-            best_rmse = val_rmse
-            best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
-            torch.save(model.state_dict(), best_model_path)
-            print(f"✅ Saved best model (RMSE: {best_rmse:.4f})")
+        for epoch in range(CFG.epochs):
+            epoch_start = datetime.now()
+            print(f"\nEpoch {epoch+1}/{CFG.epochs}")
+            log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
+            
+            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
+            val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
+            
+            epoch_time = (datetime.now() - epoch_start).total_seconds()
+            print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f} (Time: {epoch_time:.2f}s)")
+            log_file.write(f"  Train Loss: {train_loss:.4f}\n")
+            log_file.write(f"  Val Loss: {val_loss:.4f}\n")
+            log_file.write(f"  Val RMSE: {val_rmse:.4f}\n")
+            log_file.write(f"  Time: {epoch_time:.2f}s\n")
+            
+            # Prepare epoch result
+            epoch_result = {
+                'epoch': epoch + 1,
+                'train_loss': float(train_loss),
+                'val_loss': float(val_loss),
+                'val_rmse': float(val_rmse),
+                'is_best': False,
+                'timestamp': epoch_start.strftime('%Y-%m-%d %H:%M:%S'),
+                'epoch_time_seconds': epoch_time
+            }
+            
+            # Save best model
+            if val_rmse < best_rmse:
+                best_rmse = val_rmse
+                epoch_result['is_best'] = True
+                best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
+                torch.save(model.state_dict(), best_model_path)
+                print(f"✅ Saved best model (RMSE: {best_rmse:.4f})")
+                log_file.write(f"  ✅ Best model saved (RMSE: {best_rmse:.4f})\n")
+            
+            # Add to results
+            training_results['epochs_data'].append(epoch_result)
+            
+            # Append to CSV
+            with open(results_csv, 'a', newline='', encoding='utf-8') as f:
+                writer = csv.writer(f)
+                writer.writerow([
+                    epoch + 1, train_loss, val_loss, val_rmse,
+                    'Yes' if epoch_result['is_best'] else 'No',
+                    epoch_start.strftime('%Y-%m-%d %H:%M:%S')
+                ])
+            
+            # Save JSON after each epoch
+            training_results['best_rmse'] = float(best_rmse)
+            training_results['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            with open(results_json, 'w', encoding='utf-8') as f:
+                json.dump(training_results, f, indent=2, ensure_ascii=False)
     
     # Save final model
     final_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_final.pth")
@@ -290,9 +414,30 @@ def main():
     tokenizer.save_pretrained(args.output_dir)
     model.config.save_pretrained(args.output_dir)
     
+    # Final summary
+    training_results['training_completed'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    training_results['final_best_rmse'] = float(best_rmse)
+    training_results['best_epoch'] = max([ep['epoch'] for ep in training_results['epochs_data'] if ep['is_best']], default=0)
+    training_results['total_epochs_trained'] = len(training_results['epochs_data'])
+    
+    with open(results_json, 'w', encoding='utf-8') as f:
+        json.dump(training_results, f, indent=2, ensure_ascii=False)
+    
+    with open(results_log, 'a', encoding='utf-8') as log_file:
+        log_file.write(f"\n{'='*60}\n")
+        log_file.write(f"Training Completed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        log_file.write(f"Best RMSE: {best_rmse:.4f} at epoch {training_results['best_epoch']}\n")
+        log_file.write(f"Total epochs: {len(training_results['epochs_data'])}\n")
+        log_file.write(f"{'='*60}\n")
+    
     print(f"\n✅ Pretraining completed!")
     print(f"Best RMSE: {best_rmse:.4f}")
     print(f"Models saved to: {args.output_dir}")
+    print(f"\nResults saved to separate files:")
+    print(f"  - JSON: {results_json}")
+    print(f"  - CSV: {results_csv}")
+    print(f"  - Log: {results_log}")
+    print(f"  - Config: {config_file}")
 
 if __name__ == "__main__":
     main()

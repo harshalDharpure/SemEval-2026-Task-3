@@ -1,0 +1,9 @@
+Fine-tuning Log - Started: 2026-01-14 10:44:30
+============================================================
+Language: eng, Domain: restaurant
+Pretrained model: /home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/pretraining/models
+Train samples: 1991, Val samples: 222
+============================================================
+
+
+Epoch 1/5 - 2026-01-14 10:44:30

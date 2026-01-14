@@ -1,0 +1,55 @@
+{
+  "config": {
+    "model_name": "va_roberta_rus_restaurant",
+    "pretrained_model": "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/pretraining/models",
+    "language": "rus",
+    "domain": "restaurant",
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 1.5e-05,
+    "max_len": 192,
+    "dropout": 0.1,
+    "fc_dropout": 0.3,
+    "early_stopping_patience": 3,
+    "train_samples": 1810,
+    "val_samples": 202,
+    "test_samples": 475,
+    "start_time": "2026-01-14 10:52:53"
+  },
+  "epochs_data": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1955494773111597,
+      "val_loss": 0.6768649658736061,
+      "val_rmse": 0.5801262318641521,
+      "is_best": true,
+      "timestamp": "2026-01-14 10:52:53",
+      "epoch_time_seconds": 25.349451
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.9662557630152102,
+      "val_loss": 0.7277960271264116,
+      "val_rmse": 0.6061014677509415,
+      "is_best": false,
+      "timestamp": "2026-01-14 10:53:20",
+      "epoch_time_seconds": 24.513714
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9231057820664863,
+      "val_loss": 0.833223858592557,
+      "val_rmse": 0.6453464229748191,
+      "is_best": false,
+      "timestamp": "2026-01-14 10:53:44",
+      "epoch_time_seconds": 24.469049
+    }
+  ],
+  "best_rmse": 0.5801262318641521,
+  "last_updated": "2026-01-14 10:54:09",
+  "training_completed": "2026-01-14 10:54:33",
+  "final_best_rmse": 0.5801262318641521,
+  "best_epoch": 1,
+  "total_epochs_trained": 3,
+  "early_stopped": true
+}

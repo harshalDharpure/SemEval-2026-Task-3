@@ -1,0 +1,19 @@
+{
+  "strategy": "weighted_avg",
+  "model_files": [
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp1_direct_finetune/rus_restaurant/results/predictions_rus_restaurant_20260114_120930.jsonl",
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp3_va_finetuned/rus_restaurant/results/predictions_rus_restaurant_20260114_120810.jsonl"
+  ],
+  "model_names": [
+    "Exp1 (Base Model)",
+    "Exp3 (VA Pretrained + Fine-tuned, Base)"
+  ],
+  "weights": [
+    0.3,
+    0.7
+  ],
+  "model_performances": null,
+  "timestamp": "2026-01-14 14:54:58",
+  "num_models": 2,
+  "num_records": 248
+}

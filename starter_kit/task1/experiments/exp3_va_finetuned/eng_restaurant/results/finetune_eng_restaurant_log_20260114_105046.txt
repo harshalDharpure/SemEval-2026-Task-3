@@ -1,0 +1,43 @@
+Fine-tuning Log - Started: 2026-01-14 10:50:46
+============================================================
+Language: eng, Domain: restaurant
+Pretrained model: /home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/pretraining/models
+Train samples: 1991, Val samples: 222
+============================================================
+
+
+Epoch 1/5 - 2026-01-14 10:50:46
+  Train Loss: 1.3891
+  Val Loss: 0.7820
+  Val RMSE: 0.6250
+  Time: 27.74s
+  ✅ Best model saved (RMSE: 0.6250)
+
+Epoch 2/5 - 2026-01-14 10:51:16
+  Train Loss: 1.2193
+  Val Loss: 0.8198
+  Val RMSE: 0.6394
+  Time: 26.93s
+  Patience counter: 1/3
+
+Epoch 3/5 - 2026-01-14 10:51:43
+  Train Loss: 1.1287
+  Val Loss: 0.9953
+  Val RMSE: 0.7056
+  Time: 26.66s
+  Patience counter: 2/3
+
+Epoch 4/5 - 2026-01-14 10:52:09
+  Train Loss: 0.9865
+  Val Loss: 0.9330
+  Val RMSE: 0.6827
+  Time: 26.73s
+  Patience counter: 3/3
+  ⚠️  Early stopping triggered
+
+============================================================
+Training Completed: 2026-01-14 10:52:36
+Best RMSE: 0.6250 at epoch 1
+Total epochs: 3
+Early stopped: True
+============================================================

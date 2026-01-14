@@ -1,0 +1,49 @@
+Fine-tuning Log - Started: 2026-01-14 00:28:28
+============================================================
+Language: ukr, Domain: restaurant
+Pretrained model: NONE
+Train samples: 1810, Val samples: 202
+============================================================
+
+
+Epoch 1/5 - 2026-01-14 00:28:28
+  Train Loss: 6.3908
+  Val Loss: 2.9200
+  Val RMSE: 1.2005
+  Time: 70.52s
+  ✅ Best model saved (RMSE: 1.2005)
+
+Epoch 2/5 - 2026-01-14 00:29:41
+  Train Loss: 3.9413
+  Val Loss: 2.4894
+  Val RMSE: 1.0895
+  Time: 69.17s
+  ✅ Best model saved (RMSE: 1.0895)
+
+Epoch 3/5 - 2026-01-14 00:30:53
+  Train Loss: 3.0604
+  Val Loss: 2.8058
+  Val RMSE: 1.1720
+  Time: 69.67s
+  Patience counter: 1/3
+
+Epoch 4/5 - 2026-01-14 00:32:03
+  Train Loss: 2.5934
+  Val Loss: 2.1804
+  Val RMSE: 1.0307
+  Time: 69.07s
+  ✅ Best model saved (RMSE: 1.0307)
+
+Epoch 5/5 - 2026-01-14 00:33:16
+  Train Loss: 2.6400
+  Val Loss: 2.6707
+  Val RMSE: 1.1532
+  Time: 68.66s
+  Patience counter: 1/3
+
+============================================================
+Training Completed: 2026-01-14 00:34:24
+Best RMSE: 1.0307 at epoch 4
+Total epochs: 5
+Early stopped: False
+============================================================

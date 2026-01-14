@@ -1,0 +1,17 @@
+{
+  "model_name": "va_roberta_rus_restaurant",
+  "pretrained_model": "NONE",
+  "language": "rus",
+  "domain": "restaurant",
+  "epochs": 5,
+  "batch_size": 4,
+  "learning_rate": 1.5e-05,
+  "max_len": 192,
+  "dropout": 0.1,
+  "fc_dropout": 0.3,
+  "early_stopping_patience": 3,
+  "train_samples": 1810,
+  "val_samples": 202,
+  "test_samples": 475,
+  "start_time": "2026-01-14 00:22:10"
+}

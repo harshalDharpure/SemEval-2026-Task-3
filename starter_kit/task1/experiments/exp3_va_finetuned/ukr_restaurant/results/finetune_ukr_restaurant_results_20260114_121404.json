@@ -1,0 +1,73 @@
+{
+  "config": {
+    "model_name": "va_roberta_ukr_restaurant",
+    "pretrained_model": "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/pretraining/models",
+    "language": "ukr",
+    "domain": "restaurant",
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 1.5e-05,
+    "max_len": 192,
+    "dropout": 0.1,
+    "fc_dropout": 0.3,
+    "early_stopping_patience": 3,
+    "train_samples": 1810,
+    "val_samples": 202,
+    "test_samples": 475,
+    "start_time": "2026-01-14 12:14:04"
+  },
+  "epochs_data": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2242342011620666,
+      "val_loss": 1.1416055165669496,
+      "val_rmse": 0.7570619698933618,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:14:04",
+      "epoch_time_seconds": 86.648847
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0806269099643953,
+      "val_loss": 0.7601814465779885,
+      "val_rmse": 0.6182708804102444,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:15:33",
+      "epoch_time_seconds": 80.324295
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0373963289637176,
+      "val_loss": 0.7215767026897154,
+      "val_rmse": 0.6001501203968775,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:16:57",
+      "epoch_time_seconds": 85.659454
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8514221641862103,
+      "val_loss": 1.090432834994121,
+      "val_rmse": 0.7412814073083418,
+      "is_best": false,
+      "timestamp": "2026-01-14 12:18:26",
+      "epoch_time_seconds": 85.844729
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.7802881522404306,
+      "val_loss": 1.1561740322732459,
+      "val_rmse": 0.7559592109056715,
+      "is_best": false,
+      "timestamp": "2026-01-14 12:19:51",
+      "epoch_time_seconds": 87.320623
+    }
+  ],
+  "best_rmse": 0.6001501203968775,
+  "last_updated": "2026-01-14 12:21:19",
+  "training_completed": "2026-01-14 12:21:19",
+  "final_best_rmse": 0.6001501203968775,
+  "best_epoch": 3,
+  "total_epochs_trained": 5,
+  "early_stopped": false
+}

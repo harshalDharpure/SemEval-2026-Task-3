@@ -1,0 +1,73 @@
+{
+  "config": {
+    "model_name": "va_roberta_ukr_restaurant",
+    "pretrained_model": "NONE",
+    "language": "ukr",
+    "domain": "restaurant",
+    "epochs": 5,
+    "batch_size": 4,
+    "learning_rate": 1.5e-05,
+    "max_len": 192,
+    "dropout": 0.1,
+    "fc_dropout": 0.3,
+    "early_stopping_patience": 3,
+    "train_samples": 1810,
+    "val_samples": 202,
+    "test_samples": 475,
+    "start_time": "2026-01-14 12:16:53"
+  },
+  "epochs_data": [
+    {
+      "epoch": 1,
+      "train_loss": 6.390760224715501,
+      "val_loss": 2.9199855117236866,
+      "val_rmse": 1.2005208644911418,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:16:53",
+      "epoch_time_seconds": 85.16582
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.941275662275866,
+      "val_loss": 2.489352404779079,
+      "val_rmse": 1.0894550642696454,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:18:22",
+      "epoch_time_seconds": 83.982691
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.060390420833697,
+      "val_loss": 2.8057529859098733,
+      "val_rmse": 1.1720180050161748,
+      "is_best": false,
+      "timestamp": "2026-01-14 12:19:49",
+      "epoch_time_seconds": 85.178213
+    },
+    {
+      "epoch": 4,
+      "train_loss": 2.593392302066285,
+      "val_loss": 2.1804177345452356,
+      "val_rmse": 1.030676366423129,
+      "is_best": true,
+      "timestamp": "2026-01-14 12:21:14",
+      "epoch_time_seconds": 60.243513
+    },
+    {
+      "epoch": 5,
+      "train_loss": 2.639986200969477,
+      "val_loss": 2.670702129018073,
+      "val_rmse": 1.153229632610578,
+      "is_best": false,
+      "timestamp": "2026-01-14 12:22:17",
+      "epoch_time_seconds": 57.391752
+    }
+  ],
+  "best_rmse": 1.030676366423129,
+  "last_updated": "2026-01-14 12:23:15",
+  "training_completed": "2026-01-14 12:23:15",
+  "final_best_rmse": 1.030676366423129,
+  "best_epoch": 4,
+  "total_epochs_trained": 5,
+  "early_stopped": false
+}

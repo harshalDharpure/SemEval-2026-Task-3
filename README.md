@@ -141,10 +141,54 @@ BERT Embeddings
 
 ## Output Files
 
-After training, predictions are saved to:
+After training, the following files are generated:
 
+### Predictions
 - **Task 2**: `tasks/subtask_2/pred_[lang]_[domain].jsonl`
 - **Task 3**: `tasks/subtask_3/pred_[lang]_[domain].jsonl`
+
+### Training Results (JSON)
+Training results are automatically saved to JSON files after each epoch for easy monitoring:
+
+- **Task 2 & 3**: `results/[model_name]_training_results.json`
+  - Contains per-epoch metrics (losses, validation F1, precision, recall)
+  - Includes best model information and training summary
+  - Updated after each epoch for real-time progress tracking
+  - **Note**: Training validation uses categorical F1 for monitoring. For official evaluation, use the evaluation script below.
+
+- **Task 1**: `results/finetune_[lang]_[domain]_results.json`
+  - Contains per-epoch metrics (train loss, validation loss, RMSE)
+  - Includes best model information and training summary
+
+## Evaluation
+
+### Official Evaluation Scripts
+
+For **official SemEval 2026 Task 3 evaluation**, use the provided evaluation scripts:
+
+- **Subtask 1 (DimASR)**: Uses RMSE for VA prediction
+  ```bash
+  python evaluation_script/metrics_subtask_1_2_3.py \
+    --pred_data_path predictions.jsonl \
+    --gold_data_path gold.jsonl \
+    --task 1
+  ```
+
+- **Subtasks 2 & 3 (DimASTE & DimASQP)**: Uses **Continuous F1 (cF1)** as specified in the competition
+  ```bash
+  python evaluation_script/metrics_subtask_1_2_3.py \
+    --pred_data_path predictions.jsonl \
+    --gold_data_path gold.jsonl \
+    --task 2  # or --task 3
+  ```
+
+The continuous F1 metric accounts for VA prediction error:
+- **cTP** = 1 - dist(VA_pred, VA_gold) / D_max where D_max = √128
+- **cPrecision** = cTP_total / (TP_cat + FP_cat)
+- **cRecall** = cTP_total / (TP_cat + FN_cat)
+- **cF1** = 2 × cPrecision × cRecall / (cPrecision + cRecall)
+
+**Important**: The training script's validation uses categorical F1 for monitoring. Always use the official evaluation script for final metrics that match the competition requirements.
 
 **Example Output Format:**
 

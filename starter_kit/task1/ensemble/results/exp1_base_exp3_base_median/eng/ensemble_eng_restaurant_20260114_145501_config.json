@@ -1,0 +1,16 @@
+{
+  "strategy": "median",
+  "model_files": [
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp1_direct_finetune/eng_restaurant/results/predictions_eng_restaurant_20260114_120129.jsonl",
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp3_va_finetuned/eng_restaurant/results/predictions_eng_restaurant_20260114_120137.jsonl"
+  ],
+  "model_names": [
+    "Exp1 (Base Model)",
+    "Exp3 (VA Pretrained + Fine-tuned, Base)"
+  ],
+  "weights": null,
+  "model_performances": null,
+  "timestamp": "2026-01-14 14:55:01",
+  "num_models": 2,
+  "num_records": 457
+}

@@ -1,0 +1,16 @@
+{
+  "strategy": "equal_avg",
+  "model_files": [
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp1_direct_finetune/ukr_restaurant/results/predictions_ukr_restaurant_20260114_121653.jsonl",
+    "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/experiments/exp3_va_finetuned/ukr_restaurant/results/predictions_ukr_restaurant_20260114_121404.jsonl"
+  ],
+  "model_names": [
+    "Exp1 (Base Model)",
+    "Exp3 (VA Pretrained + Fine-tuned, Base)"
+  ],
+  "weights": null,
+  "model_performances": null,
+  "timestamp": "2026-01-14 14:54:55",
+  "num_models": 2,
+  "num_records": 248
+}

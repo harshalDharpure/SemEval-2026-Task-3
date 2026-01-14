@@ -1,0 +1,17 @@
+{
+  "model_name": "va_roberta_eng_restaurant",
+  "pretrained_model": "/home/vaneet_2221cs15/sent/sentiment/sentasab/DimABSA2026/starter_kit/task1/pretraining/models",
+  "language": "eng",
+  "domain": "restaurant",
+  "epochs": 5,
+  "batch_size": 4,
+  "learning_rate": 1.5e-05,
+  "max_len": 192,
+  "dropout": 0.1,
+  "fc_dropout": 0.3,
+  "early_stopping_patience": 3,
+  "train_samples": 1991,
+  "val_samples": 222,
+  "test_samples": 566,
+  "start_time": "2026-01-14 10:50:46"
+}

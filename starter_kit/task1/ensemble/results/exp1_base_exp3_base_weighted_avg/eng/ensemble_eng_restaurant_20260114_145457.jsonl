@@ -1,0 +1,457 @@
+{"ID": "rest16_quad_dev_100", "Text": "best drumsticks over rice and sour spicy soup in town !", "Aspect_VA": [{"Aspect": "drumsticks over rice", "VA": "7.33#7.61"}, {"Aspect": "sour spicy soup", "VA": "7.15#7.45"}]}
+{"ID": "rest16_quad_dev_101", "Text": "for those that go once and do n ' t enjoy it , all i can say is that they just do n ' t get it .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_110", "Text": "the food here was mediocre at best .", "Aspect_VA": [{"Aspect": "food", "VA": "5.19#5.36"}]}
+{"ID": "rest16_quad_dev_112", "Text": "will comeback for sure , wish they have it here in la . .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_119", "Text": "i think the pizza is so overrated and was under cooked .", "Aspect_VA": [{"Aspect": "pizza", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_dev_121", "Text": "the service was quick and friendly .", "Aspect_VA": [{"Aspect": "service", "VA": "6.45#6.89"}]}
+{"ID": "rest16_quad_dev_125", "Text": "just go to yamato and order the red dragon roll .", "Aspect_VA": [{"Aspect": "yamato", "VA": "5.78#6.10"}, {"Aspect": "red dragon roll", "VA": "5.81#6.18"}]}
+{"ID": "rest16_quad_dev_129", "Text": "save your money and your time and go somewhere else .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_135", "Text": "the food was ok and fair nothing to go crazy .", "Aspect_VA": [{"Aspect": "food", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_dev_136", "Text": "impressed . . .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_14", "Text": "i had a huge group for my birthday and we were well taken care of .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_164", "Text": "a word to the wise : you ca n ' t dine here and disturb the maitre - d ' s sense of ` ` table turnover ' ' , as whacked as it is , or else .", "Aspect_VA": [{"Aspect": "maitre - d", "VA": "3.81#6.48"}]}
+{"ID": "rest16_quad_dev_169", "Text": "the bread was stale , the salad was overpriced and empty .", "Aspect_VA": [{"Aspect": "bread", "VA": "3.59#6.58"}, {"Aspect": "salad", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_dev_19", "Text": "i am bringing my whole family back next time .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_24", "Text": "please take my advice , go and try this place .", "Aspect_VA": [{"Aspect": "place", "VA": "6.47#6.73"}]}
+{"ID": "rest16_quad_dev_26", "Text": "but they do .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_30", "Text": "this place is always very crowded and popular .", "Aspect_VA": [{"Aspect": "place", "VA": "6.43#6.87"}]}
+{"ID": "rest16_quad_dev_45", "Text": "i have lived in japan for 7 years and the taste of the food and the feel of the restaurant is like being back in japan .", "Aspect_VA": [{"Aspect": "food", "VA": "6.55#6.80"}, {"Aspect": "feel", "VA": "6.64#6.88"}]}
+{"ID": "rest16_quad_dev_49", "Text": "fantastic !", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_50", "Text": "but the staff was so horrible to us .", "Aspect_VA": [{"Aspect": "staff", "VA": "3.08#7.51"}]}
+{"ID": "rest16_quad_dev_52", "Text": "just awsome .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_57", "Text": "lloovve this place .", "Aspect_VA": [{"Aspect": "place", "VA": "6.66#7.06"}]}
+{"ID": "rest16_quad_dev_66", "Text": "i would highly recommend this place !", "Aspect_VA": [{"Aspect": "place", "VA": "7.27#7.48"}]}
+{"ID": "rest16_quad_dev_68", "Text": "friendly staff that actually lets you enjoy your meal and the company you ' re with .", "Aspect_VA": [{"Aspect": "staff", "VA": "6.82#7.01"}]}
+{"ID": "rest16_quad_dev_70", "Text": "a great choice at any cost and a great deal .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_71", "Text": "thalia is a beautiful restaurant with beautiful people serving you , but the food does n ' t quite match up .", "Aspect_VA": [{"Aspect": "people", "VA": "6.98#7.26"}, {"Aspect": "food", "VA": "4.66#5.87"}, {"Aspect": "thalia", "VA": "6.77#7.03"}]}
+{"ID": "rest16_quad_dev_74", "Text": "the big complaint : no toasting available .", "Aspect_VA": []}
+{"ID": "rest16_quad_dev_85", "Text": "excellent spot for holiday get togethers with co - workers or friends that you have n ' t seen in a while .", "Aspect_VA": [{"Aspect": "spot", "VA": "7.30#7.53"}]}
+{"ID": "rest16_quad_dev_97", "Text": "would n ' t recomend it for dinner !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_105", "Text": "– great financial district mexican spot .", "Aspect_VA": [{"Aspect": "mexican spot", "VA": "7.07#7.24"}]}
+{"ID": "rest16_quad_test_111", "Text": "my best friend had the chicken shawarma and she still raves about it being the best anywhere !", "Aspect_VA": [{"Aspect": "chicken shawarma", "VA": "7.69#7.95"}]}
+{"ID": "rest16_quad_test_112", "Text": "the staff are friendly and the decor was ethic and colorful .", "Aspect_VA": [{"Aspect": "staff", "VA": "6.83#6.99"}, {"Aspect": "decor", "VA": "6.42#6.87"}]}
+{"ID": "rest16_quad_test_119", "Text": "also , they serve the best hummus in america , with a drizzle of fragrant olive oil ( which , i believe is the traditional way ) !", "Aspect_VA": [{"Aspect": "hummus", "VA": "6.40#6.84"}]}
+{"ID": "rest16_quad_test_120", "Text": "the only drawback is the crowded seating and the slow service .", "Aspect_VA": [{"Aspect": "seating", "VA": "4.29#5.94"}, {"Aspect": "service", "VA": "4.19#6.02"}]}
+{"ID": "rest16_quad_test_126", "Text": "we ordered a selection of the small plates , and the shoe string onions , goat cheese pizza , grilled asparagus and fried brie with fruit were all very good .", "Aspect_VA": [{"Aspect": "shoe string onions", "VA": "6.84#7.04"}, {"Aspect": "goat cheese pizza", "VA": "6.80#7.01"}, {"Aspect": "grilled asparagus", "VA": "6.83#7.06"}, {"Aspect": "fried brie with fruit", "VA": "6.89#7.07"}]}
+{"ID": "rest16_quad_test_127", "Text": "seattle ' s best winelist", "Aspect_VA": [{"Aspect": "winelist", "VA": "7.37#7.61"}]}
+{"ID": "rest16_quad_test_128", "Text": "– ray ' s ( suprisingly ) has the city ' s best & most diverse wine list .", "Aspect_VA": [{"Aspect": "diverse wine", "VA": "7.34#7.61"}]}
+{"ID": "rest16_quad_test_129", "Text": "the sommelier is fantastic , down - to - earth , & extremely knowlegable .", "Aspect_VA": [{"Aspect": "sommelier", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_test_133", "Text": "– it is sad to see a place that was once ` ` the ' ' place to meet and eat for bfast or lunch , now be the place that is a big ` ` dont bother . ' '", "Aspect_VA": [{"Aspect": "place", "VA": "5.68#6.32"}]}
+{"ID": "rest16_quad_test_136", "Text": "this establishment really made a marked decline after ( and this is recurring story ) the airing of food televisions ` ` diners , drive - ins , and dives ' ' hosted by guy fieri , in which schooner or later was subject of .", "Aspect_VA": [{"Aspect": "establishment", "VA": "4.04#6.14"}]}
+{"ID": "rest16_quad_test_137", "Text": "open & cool place with the best pizza and coffee", "Aspect_VA": [{"Aspect": "place", "VA": "7.07#7.25"}, {"Aspect": "pizza", "VA": "7.30#7.51"}, {"Aspect": "coffee", "VA": "7.31#7.52"}]}
+{"ID": "rest16_quad_test_14", "Text": "nice ambience , but highly overrated place .", "Aspect_VA": [{"Aspect": "ambience", "VA": "6.05#6.39"}, {"Aspect": "place", "VA": "5.15#6.22"}]}
+{"ID": "rest16_quad_test_15", "Text": "worst service i ever had", "Aspect_VA": [{"Aspect": "service", "VA": "3.18#7.63"}]}
+{"ID": "rest16_quad_test_151", "Text": "what else can you say nice people amazing food wow", "Aspect_VA": [{"Aspect": "food", "VA": "7.23#7.41"}, {"Aspect": "people", "VA": "6.72#6.95"}]}
+{"ID": "rest16_quad_test_154", "Text": "the best place for a leisure sunday breakfast amidst yachts , then take a stroll through the nearby farmer ' s market .", "Aspect_VA": [{"Aspect": "place", "VA": "7.22#7.42"}]}
+{"ID": "rest16_quad_test_162", "Text": "i ca n ' t saybenough good things about this restaurant , and i ca n ' t wait for my next several visits .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "6.66#6.92"}]}
+{"ID": "rest16_quad_test_172", "Text": "love the enchiladas and chicken soup - and be sure to check out their specials .", "Aspect_VA": [{"Aspect": "enchiladas", "VA": "7.17#7.35"}, {"Aspect": "chicken soup", "VA": "7.11#7.32"}, {"Aspect": "specials", "VA": "6.91#7.13"}]}
+{"ID": "rest16_quad_test_18", "Text": "i complained to the manager , but he was not even apologetic .", "Aspect_VA": [{"Aspect": "manager", "VA": "3.99#6.61"}]}
+{"ID": "rest16_quad_test_180", "Text": "the caesar salad i ordered had so much lemon i could n ' t eat it .", "Aspect_VA": [{"Aspect": "caesar salad", "VA": "4.44#6.50"}]}
+{"ID": "rest16_quad_test_181", "Text": "great food , better margaritas !", "Aspect_VA": [{"Aspect": "food", "VA": "7.07#7.36"}, {"Aspect": "margaritas", "VA": "6.81#7.11"}]}
+{"ID": "rest16_quad_test_183", "Text": "it gets really busy , so get there on the early side so you can grab a seat , if you do have to wait , its not bad because the service is quick !", "Aspect_VA": [{"Aspect": "service", "VA": "6.68#6.94"}]}
+{"ID": "rest16_quad_test_184", "Text": "check out the art on the walls , very colorful !", "Aspect_VA": [{"Aspect": "art on the walls", "VA": "7.20#7.35"}]}
+{"ID": "rest16_quad_test_190", "Text": "fresh ingrediants and super tasty .", "Aspect_VA": [{"Aspect": "ingrediants", "VA": "7.10#7.31"}]}
+{"ID": "rest16_quad_test_191", "Text": "best food , phenominal service", "Aspect_VA": [{"Aspect": "food", "VA": "7.31#7.59"}, {"Aspect": "service", "VA": "7.26#7.54"}]}
+{"ID": "rest16_quad_test_196", "Text": "if i want to stand in line on sunday for an hour to get average brunch food , then i would put murphy ' s at the top of the list .", "Aspect_VA": [{"Aspect": "brunch food", "VA": "5.29#5.59"}]}
+{"ID": "rest16_quad_test_197", "Text": "the regular menu here is slightly above average that is not worth the snotty attitude that you receive .", "Aspect_VA": [{"Aspect": "regular menu", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_test_198", "Text": "your a sushi fan , you love expertly cut fish , great sake , a killer soho location , and of course : salmon , tuna , fluke , yellow tail , cod , mackeral , jellyfish , sea urchin , shrimp , lobster , sea bream , trout , milk fish , blue fin tuna , eel , crab , sardine , monk fish , roe , scallop , oysters , and a varity of toro .", "Aspect_VA": [{"Aspect": "sushi", "VA": "6.71#7.09"}, {"Aspect": "fish", "VA": "6.93#7.30"}, {"Aspect": "sake", "VA": "7.07#7.39"}, {"Aspect": "soho location", "VA": "7.07#7.33"}, {"Aspect": "salmon", "VA": "6.63#7.06"}, {"Aspect": "tuna", "VA": "6.58#6.98"}, {"Aspect": "fluke", "VA": "6.60#6.98"}, {"Aspect": "yellow tail", "VA": "6.55#6.92"}, {"Aspect": "cod", "VA": "6.56#6.97"}, {"Aspect": "mackeral", "VA": "6.57#6.94"}, {"Aspect": "jellyfish", "VA": "6.74#7.07"}, {"Aspect": "sea urchin", "VA": "6.60#6.96"}, {"Aspect": "shrimp", "VA": "6.61#6.99"}, {"Aspect": "lobster", "VA": "6.56#6.94"}, {"Aspect": "sea bream", "VA": "6.61#6.94"}, {"Aspect": "trout", "VA": "6.53#6.93"}, {"Aspect": "milk fish", "VA": "6.90#7.23"}, {"Aspect": "blue fin tuna", "VA": "6.60#6.95"}, {"Aspect": "eel", "VA": "6.58#6.98"}, {"Aspect": "crab", "VA": "6.54#6.95"}, {"Aspect": "sardine", "VA": "6.60#6.98"}, {"Aspect": "monk fish", "VA": "6.77#7.10"}, {"Aspect": "roe", "VA": "6.54#6.93"}, {"Aspect": "scallop", "VA": "6.58#6.96"}, {"Aspect": "oysters", "VA": "6.50#6.89"}, {"Aspect": "toro", "VA": "5.90#6.44"}]}
+{"ID": "rest16_quad_test_213", "Text": "seabass on lobster risotto was the best .", "Aspect_VA": [{"Aspect": "seabass on lobster risotto", "VA": "7.54#7.73"}]}
+{"ID": "rest16_quad_test_22", "Text": "the wine list is wonderful and the food reminds me of my recent trip to italy .", "Aspect_VA": [{"Aspect": "wine list", "VA": "7.51#7.67"}, {"Aspect": "food", "VA": "7.10#7.28"}]}
+{"ID": "rest16_quad_test_232", "Text": "it ' s a great little place with tons of potential to be a neighborhood joint if the service were n ' t so impersonal and corporate - like .", "Aspect_VA": [{"Aspect": "place", "VA": "6.58#6.91"}, {"Aspect": "service", "VA": "4.30#6.22"}]}
+{"ID": "rest16_quad_test_236", "Text": "their crab eggs benedict is addicting .", "Aspect_VA": [{"Aspect": "crab eggs benedict", "VA": "7.56#7.80"}]}
+{"ID": "rest16_quad_test_238", "Text": "best chinese food i have tasted in a long time", "Aspect_VA": [{"Aspect": "chinese food", "VA": "7.43#7.65"}]}
+{"ID": "rest16_quad_test_239", "Text": "the ambiance of the restaurant was nice and good for fine dinning .", "Aspect_VA": [{"Aspect": "ambiance", "VA": "6.42#6.86"}]}
+{"ID": "rest16_quad_test_240", "Text": "the staff was very nice and courteous and obviously chinese .", "Aspect_VA": [{"Aspect": "staff", "VA": "6.43#6.88"}]}
+{"ID": "rest16_quad_test_244", "Text": "i would normally not finish the brocolli when i order these kinds of food but for the first time , every piece was as eventful as the first one . . . the scallops and prawns was so fresh and nicely cooked .", "Aspect_VA": [{"Aspect": "brocolli", "VA": "5.35#6.26"}, {"Aspect": "scallops", "VA": "6.39#6.84"}, {"Aspect": "prawns", "VA": "6.39#6.84"}]}
+{"ID": "rest16_quad_test_250", "Text": "another plus is the open feel of the restaurant with glass walls on all sides .", "Aspect_VA": [{"Aspect": "feel", "VA": "6.08#6.30"}]}
+{"ID": "rest16_quad_test_252", "Text": "as usual the omikase did n ' t disappoint in freshness , although it scored low on creativity and selection .", "Aspect_VA": [{"Aspect": "omikase", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_test_253", "Text": "their specialty rolls are impressive , though i ca n ' t remember what we had .", "Aspect_VA": [{"Aspect": "specialty rolls", "VA": "7.17#7.34"}]}
+{"ID": "rest16_quad_test_256", "Text": "it is n ' t the cheapest sushi but has been worth it every time .", "Aspect_VA": [{"Aspect": "sushi", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_test_26", "Text": "i have not a bad thing to say about this place .", "Aspect_VA": [{"Aspect": "place", "VA": "6.39#6.45"}]}
+{"ID": "rest16_quad_test_260", "Text": "the fish was fresh , though it was cut very thin .", "Aspect_VA": [{"Aspect": "fish", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_test_262", "Text": "good sake selection .", "Aspect_VA": [{"Aspect": "sake selection", "VA": "6.55#6.84"}]}
+{"ID": "rest16_quad_test_263", "Text": "dungeness crabs here !", "Aspect_VA": [{"Aspect": "dungeness crabs", "VA": "6.54#6.69"}]}
+{"ID": "rest16_quad_test_265", "Text": "i love dungeness crabs and at ray ' s you can get them served in about 6 different ways !", "Aspect_VA": [{"Aspect": "dungeness crabs", "VA": "7.16#7.33"}]}
+{"ID": "rest16_quad_test_268", "Text": "and the service was simply spendid - quite a delight .", "Aspect_VA": [{"Aspect": "service", "VA": "6.42#6.87"}]}
+{"ID": "rest16_quad_test_270", "Text": "the service is fantastic at this fun place .", "Aspect_VA": [{"Aspect": "service", "VA": "7.52#7.73"}, {"Aspect": "place", "VA": "7.11#7.30"}]}
+{"ID": "rest16_quad_test_275", "Text": "oh , and the cheese fries are awesome !", "Aspect_VA": [{"Aspect": "cheese fries", "VA": "7.59#7.79"}]}
+{"ID": "rest16_quad_test_287", "Text": "overall , i would go back and eat at the restaurant again .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "6.97#7.13"}]}
+{"ID": "rest16_quad_test_291", "Text": "had many dishes but the best was the lobster 3 ways .", "Aspect_VA": [{"Aspect": "lobster 3 ways", "VA": "7.31#7.41"}]}
+{"ID": "rest16_quad_test_293", "Text": "also , there was only one bathroom stall - probably need more for such big crowds .", "Aspect_VA": [{"Aspect": "bathroom stall", "VA": "4.64#5.74"}]}
+{"ID": "rest16_quad_test_294", "Text": "most importantly , we were so excited about the food after seeing the very creative menu .", "Aspect_VA": [{"Aspect": "menu", "VA": "7.31#7.51"}]}
+{"ID": "rest16_quad_test_301", "Text": "i also really enjoy the simplicity of the decor and intimate feeling of a small restaurant .", "Aspect_VA": [{"Aspect": "decor", "VA": "6.43#6.88"}, {"Aspect": "feeling", "VA": "7.00#7.19"}]}
+{"ID": "rest16_quad_test_302", "Text": "– my husband and i love eating at mioposto cafe .", "Aspect_VA": [{"Aspect": "mioposto cafe", "VA": "7.11#7.30"}]}
+{"ID": "rest16_quad_test_308", "Text": "the food is sinful .", "Aspect_VA": [{"Aspect": "food", "VA": "7.01#7.25"}]}
+{"ID": "rest16_quad_test_309", "Text": "the staff was really friendly .", "Aspect_VA": [{"Aspect": "staff", "VA": "6.85#7.06"}]}
+{"ID": "rest16_quad_test_310", "Text": "the atmosphere was great .", "Aspect_VA": [{"Aspect": "atmosphere", "VA": "7.28#7.44"}]}
+{"ID": "rest16_quad_test_312", "Text": "nothing on the menu is less than amazing .", "Aspect_VA": [{"Aspect": "menu", "VA": "7.01#7.26"}]}
+{"ID": "rest16_quad_test_315", "Text": "maybe it is good for that one night once in a blue moon when the chefs decide to use fish that ' s half - way decent .", "Aspect_VA": [{"Aspect": "fish", "VA": "5.57#5.54"}]}
+{"ID": "rest16_quad_test_316", "Text": "i have been here , spent tons of money on a chef special dinner and it was a major dissappointment .", "Aspect_VA": [{"Aspect": "chef special dinner", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_test_325", "Text": "there was a really nice vibe about the place . . . good music , atmosphere and happy looking people .", "Aspect_VA": [{"Aspect": "vibe", "VA": "6.81#6.98"}, {"Aspect": "music", "VA": "6.76#6.95"}, {"Aspect": "atmosphere", "VA": "6.81#6.99"}, {"Aspect": "people", "VA": "6.80#7.00"}]}
+{"ID": "rest16_quad_test_337", "Text": "portions was just enough for me , but may not be for a big eater .", "Aspect_VA": [{"Aspect": "portions", "VA": "5.64#5.79"}]}
+{"ID": "rest16_quad_test_338", "Text": "fair menu selection .", "Aspect_VA": [{"Aspect": "menu selection", "VA": "6.05#6.32"}]}
+{"ID": "rest16_quad_test_339", "Text": "the appetizer was interesting , but the creme brulee was very savory and delicious .", "Aspect_VA": [{"Aspect": "appetizer", "VA": "6.81#6.99"}, {"Aspect": "creme brulee", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_test_344", "Text": "we were seated right away , the table was private and nice .", "Aspect_VA": [{"Aspect": "table", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_test_352", "Text": "the catering is out of this world , and raouls chicken vegetable soup rocks my world ! ! !", "Aspect_VA": [{"Aspect": "raouls chicken vegetable soup", "VA": "7.66#7.83"}, {"Aspect": "catering", "VA": "7.52#7.69"}]}
+{"ID": "rest16_quad_test_357", "Text": "i should have just asked for the check when i saw that ; but their menu was so unique that i continued .", "Aspect_VA": [{"Aspect": "menu", "VA": "7.33#7.48"}]}
+{"ID": "rest16_quad_test_359", "Text": "the pancakes should be larger ( at least 8 ' ' ) to justify the expense even with the unique offerings .", "Aspect_VA": [{"Aspect": "pancakes", "VA": "6.42#6.86"}]}
+{"ID": "rest16_quad_test_360", "Text": "on my meal i had to send back my eggs for a simple request of breaking the yokes before cooking , and would have had to send them back again if i had n ' t rejected the meal all together .", "Aspect_VA": [{"Aspect": "meal", "VA": "3.45#6.82"}, {"Aspect": "eggs", "VA": "3.55#6.67"}]}
+{"ID": "rest16_quad_test_362", "Text": "in the end our check came to $ 27 for 4 small pancakes , a breakfast burrito , an orange juice and an iced tea ( i had water ) .", "Aspect_VA": [{"Aspect": "pancakes", "VA": "6.39#6.84"}, {"Aspect": "breakfast burrito", "VA": "5.14#5.69"}, {"Aspect": "orange juice", "VA": "5.20#5.80"}, {"Aspect": "iced tea", "VA": "4.65#5.92"}]}
+{"ID": "rest16_quad_test_373", "Text": "our server continued to be attentive throughout the night , but i did remain puzzled by one issue : who thinks that ray ' s is an appropriate place to take young children for dinner ?", "Aspect_VA": [{"Aspect": "server", "VA": "6.74#7.01"}, {"Aspect": "ray ' s", "VA": "5.62#6.21"}]}
+{"ID": "rest16_quad_test_374", "Text": "while i could have done without the youth who shared the evening with us , our wonderful server and food made the experience a very positive one .", "Aspect_VA": [{"Aspect": "server", "VA": "7.36#7.51"}, {"Aspect": "food", "VA": "7.20#7.35"}]}
+{"ID": "rest16_quad_test_378", "Text": "no comparison", "Aspect_VA": []}
+{"ID": "rest16_quad_test_382", "Text": "we never had to wait more than 5 minutes .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_384", "Text": "overrated", "Aspect_VA": []}
+{"ID": "rest16_quad_test_385", "Text": "– i was highly disappointed in the food at pagoda .", "Aspect_VA": [{"Aspect": "food", "VA": "3.79#6.97"}]}
+{"ID": "rest16_quad_test_391", "Text": "mmm . . . good !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_394", "Text": "very disappointing", "Aspect_VA": []}
+{"ID": "rest16_quad_test_4", "Text": "green tea creme brulee is a must !", "Aspect_VA": [{"Aspect": "green tea creme brulee", "VA": "7.63#7.83"}]}
+{"ID": "rest16_quad_test_40", "Text": "on a recent trip , our waiter was extremely dismissive , while no less than three staff members waited hand - and - foot on a pair of japanese girls seated nearby .", "Aspect_VA": [{"Aspect": "waiter", "VA": "3.14#7.58"}, {"Aspect": "staff members", "VA": "3.66#6.54"}]}
+{"ID": "rest16_quad_test_41", "Text": "freshest sushi – i love this restaurant .", "Aspect_VA": [{"Aspect": "sushi", "VA": "7.33#7.60"}, {"Aspect": "restaurant", "VA": "7.11#7.36"}]}
+{"ID": "rest16_quad_test_411", "Text": "been there lots since and its always a good time .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_42", "Text": "they pay such detail to everything from miso soup to complex rolls .", "Aspect_VA": [{"Aspect": "miso soup", "VA": "5.55#6.12"}, {"Aspect": "rolls", "VA": "4.91#6.13"}]}
+{"ID": "rest16_quad_test_426", "Text": "i should have thought to bring it up but never expected the food to be that mild .", "Aspect_VA": [{"Aspect": "food", "VA": "4.48#5.89"}]}
+{"ID": "rest16_quad_test_429", "Text": "you can order to go if you have to get back to the office too !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_432", "Text": "what a tastly , flaky treat !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_435", "Text": "however , one sunday afternoon my husband and i did go ( although with my loud protests ) and were pleasantly surprised .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_440", "Text": "nice job !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_441", "Text": "this is sad for what once was one of the best places you could ever eat .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_447", "Text": "it was so much though that i could barely finish but i did , since it was delicious .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_448", "Text": "wow ! ! ! ! ! ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_450", "Text": "absolutely fabulous ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_451", "Text": "two thumbs up !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_459", "Text": "that ' s a huge compliment , especially in the fickled restaurant business , . . . enough already !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_460", "Text": "i guarantee you wo n ' t be disappointed , there ' s also valet parking .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_467", "Text": "well i guess it ' s hard to be seated when one is invisible to the staff .", "Aspect_VA": [{"Aspect": "staff", "VA": "4.22#6.25"}]}
+{"ID": "rest16_quad_test_472", "Text": "way over - rated ! ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_473", "Text": "10 !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_477", "Text": "i went here on a recommendation and will surely return time and time again .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_479", "Text": "well worth it", "Aspect_VA": []}
+{"ID": "rest16_quad_test_48", "Text": "great service", "Aspect_VA": [{"Aspect": "service", "VA": "7.18#7.41"}]}
+{"ID": "rest16_quad_test_480", "Text": "good for late night dining ( last minute planning ) without reservations .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_481", "Text": "love it every time", "Aspect_VA": []}
+{"ID": "rest16_quad_test_49", "Text": "my service was stellar !", "Aspect_VA": [{"Aspect": "service", "VA": "7.37#7.61"}]}
+{"ID": "rest16_quad_test_498", "Text": "always a winner .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_50", "Text": "the bus boy even spotted that my table was shaking a stabilized it for me .", "Aspect_VA": [{"Aspect": "bus boy", "VA": "5.70#6.04"}]}
+{"ID": "rest16_quad_test_502", "Text": "they have been featured on the food network and they deserve it .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_504", "Text": "you can easily hear him though so it was a pleasant sound and not overbearing .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_516", "Text": "we went back to the restaurant and low and behold , we were seated at one of the tables that was available 30 minutes ago ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_test_523", "Text": "its great if you spent the day there and did n ' t want to drive to eat .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_525", "Text": "always good .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_537", "Text": "this is the case at this gem .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_545", "Text": "overpriced", "Aspect_VA": []}
+{"ID": "rest16_quad_test_549", "Text": "they are n ' t the most talkative , but everytime i ' ve been there they have been very busy , which probably accounts for the lack of conversation .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_557", "Text": "i do n ' t know why anyone would want to write a great review about this place .", "Aspect_VA": [{"Aspect": "place", "VA": "7.24#7.42"}]}
+{"ID": "rest16_quad_test_559", "Text": "delicious", "Aspect_VA": []}
+{"ID": "rest16_quad_test_563", "Text": "will definitely be back .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_566", "Text": "once you ' re inside , the real experience begins .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_572", "Text": "our drinks kept coming but our server came by a couple times .", "Aspect_VA": [{"Aspect": "server", "VA": "4.29#5.98"}]}
+{"ID": "rest16_quad_test_574", "Text": "the most pleasant surprise was the check that did not exceed my expectations as it always happens in most of the places .", "Aspect_VA": []}
+{"ID": "rest16_quad_test_576", "Text": "this place rocks ! !", "Aspect_VA": [{"Aspect": "place", "VA": "7.42#7.58"}]}
+{"ID": "rest16_quad_test_60", "Text": "endless fun , awesome music , great staff ! ! !", "Aspect_VA": [{"Aspect": "music", "VA": "7.38#7.60"}, {"Aspect": "staff", "VA": "7.21#7.45"}]}
+{"ID": "rest16_quad_test_61", "Text": "– by far the best bar in the east village . . .", "Aspect_VA": [{"Aspect": "bar", "VA": "7.44#7.61"}]}
+{"ID": "rest16_quad_test_63", "Text": "definitely has one of the best jukebox ' s i ' ve seen in a long long time .", "Aspect_VA": [{"Aspect": "jukebox ' s", "VA": "7.55#7.74"}]}
+{"ID": "rest16_quad_test_67", "Text": "not alot of smoking places left in new york , but i have found my favorite smoking balconey in the city .", "Aspect_VA": [{"Aspect": "balconey", "VA": "7.36#7.55"}]}
+{"ID": "rest16_quad_test_69", "Text": "they have a wide variety of fish and they even list which oceans they come from ; atlantic or pacific .", "Aspect_VA": [{"Aspect": "fish", "VA": "6.08#6.50"}]}
+{"ID": "rest16_quad_test_70", "Text": "i ' ve had the jellyfish , horse mackerel , blue fin tuna and the sake ikura roll among others , and they were all good .", "Aspect_VA": [{"Aspect": "jellyfish", "VA": "6.52#6.76"}, {"Aspect": "horse mackerel", "VA": "6.54#6.80"}, {"Aspect": "blue fin tuna", "VA": "6.51#6.76"}, {"Aspect": "sake ikura roll", "VA": "6.63#6.81"}]}
+{"ID": "rest16_quad_test_77", "Text": "my g / f and i both agreed the food was very mediocre especially considering the price .", "Aspect_VA": [{"Aspect": "food", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_test_8", "Text": "the owner is belligerent to guests that have a complaint .", "Aspect_VA": [{"Aspect": "owner", "VA": "3.97#7.03"}]}
+{"ID": "rest16_quad_test_81", "Text": "excellent food , nice ambience , fairly expensive", "Aspect_VA": [{"Aspect": "food", "VA": "6.83#7.14"}, {"Aspect": "ambience", "VA": "6.08#6.40"}]}
+{"ID": "rest16_quad_test_84", "Text": "best indian food in l . a .", "Aspect_VA": [{"Aspect": "indian food", "VA": "7.28#7.55"}]}
+{"ID": "rest16_quad_test_89", "Text": "i think i have probably tried each item on their menu at least once it is all excellent .", "Aspect_VA": [{"Aspect": "menu", "VA": "7.48#7.73"}]}
+{"ID": "rest16_quad_test_9", "Text": "good food !", "Aspect_VA": [{"Aspect": "food", "VA": "6.59#6.96"}]}
+{"ID": "rest16_quad_train_1001", "Text": "definately check it out ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1002", "Text": "this place blew me away . . . by far my new favorite restaurant on the uppereast side .", "Aspect_VA": [{"Aspect": "place", "VA": "6.63#7.06"}]}
+{"ID": "rest16_quad_train_1003", "Text": "the wine list is extensive and impressive .", "Aspect_VA": [{"Aspect": "wine list", "VA": "6.43#6.88"}]}
+{"ID": "rest16_quad_train_1007", "Text": "over the years the host , vittorio , and his crew , have always treated me as family - - although with all the business this not - so - little gem does , it amazing he ' s even able to remember a consistent but not - so - frequent visitor .", "Aspect_VA": [{"Aspect": "host", "VA": "5.92#6.28"}, {"Aspect": "crew", "VA": "5.81#6.23"}]}
+{"ID": "rest16_quad_train_1008", "Text": "i ' ve also been amazed at all the new additions in the past few years : a new jazz bar , the most fantastic dining garden , the best thin crust pizzas , and now a lasagna menu which is to die for ( these are not your average lasagnas ) !", "Aspect_VA": [{"Aspect": "jazz bar", "VA": "7.34#7.61"}, {"Aspect": "dining garden", "VA": "7.67#7.95"}, {"Aspect": "thin crust pizzas", "VA": "7.53#7.81"}, {"Aspect": "lasagna menu", "VA": "7.30#7.55"}]}
+{"ID": "rest16_quad_train_1022", "Text": "an awesome organic dog , and a conscious eco friendly establishment .", "Aspect_VA": [{"Aspect": "dog", "VA": "6.42#6.86"}, {"Aspect": "establishment", "VA": "6.92#7.11"}]}
+{"ID": "rest16_quad_train_1035", "Text": "the sashimi is always fresh and the rolls are innovative and delicious .", "Aspect_VA": [{"Aspect": "sashimi", "VA": "7.33#7.50"}, {"Aspect": "rolls", "VA": "6.43#6.88"}]}
+{"ID": "rest16_quad_train_1039", "Text": "best . sushi . ever .", "Aspect_VA": [{"Aspect": "sushi", "VA": "7.40#7.73"}]}
+{"ID": "rest16_quad_train_104", "Text": "this is a fun restaurant to go to .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "7.05#7.16"}]}
+{"ID": "rest16_quad_train_1044", "Text": "very , very nice", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1045", "Text": "not only is the food", "Aspect_VA": [{"Aspect": "food", "VA": "5.19#5.83"}]}
+{"ID": "rest16_quad_train_1047", "Text": "we had a very nice time .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1058", "Text": "there are no negatives to speak of .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1067", "Text": "i was n ' t here for the pizza so i ca n ' t comment on that yet but what i had was very good .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1072", "Text": "the only downside . . . they only take cash which is ok if you know about it ahead of time .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1076", "Text": "i would never recommend this place to anybody even for a casual dinner .", "Aspect_VA": [{"Aspect": "place", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_1080", "Text": "went here on sat 1 / 26 and was disappointed .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1085", "Text": "i do not think dinner in manhattan should cost $ 400 . 00 where i am not swept off my feet .", "Aspect_VA": [{"Aspect": "dinner", "VA": "4.88#5.80"}]}
+{"ID": "rest16_quad_train_1086", "Text": "red dragon roll - my favorite thing to eat , of any food group - hands down", "Aspect_VA": [{"Aspect": "red dragon roll", "VA": "7.44#7.63"}]}
+{"ID": "rest16_quad_train_11", "Text": "for the price , you can not eat this well in manhattan .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1102", "Text": "when i got there the place was packed but they made sure to seat me quickly .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1104", "Text": "i noticed alot of indian people eatting there which is a great sign for an indian place !", "Aspect_VA": [{"Aspect": "indian place", "VA": "6.96#7.13"}]}
+{"ID": "rest16_quad_train_1105", "Text": "this is one of my favorite spot , very relaxing the food is great all the times , celebrated my engagement and my wedding here , it was very well organized .", "Aspect_VA": [{"Aspect": "food", "VA": "7.31#7.46"}]}
+{"ID": "rest16_quad_train_1107", "Text": "love their drink menu .", "Aspect_VA": [{"Aspect": "drink menu", "VA": "6.88#7.09"}]}
+{"ID": "rest16_quad_train_1108", "Text": "i highly recommend this beautiful place .", "Aspect_VA": [{"Aspect": "place", "VA": "6.43#6.87"}]}
+{"ID": "rest16_quad_train_1124", "Text": "the omlette for brunch is great . . .", "Aspect_VA": [{"Aspect": "omlette for brunch", "VA": "7.27#7.42"}]}
+{"ID": "rest16_quad_train_1135", "Text": "the best !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1139", "Text": "this place is a must visit !", "Aspect_VA": [{"Aspect": "place", "VA": "7.45#7.65"}]}
+{"ID": "rest16_quad_train_1141", "Text": "got a date ? go here !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1148", "Text": "once you try it for a special occasion beware . . you ca n ' t stop !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1150", "Text": "for a fabulous wedding !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1152", "Text": "service was wonderful ;", "Aspect_VA": [{"Aspect": "service", "VA": "7.38#7.67"}]}
+{"ID": "rest16_quad_train_1154", "Text": "paul , the maitre d ' , was totally professional and always on top of things .", "Aspect_VA": [{"Aspect": "paul", "VA": "7.34#7.54"}]}
+{"ID": "rest16_quad_train_1156", "Text": "would not go back .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1158", "Text": "the bar drinks were eh , ok to say the least .", "Aspect_VA": [{"Aspect": "bar drinks", "VA": "6.15#6.33"}]}
+{"ID": "rest16_quad_train_1159", "Text": "the stuff tilapia was horrid . . . tasted like cardboard .", "Aspect_VA": [{"Aspect": "stuff tilapia", "VA": "3.30#7.38"}]}
+{"ID": "rest16_quad_train_1163", "Text": "the floor was wet , the trash can filled with hand towels n all over the floor , no soap , and no hand towels left .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1174", "Text": "the service was extremely fast and attentive ( thanks to the service button on your table ) but i barely understood 1 word when the waiter took our order .", "Aspect_VA": [{"Aspect": "service", "VA": "6.41#6.86"}, {"Aspect": "service button", "VA": "7.07#7.26"}, {"Aspect": "waiter", "VA": "6.00#6.63"}]}
+{"ID": "rest16_quad_train_1192", "Text": "we were drawn into the belly dancing show that captivated the crowd .", "Aspect_VA": [{"Aspect": "belly dancing show", "VA": "7.14#7.25"}]}
+{"ID": "rest16_quad_train_1198", "Text": "the manager finally said he would com # # p the two glasses of wine ( which cost less than the food ) , and made it seem like a big concession .", "Aspect_VA": [{"Aspect": "manager", "VA": "5.86#6.23"}]}
+{"ID": "rest16_quad_train_12", "Text": "i was very disappointed with this restaurant .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "3.58#7.08"}]}
+{"ID": "rest16_quad_train_1204", "Text": "i got hair in my food 2 times of then !", "Aspect_VA": [{"Aspect": "food", "VA": "4.29#6.36"}]}
+{"ID": "rest16_quad_train_1214", "Text": "good creative rolls !", "Aspect_VA": [{"Aspect": "rolls", "VA": "6.46#6.91"}]}
+{"ID": "rest16_quad_train_1218", "Text": "they have a delicious banana chocolate dessert , as well as a great green tea tempura .", "Aspect_VA": [{"Aspect": "banana chocolate dessert", "VA": "7.42#7.66"}, {"Aspect": "green tea tempura", "VA": "7.36#7.56"}]}
+{"ID": "rest16_quad_train_1222", "Text": "i ' ve had my fair share of modern japanese and this spot delivers .", "Aspect_VA": [{"Aspect": "modern japanese", "VA": "6.73#6.85"}]}
+{"ID": "rest16_quad_train_1237", "Text": "this is the most wonderful restaurant in all of new york city , not just brooklyn . . .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "7.55#7.74"}]}
+{"ID": "rest16_quad_train_1241", "Text": "great food , great wine list , great service in a great neighborhood . . .", "Aspect_VA": [{"Aspect": "food", "VA": "7.17#7.39"}, {"Aspect": "wine list", "VA": "7.12#7.32"}, {"Aspect": "service", "VA": "7.14#7.33"}, {"Aspect": "neighborhood", "VA": "7.17#7.37"}]}
+{"ID": "rest16_quad_train_1243", "Text": "patsy ' s pizza = true love", "Aspect_VA": [{"Aspect": "patsy ' s pizza", "VA": "7.34#7.56"}]}
+{"ID": "rest16_quad_train_1247", "Text": "great toppings definitely a place you need to check out for late night munchies or a mid day boost !", "Aspect_VA": [{"Aspect": "toppings", "VA": "7.31#7.46"}, {"Aspect": "place", "VA": "7.18#7.32"}]}
+{"ID": "rest16_quad_train_1251", "Text": "helpful service and average price per dish $ 10 .", "Aspect_VA": [{"Aspect": "service", "VA": "6.57#6.77"}, {"Aspect": "dish", "VA": "6.17#6.38"}]}
+{"ID": "rest16_quad_train_1252", "Text": "great food", "Aspect_VA": [{"Aspect": "food", "VA": "7.09#7.37"}]}
+{"ID": "rest16_quad_train_1256", "Text": "also , they do not take credit card so come with cash !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1258", "Text": "best indian chinese in the city , by far !", "Aspect_VA": [{"Aspect": "indian chinese", "VA": "7.36#7.58"}]}
+{"ID": "rest16_quad_train_1265", "Text": "in the end you end up with a fair tab and nothing but a great time ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1267", "Text": "one of the best , if not the best , restaurants in park slope ( and ny in general )", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1272", "Text": "look , the appetizers were really good .", "Aspect_VA": [{"Aspect": "appetizers", "VA": "6.90#7.04"}]}
+{"ID": "rest16_quad_train_1276", "Text": "yes , the place is classy and beautiful , but they most certainly target the uber whealthy not the common joe that wants to go all out every once in a while .", "Aspect_VA": [{"Aspect": "place", "VA": "6.39#6.84"}]}
+{"ID": "rest16_quad_train_1281", "Text": "dessert : pure disaster .", "Aspect_VA": [{"Aspect": "dessert", "VA": "7.14#7.43"}]}
+{"ID": "rest16_quad_train_1282", "Text": "just not good at all .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1291", "Text": "i agree that dining at casa la femme is like no other dining experience !", "Aspect_VA": [{"Aspect": "casa la femme", "VA": "7.25#7.43"}]}
+{"ID": "rest16_quad_train_1293", "Text": "i literally just got back home after visiting casa la femme and was so offended by my visit felt it necessary to try and warn other diners who value their money and time .", "Aspect_VA": [{"Aspect": "casa la femme", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_train_1304", "Text": "after the 4th time i asked again and the waiter than said after our dinner .", "Aspect_VA": [{"Aspect": "waiter", "VA": "4.30#5.79"}]}
+{"ID": "rest16_quad_train_1306", "Text": "we asked for sides which the waiter than admitted that he forgot to put in that part of our order .", "Aspect_VA": [{"Aspect": "waiter", "VA": "3.88#6.11"}]}
+{"ID": "rest16_quad_train_1312", "Text": "to top it all off . . the main reason we came to your restaurant was for the belly dancers and missed the first show as we were not seated yet and the 2nd belly dancer only danced at two tables in the back of the restaurant and never made it around to the other half of the restaurant .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1317", "Text": "i wish i could be refunded !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1320", "Text": "the menu is fairly simple without much descriptions .", "Aspect_VA": [{"Aspect": "menu", "VA": "5.84#5.86"}]}
+{"ID": "rest16_quad_train_1325", "Text": "i believe there were 2 shrimp in the ` ` salt encrusted shrimp ' ' appetizer .", "Aspect_VA": [{"Aspect": "` ` salt encrusted shrimp ' ' appetizer", "VA": "4.65#5.91"}]}
+{"ID": "rest16_quad_train_1326", "Text": "she replied ` ` well it would be more convenient for us if you ordered now , since you are a larger party , and it might get crowded . ' '", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1328", "Text": "i had the thai style fried sea bass . . . which was very good .", "Aspect_VA": [{"Aspect": "thai style fried sea bass", "VA": "6.97#7.13"}]}
+{"ID": "rest16_quad_train_1329", "Text": "everyone seemed generally happy with their food , except my brother who had the grilled mahi mahi , seemingly drenched in grapfruit juice !", "Aspect_VA": [{"Aspect": "food", "VA": "6.13#6.52"}, {"Aspect": "grilled mahi mahi", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_1331", "Text": "they seemed to continue to rush us along , taking plates without asking if we were done ( my sister still had her fork in hand ) .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1337", "Text": "very ` ` normal indian food ' ' , but done really well .", "Aspect_VA": [{"Aspect": "indian food", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_1339", "Text": "but if you ' re prepared to spend some $ and remember to ask if something they offer is complimentary , then this is the place to go for indian food", "Aspect_VA": [{"Aspect": "place", "VA": "5.70#6.06"}, {"Aspect": "indian food", "VA": "5.93#6.23"}]}
+{"ID": "rest16_quad_train_1340", "Text": "one of the best", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1347", "Text": "for starters they delivered us someone else ' s order .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_135", "Text": "the food was amazing , and the service was prompt and helpful , but not over - bearing or rushed .", "Aspect_VA": [{"Aspect": "food", "VA": "7.32#7.51"}, {"Aspect": "service", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_1353", "Text": "it was n ' t as if this restaurant had any major bragging points before hand , but now it ' s simply repulsive .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "4.25#6.20"}]}
+{"ID": "rest16_quad_train_136", "Text": "the steak tartare is a great bet , they fix it for you at the table .", "Aspect_VA": [{"Aspect": "steak tartare", "VA": "7.08#7.24"}]}
+{"ID": "rest16_quad_train_1363", "Text": "the sauce tasted more like chinese fast food than decent korean .", "Aspect_VA": [{"Aspect": "sauce", "VA": "4.71#5.72"}]}
+{"ID": "rest16_quad_train_1369", "Text": "we were charged full price .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1371", "Text": "we ' ve tried before but it always packed and does n ' t take reservations .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1372", "Text": "it was well worth the wait .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1379", "Text": "the crust has a great bite and a good chew , the sauce is light with a nice acidity to it , the salt from the cheese is great , really heightens the flavor of all the other components .", "Aspect_VA": [{"Aspect": "crust", "VA": "6.40#6.85"}, {"Aspect": "sauce", "VA": "6.40#6.85"}, {"Aspect": "cheese", "VA": "6.83#7.03"}]}
+{"ID": "rest16_quad_train_1387", "Text": "we started off with a delightful sashimi amuse bouche .", "Aspect_VA": [{"Aspect": "sashimi amuse bouche", "VA": "7.41#7.61"}]}
+{"ID": "rest16_quad_train_1390", "Text": "for desserts , we tried the frozen black sesame mousse ( interesting but not extraordinary ) and matcha ( powdered green tea ) and blueberry cheesecake , which was phenomenal .", "Aspect_VA": [{"Aspect": "frozen black sesame mousse", "VA": "6.39#6.84"}, {"Aspect": "matcha ( powdered green tea ) and blueberry cheesecake", "VA": "6.90#7.12"}]}
+{"ID": "rest16_quad_train_1392", "Text": "terrible would be a compliment !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_14", "Text": "i had to ask her three times before she finally came back with the dish ive requested .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1404", "Text": "restaurant with a view", "Aspect_VA": [{"Aspect": "view", "VA": "5.82#6.28"}]}
+{"ID": "rest16_quad_train_1409", "Text": "just want to warn you all - do n ' t waste your time and money .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1419", "Text": "the food we ordered was excellent , although i would n ' t say the margaritas were anything to write home about .", "Aspect_VA": [{"Aspect": "food", "VA": "7.38#7.53"}, {"Aspect": "margaritas", "VA": "5.96#6.02"}]}
+{"ID": "rest16_quad_train_1421", "Text": "i must say i am surprised by the bad reviews of the restaurant earlier in the year , though .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "3.90#6.53"}]}
+{"ID": "rest16_quad_train_1431", "Text": "the place has a nice fit - out , some attractive furnishings and , from what i could tell , a reasonable wine list ( i was given the food menu when i asked for the carte des vins )", "Aspect_VA": [{"Aspect": "fit - out", "VA": "6.39#6.65"}, {"Aspect": "furnishings", "VA": "6.55#6.82"}, {"Aspect": "wine list", "VA": "5.66#5.81"}]}
+{"ID": "rest16_quad_train_1432", "Text": "at $ 120 for two people , however , this in no way represents value , unless you ' re looking to pay by the hour for passive - aggressive torture .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1433", "Text": "on that scale , it ' s a world - beater .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_1448", "Text": "this is where it really really gets bad : the manager said , there is absolutely nothing we can do , it ' s a matter of taste that she did n ' t like it , and i can not comp it .", "Aspect_VA": [{"Aspect": "manager", "VA": "3.55#6.82"}]}
+{"ID": "rest16_quad_train_1451", "Text": "the manager came to the table and said we can do what we want , so we paid for what we did enjoy , the drinks and appetizers , and walked out .", "Aspect_VA": [{"Aspect": "manager", "VA": "5.86#6.01"}, {"Aspect": "drinks", "VA": "6.50#6.61"}, {"Aspect": "appetizers", "VA": "6.49#6.60"}]}
+{"ID": "rest16_quad_train_1456", "Text": "the crust was imazingly cooked well and pizza was fully loaded : ) : ) : )", "Aspect_VA": [{"Aspect": "crust", "VA": "6.89#7.09"}, {"Aspect": "pizza", "VA": "6.46#6.76"}]}
+{"ID": "rest16_quad_train_1458", "Text": "i ' ll being with a couple of positives : cool decor , good pita and hummus , and grilled octopus that was actually pretty tasty .", "Aspect_VA": [{"Aspect": "decor", "VA": "6.76#6.99"}, {"Aspect": "pita", "VA": "6.61#6.87"}, {"Aspect": "hummus", "VA": "6.61#6.88"}, {"Aspect": "grilled octopus", "VA": "6.96#7.15"}]}
+{"ID": "rest16_quad_train_1459", "Text": "if i could give 0 stars i would do so for this place .", "Aspect_VA": [{"Aspect": "place", "VA": "5.15#5.64"}]}
+{"ID": "rest16_quad_train_1480", "Text": "maitre - d - ' ' eat and get out ' '", "Aspect_VA": [{"Aspect": "maitre - d", "VA": "5.52#5.77"}]}
+{"ID": "rest16_quad_train_1488", "Text": "the four seasons restaurant is a great experience .", "Aspect_VA": [{"Aspect": "the four seasons restaurant", "VA": "7.19#7.30"}]}
+{"ID": "rest16_quad_train_1497", "Text": "cool atmosphere , the fire place in the back really ads to it but needs a bit more heat throughout on a cold night .", "Aspect_VA": [{"Aspect": "atmosphere", "VA": "6.50#6.68"}, {"Aspect": "fire place", "VA": "5.77#5.92"}]}
+{"ID": "rest16_quad_train_1499", "Text": "had an awful experience at casa la femme on a saturday dinner .", "Aspect_VA": [{"Aspect": "casa la femme", "VA": "4.28#6.90"}]}
+{"ID": "rest16_quad_train_150", "Text": "took my mom for mother ' s day , and the maitre d ' was pretty rude .", "Aspect_VA": [{"Aspect": "maitre d '", "VA": "3.38#7.19"}]}
+{"ID": "rest16_quad_train_1506", "Text": "the food is very good , but not outstanding .", "Aspect_VA": [{"Aspect": "food", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_1516", "Text": "i asked for a menu and the same waitress looked at my like i was insane .", "Aspect_VA": [{"Aspect": "waitress", "VA": "3.48#7.09"}]}
+{"ID": "rest16_quad_train_1521", "Text": "i generally like this place .", "Aspect_VA": [{"Aspect": "place", "VA": "6.51#6.75"}]}
+{"ID": "rest16_quad_train_1522", "Text": "the design of the space is good .", "Aspect_VA": [{"Aspect": "space", "VA": "6.63#6.82"}]}
+{"ID": "rest16_quad_train_154", "Text": "the drinks are always well made and wine selection is fairly priced .", "Aspect_VA": [{"Aspect": "drinks", "VA": "6.75#6.87"}, {"Aspect": "wine selection", "VA": "5.73#6.04"}]}
+{"ID": "rest16_quad_train_163", "Text": "your friends will thank you for introducing them to this gem !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_172", "Text": "the tuna and wasabe potatoes are excellent .", "Aspect_VA": [{"Aspect": "tuna", "VA": "7.16#7.40"}, {"Aspect": "wasabe potatoes", "VA": "7.49#7.69"}]}
+{"ID": "rest16_quad_train_177", "Text": "great service , great food .", "Aspect_VA": [{"Aspect": "service", "VA": "7.08#7.34"}, {"Aspect": "food", "VA": "7.06#7.32"}]}
+{"ID": "rest16_quad_train_178", "Text": "prices are in line .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_18", "Text": "went on a 3 day oyster binge , with fish bringing up the closing , and i am so glad this was the place it o trip ended , because it was so great !", "Aspect_VA": [{"Aspect": "fish", "VA": "7.29#7.48"}]}
+{"ID": "rest16_quad_train_187", "Text": "on a recent sunday afternoon , a friend and i accidently found this great restaurant on our way to see the pulitzer prize winning play doubt .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "7.29#7.48"}]}
+{"ID": "rest16_quad_train_188", "Text": "this was the perfect quiet , relaxing , and delicious accompaniment to our afternoon of theater .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_19", "Text": "service was devine , oysters where a sensual as they come , and the price ca n ' t be beat ! ! !", "Aspect_VA": [{"Aspect": "service", "VA": "6.77#7.13"}, {"Aspect": "oysters", "VA": "7.26#7.51"}]}
+{"ID": "rest16_quad_train_191", "Text": "the staff is no nonsense .", "Aspect_VA": [{"Aspect": "staff", "VA": "5.36#5.68"}]}
+{"ID": "rest16_quad_train_195", "Text": "the sake menu should not be overlooked !", "Aspect_VA": [{"Aspect": "sake menu", "VA": "6.24#6.58"}]}
+{"ID": "rest16_quad_train_196", "Text": "all in all , this midtown gem instantly became one of my favorite sushi restaurants in the city .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_199", "Text": "food was very good as well , considering that we tried the budget selection ( though i wish the pork belly that i ordered was roasted a bit longer , so that fat was more of a melt - in - your - mouth experience ) .", "Aspect_VA": [{"Aspect": "food", "VA": "6.31#6.66"}, {"Aspect": "pork belly", "VA": "4.88#5.92"}]}
+{"ID": "rest16_quad_train_210", "Text": "it ' s simply the best meal in nyc .", "Aspect_VA": [{"Aspect": "meal", "VA": "7.48#7.73"}]}
+{"ID": "rest16_quad_train_211", "Text": "you can not go wrong at the red eye grill .", "Aspect_VA": [{"Aspect": "red eye grill", "VA": "6.96#7.11"}]}
+{"ID": "rest16_quad_train_212", "Text": "if we were to move from the upper east side , we would genuinely miss this restaurant .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "4.27#6.77"}]}
+{"ID": "rest16_quad_train_223", "Text": "the have over 100 different beers to offer thier guest so that made my husband very happy and the food was delicious , if i must recommend a dish it must be the pumkin tortelini .", "Aspect_VA": [{"Aspect": "beers", "VA": "6.68#6.95"}, {"Aspect": "food", "VA": "7.47#7.69"}, {"Aspect": "pumkin tortelini", "VA": "7.06#7.25"}]}
+{"ID": "rest16_quad_train_225", "Text": "you will not be disapointed at all .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_228", "Text": "the workers there also absolutely load the bagel with cream cheese ( gets a little messy ) .", "Aspect_VA": [{"Aspect": "bagel", "VA": "4.33#6.09"}]}
+{"ID": "rest16_quad_train_232", "Text": "other guests enjoyed pizza , santa fe chopped salad and fish and chips .", "Aspect_VA": [{"Aspect": "pizza", "VA": "6.89#7.13"}, {"Aspect": "santa fe chopped salad", "VA": "6.69#6.89"}, {"Aspect": "fish and chips", "VA": "6.71#6.94"}]}
+{"ID": "rest16_quad_train_235", "Text": "( that is a must , but not every restaurant can do . . . )", "Aspect_VA": []}
+{"ID": "rest16_quad_train_237", "Text": "this restaurant was way overhyped .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "3.83#6.38"}]}
+{"ID": "rest16_quad_train_252", "Text": "too large for just two people but nothing was left .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_261", "Text": "we will be back .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_264", "Text": "i have reservations about the all you can eat deal , however - - the choices are fairly limited and you can probably order more food than you can eat for less than $ 18 by just going off the menu .", "Aspect_VA": [{"Aspect": "all you can eat deal", "VA": "6.39#6.84"}]}
+{"ID": "rest16_quad_train_283", "Text": "it is not consistent .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_288", "Text": "mine was a little burnt but still delicious with goat cheese and panchetta ( raddichio was kind of bitter though ) .", "Aspect_VA": [{"Aspect": "raddichio", "VA": "3.98#6.39"}]}
+{"ID": "rest16_quad_train_29", "Text": "we went around 9 : 30 on a friday and it had died down a bit by then so the service was great !", "Aspect_VA": [{"Aspect": "service", "VA": "7.15#7.31"}]}
+{"ID": "rest16_quad_train_290", "Text": "the sangria was pretty tasty and good on a hot muggy day .", "Aspect_VA": [{"Aspect": "sangria", "VA": "6.42#6.86"}]}
+{"ID": "rest16_quad_train_301", "Text": "service was also horrible and the ambience is not that great .", "Aspect_VA": [{"Aspect": "service", "VA": "3.33#7.13"}, {"Aspect": "ambience", "VA": "3.85#6.49"}]}
+{"ID": "rest16_quad_train_303", "Text": "i go and eat out at many different restaurants and this is one place you have go and try .", "Aspect_VA": [{"Aspect": "place", "VA": "6.95#7.12"}]}
+{"ID": "rest16_quad_train_304", "Text": "this is my first time writing a review for a restaurant because the food and service was excellent .", "Aspect_VA": [{"Aspect": "food", "VA": "7.54#7.75"}, {"Aspect": "service", "VA": "7.51#7.71"}]}
+{"ID": "rest16_quad_train_305", "Text": "the filet mignon dish was superb !", "Aspect_VA": [{"Aspect": "filet mignon dish", "VA": "7.65#7.82"}]}
+{"ID": "rest16_quad_train_32", "Text": "service - friendly and attentive .", "Aspect_VA": [{"Aspect": "service", "VA": "6.46#6.91"}]}
+{"ID": "rest16_quad_train_320", "Text": "highly recommended ! ! ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_33", "Text": "ambiance - relaxed and stylish .", "Aspect_VA": [{"Aspect": "ambiance", "VA": "6.44#6.88"}]}
+{"ID": "rest16_quad_train_330", "Text": "fish was overdone .", "Aspect_VA": [{"Aspect": "fish", "VA": "3.93#6.34"}]}
+{"ID": "rest16_quad_train_332", "Text": "someone else recommended the dessert - we also left that .", "Aspect_VA": [{"Aspect": "dessert", "VA": "6.30#6.64"}]}
+{"ID": "rest16_quad_train_334", "Text": "skip this restaurant , it ' s a big disappointment .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_337", "Text": "their tuna tartar appetizer is to die for .", "Aspect_VA": [{"Aspect": "tuna tartar appetizer", "VA": "7.55#7.73"}]}
+{"ID": "rest16_quad_train_341", "Text": "you will find yourself returning quite often .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_347", "Text": "the view is breathtaking the service is top notch . . . the ambiance is wonderful .", "Aspect_VA": [{"Aspect": "view", "VA": "7.45#7.68"}, {"Aspect": "service", "VA": "7.58#7.80"}, {"Aspect": "ambiance", "VA": "7.57#7.76"}]}
+{"ID": "rest16_quad_train_35", "Text": "the food is decent .", "Aspect_VA": [{"Aspect": "food", "VA": "5.69#5.60"}]}
+{"ID": "rest16_quad_train_357", "Text": "if you like spicy food get the chicken vindaloo .", "Aspect_VA": [{"Aspect": "chicken vindaloo", "VA": "5.65#5.94"}]}
+{"ID": "rest16_quad_train_361", "Text": "the portions are large and the servers always surprise us with a different starter .", "Aspect_VA": [{"Aspect": "portions", "VA": "6.65#6.89"}]}
+{"ID": "rest16_quad_train_363", "Text": "the food is amazing . . . especially if you get the chef ' s tasting menu and your favourite bottle ( or two ! ) of wine from an extensive selection of wines .", "Aspect_VA": [{"Aspect": "food", "VA": "7.53#7.77"}, {"Aspect": "chef ' s tasting menu", "VA": "6.72#6.96"}, {"Aspect": "selection of wines", "VA": "6.84#7.12"}]}
+{"ID": "rest16_quad_train_371", "Text": "no plans to return anytime soon .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_372", "Text": "this place is so much fun .", "Aspect_VA": [{"Aspect": "place", "VA": "7.04#7.23"}]}
+{"ID": "rest16_quad_train_380", "Text": "i highly recommend it .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_384", "Text": "it is very overpriced and not very tasty .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_398", "Text": "the bagels always warm , soft on the inside , crispy on the outside and enormous in size .", "Aspect_VA": [{"Aspect": "bagels", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_406", "Text": "everything we had was good or ok . . . . but definitely nothing great .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_418", "Text": "the prices were cheap compared to the quality of service and food .", "Aspect_VA": [{"Aspect": "service", "VA": "6.05#6.36"}, {"Aspect": "food", "VA": "6.22#6.48"}]}
+{"ID": "rest16_quad_train_426", "Text": "i had the best ravioli ever .", "Aspect_VA": [{"Aspect": "ravioli", "VA": "7.52#7.80"}]}
+{"ID": "rest16_quad_train_428", "Text": "moderate prices .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_441", "Text": "the prices are wonderfully low .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_443", "Text": "who has room for cheesesticks with the best pizza in nyc !", "Aspect_VA": [{"Aspect": "pizza", "VA": "7.55#7.79"}]}
+{"ID": "rest16_quad_train_45", "Text": "it melted in my little mouth and the perfect consistency - not too fishy , creamy , and slightly buttery .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_451", "Text": "this place is pricey , and yes , the food is worth it ; but the service makes you feel like you should be paying a quater of the price .", "Aspect_VA": [{"Aspect": "place", "VA": "4.60#5.87"}, {"Aspect": "food", "VA": "6.02#6.33"}, {"Aspect": "service", "VA": "4.60#5.73"}]}
+{"ID": "rest16_quad_train_455", "Text": "will not be back .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_458", "Text": "most importantly , food is excellent .", "Aspect_VA": [{"Aspect": "food", "VA": "7.42#7.64"}]}
+{"ID": "rest16_quad_train_463", "Text": "and yes dal bukhara is so dam good and so are all the kababs .", "Aspect_VA": [{"Aspect": "dal bukhara", "VA": "6.72#6.94"}, {"Aspect": "kababs", "VA": "6.49#6.68"}]}
+{"ID": "rest16_quad_train_480", "Text": "the dinner was ok , nothing i would have again .", "Aspect_VA": [{"Aspect": "dinner", "VA": "5.64#5.75"}]}
+{"ID": "rest16_quad_train_481", "Text": "this was a great surprise .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_484", "Text": "we love the food , drinks , and atmosphere !", "Aspect_VA": [{"Aspect": "food", "VA": "6.91#7.12"}, {"Aspect": "drinks", "VA": "6.85#7.08"}, {"Aspect": "atmosphere", "VA": "6.93#7.15"}]}
+{"ID": "rest16_quad_train_488", "Text": "they forgot a sandwich , did n ' t include plastic forks , and did n ' t include pita with the hummus platter .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_489", "Text": "also , the sandwiches ( nearing $ 7 ) did n ' t come with anything like chips or a side .", "Aspect_VA": [{"Aspect": "sandwiches", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_495", "Text": "the seats are uncomfortable if you are sitting against the wall on wooden benches .", "Aspect_VA": [{"Aspect": "seats", "VA": "3.52#7.03"}]}
+{"ID": "rest16_quad_train_505", "Text": "the lobster sandwich is good and the spaghetti with scallops and shrimp is great .", "Aspect_VA": [{"Aspect": "lobster sandwich", "VA": "6.84#7.06"}, {"Aspect": "spaghetti with scallops and shrimp", "VA": "7.08#7.23"}]}
+{"ID": "rest16_quad_train_506", "Text": "the service is good and ambience is good for a date or group outing .", "Aspect_VA": [{"Aspect": "service", "VA": "6.60#6.77"}, {"Aspect": "ambience", "VA": "6.67#6.84"}]}
+{"ID": "rest16_quad_train_511", "Text": "the food was delicious ( i had a halibut special , my husband had steak ) , and the service was top - notch .", "Aspect_VA": [{"Aspect": "food", "VA": "7.42#7.69"}, {"Aspect": "halibut special", "VA": "7.03#7.32"}, {"Aspect": "steak", "VA": "7.30#7.57"}, {"Aspect": "service", "VA": "7.50#7.72"}]}
+{"ID": "rest16_quad_train_513", "Text": "truly the mark of an attentive waiter .", "Aspect_VA": [{"Aspect": "waiter", "VA": "7.05#7.26"}]}
+{"ID": "rest16_quad_train_516", "Text": "we thought that this place is using too much of msg cooking in the foods .", "Aspect_VA": [{"Aspect": "foods", "VA": "4.14#6.06"}]}
+{"ID": "rest16_quad_train_518", "Text": "please do n ' t fool us .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_520", "Text": "the food is so cheap and the waiters are nice .", "Aspect_VA": [{"Aspect": "food", "VA": "6.19#6.59"}, {"Aspect": "waiters", "VA": "6.85#7.07"}]}
+{"ID": "rest16_quad_train_530", "Text": "i almost hesititate to write a review because the atmosphere was so great and i would hate for it too become to crowded .", "Aspect_VA": [{"Aspect": "atmosphere", "VA": "7.24#7.48"}]}
+{"ID": "rest16_quad_train_533", "Text": "the waitress , seems to be more concerned of looking good than actually waitressing .", "Aspect_VA": [{"Aspect": "waitress", "VA": "5.56#6.04"}]}
+{"ID": "rest16_quad_train_537", "Text": "salads are a delicious way to begin the meal .", "Aspect_VA": [{"Aspect": "salads", "VA": "7.34#7.54"}]}
+{"ID": "rest16_quad_train_539", "Text": "decor is charming .", "Aspect_VA": [{"Aspect": "decor", "VA": "7.30#7.51"}]}
+{"ID": "rest16_quad_train_54", "Text": "i will be going back and heartily recommend it !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_545", "Text": "i was here a few weeks back and we had the worst customer service experience at a restaurant ever .", "Aspect_VA": [{"Aspect": "customer service", "VA": "3.12#7.54"}]}
+{"ID": "rest16_quad_train_550", "Text": "excellent atmosphere , delicious dishes good and friendly service .", "Aspect_VA": [{"Aspect": "atmosphere", "VA": "7.28#7.48"}, {"Aspect": "dishes", "VA": "7.11#7.33"}, {"Aspect": "service", "VA": "6.46#6.90"}]}
+{"ID": "rest16_quad_train_556", "Text": "i have tried to make reservations , but both times , the hostess did n ' t have my name .", "Aspect_VA": [{"Aspect": "hostess", "VA": "4.64#5.58"}]}
+{"ID": "rest16_quad_train_557", "Text": "if the weather is nice , try to snag an outside table .", "Aspect_VA": [{"Aspect": "outside table", "VA": "5.66#5.93"}]}
+{"ID": "rest16_quad_train_560", "Text": "from the spectacular caviar to the hospitable waitstaff , i felt like royalty and enjoyed every second of it .", "Aspect_VA": [{"Aspect": "caviar", "VA": "7.39#7.63"}, {"Aspect": "waitstaff", "VA": "7.18#7.41"}]}
+{"ID": "rest16_quad_train_563", "Text": "nice family owned traditional restaurant .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "6.74#6.97"}]}
+{"ID": "rest16_quad_train_564", "Text": "i was pleasantly surprised to find this gem in hoboken .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_565", "Text": "i found the food to be outstanding , particulary the salmon dish i had .", "Aspect_VA": [{"Aspect": "food", "VA": "7.61#7.85"}, {"Aspect": "salmon dish", "VA": "7.42#7.63"}]}
+{"ID": "rest16_quad_train_566", "Text": "i also ordered the change mojito , which was out of this world .", "Aspect_VA": [{"Aspect": "change mojito", "VA": "7.48#7.63"}]}
+{"ID": "rest16_quad_train_569", "Text": "overall , excellent restaurant !", "Aspect_VA": [{"Aspect": "restaurant", "VA": "7.29#7.57"}]}
+{"ID": "rest16_quad_train_57", "Text": "i am not a vegetarian but , almost all the dishes were great .", "Aspect_VA": [{"Aspect": "dishes", "VA": "6.98#7.14"}]}
+{"ID": "rest16_quad_train_579", "Text": "my son and his girlfriend both wanted cheeseburgers and they were huge !", "Aspect_VA": [{"Aspect": "cheeseburgers", "VA": "7.50#7.73"}]}
+{"ID": "rest16_quad_train_581", "Text": "consequently , their burgers fell apart in their hands and made such a mess that they did ' nt feel like finishing them .", "Aspect_VA": [{"Aspect": "burgers", "VA": "3.42#6.92"}]}
+{"ID": "rest16_quad_train_584", "Text": "it was $ 14 not really bad for a pound of pastrami - but it did n ' t have much taste - i ' ve had better for less elsewhere !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_585", "Text": "this place is really trendi but they have forgotten about the most important part of a restaurant , the food .", "Aspect_VA": [{"Aspect": "food", "VA": "5.99#6.36"}, {"Aspect": "place", "VA": "6.42#6.71"}]}
+{"ID": "rest16_quad_train_587", "Text": "and the tom kha soup was pathetic .", "Aspect_VA": [{"Aspect": "tom kha soup", "VA": "7.34#7.59"}]}
+{"ID": "rest16_quad_train_588", "Text": "if you want good authentic thai this place is not the place to go .", "Aspect_VA": [{"Aspect": "thai", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_591", "Text": "conveniently located too , being right on bedford ave .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_6", "Text": "avoid this place !", "Aspect_VA": [{"Aspect": "place", "VA": "4.13#6.54"}]}
+{"ID": "rest16_quad_train_609", "Text": "average to good thai food , but terrible delivery .", "Aspect_VA": [{"Aspect": "thai food", "VA": "5.73#6.03"}, {"Aspect": "delivery", "VA": "4.54#5.76"}]}
+{"ID": "rest16_quad_train_615", "Text": "an excellent service", "Aspect_VA": [{"Aspect": "service", "VA": "7.41#7.64"}]}
+{"ID": "rest16_quad_train_621", "Text": "service here was great , food was fantastic .", "Aspect_VA": [{"Aspect": "service", "VA": "7.23#7.46"}, {"Aspect": "food", "VA": "7.41#7.67"}]}
+{"ID": "rest16_quad_train_622", "Text": "guacamole + shrimp appetizer was really great , we both had the filet , very good , did n ' t much like the frites that came with , but the filet was so good , neither of us cared .", "Aspect_VA": [{"Aspect": "guacamole + shrimp appetizer", "VA": "6.93#7.16"}, {"Aspect": "filet", "VA": "6.49#6.76"}, {"Aspect": "frites", "VA": "5.92#6.31"}]}
+{"ID": "rest16_quad_train_625", "Text": "the food is outstanding and the service is quick , friendly and very professional .", "Aspect_VA": [{"Aspect": "food", "VA": "7.48#7.66"}, {"Aspect": "service", "VA": "6.43#6.88"}]}
+{"ID": "rest16_quad_train_626", "Text": "always a nice crowd , but never loud .", "Aspect_VA": [{"Aspect": "crowd", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_train_630", "Text": "however , it is jus too good to not praise it .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_633", "Text": "the menu has so many fish items and oysters .", "Aspect_VA": [{"Aspect": "menu", "VA": "5.08#6.29"}]}
+{"ID": "rest16_quad_train_638", "Text": "i highly recommend the sophia pizza .", "Aspect_VA": [{"Aspect": "sophia pizza", "VA": "7.22#7.41"}]}
+{"ID": "rest16_quad_train_640", "Text": "the food was mediocre at best but it was the horrible service that made me vow never to go back .", "Aspect_VA": [{"Aspect": "food", "VA": "4.89#5.51"}, {"Aspect": "service", "VA": "3.19#7.20"}]}
+{"ID": "rest16_quad_train_649", "Text": "mizu is home to creative and unique rolls not to found anywhere else .", "Aspect_VA": [{"Aspect": "rolls", "VA": "6.42#6.87"}]}
+{"ID": "rest16_quad_train_66", "Text": "this tiny restaurant is as cozy as it gets , with that certain parisian flair .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_train_668", "Text": "this is a nice pizza place with good selection of thin crust pizza including the basil slice .", "Aspect_VA": [{"Aspect": "pizza place", "VA": "6.77#6.93"}, {"Aspect": "selection of thin crust pizza", "VA": "6.42#6.86"}, {"Aspect": "basil slice", "VA": "6.57#6.68"}]}
+{"ID": "rest16_quad_train_670", "Text": "they smell like they stuff them with old canned vegetables like the spinach mushroom calzone .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_677", "Text": "the sandwiches are dry , tasteless and way overpriced .", "Aspect_VA": [{"Aspect": "sandwiches", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_693", "Text": "but who says murray ' s is anything about service .", "Aspect_VA": [{"Aspect": "service", "VA": "4.96#5.53"}]}
+{"ID": "rest16_quad_train_695", "Text": "do n ' t be fooled by crowds of people .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_699", "Text": "love pizza 33 . . .", "Aspect_VA": [{"Aspect": "pizza 33", "VA": "7.03#7.20"}]}
+{"ID": "rest16_quad_train_701", "Text": "it hits the spot every time", "Aspect_VA": []}
+{"ID": "rest16_quad_train_713", "Text": "the sushi was awful !", "Aspect_VA": [{"Aspect": "sushi", "VA": "3.15#7.49"}]}
+{"ID": "rest16_quad_train_723", "Text": "well , this place is so ghetto its not even funny .", "Aspect_VA": [{"Aspect": "place", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_733", "Text": "everything about this restaurant was special .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "7.01#7.22"}]}
+{"ID": "rest16_quad_train_735", "Text": "the flavors robust and subtle .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_737", "Text": "i ' m saving up for my next visit .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_741", "Text": "the wait staff is pleasant , fun , and for the most part gorgeous ( in the wonderful aesthetic beautification way , not in that she ' s - way - cuter - than - me - that - b @ # $ * way ) .", "Aspect_VA": [{"Aspect": "wait staff", "VA": "6.39#6.84"}]}
+{"ID": "rest16_quad_train_755", "Text": "i can not imagine you not rushing out to eat there .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_757", "Text": "i wish they would change back to what it was before .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_758", "Text": "the food now is inconsistent .", "Aspect_VA": [{"Aspect": "food", "VA": "3.75#6.99"}]}
+{"ID": "rest16_quad_train_759", "Text": "this is the kind of place you ' d like to take all your friends to and still keep a secret .", "Aspect_VA": [{"Aspect": "place", "VA": "6.18#6.47"}]}
+{"ID": "rest16_quad_train_76", "Text": "the seafood is amazing , there ' s a good wine list , and the ever - changing menu always offers some great surprises .", "Aspect_VA": [{"Aspect": "seafood", "VA": "7.46#7.70"}, {"Aspect": "wine list", "VA": "6.66#6.93"}, {"Aspect": "menu", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_760", "Text": "the setting is casual and romantic .", "Aspect_VA": [{"Aspect": "setting", "VA": "6.44#6.88"}]}
+{"ID": "rest16_quad_train_761", "Text": "prices are very good .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_780", "Text": "the only thing you can do here is walk in and eat . . but planning an event , especially a small , intimate one , forget about it .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_794", "Text": "but after last night , spice grill is the only place i ' m eating indian cuisine .", "Aspect_VA": [{"Aspect": "indian cuisine", "VA": "5.75#6.27"}]}
+{"ID": "rest16_quad_train_799", "Text": "if you are looking for a good quality , cheap eats - this is the place .", "Aspect_VA": [{"Aspect": "eats", "VA": "6.41#6.85"}]}
+{"ID": "rest16_quad_train_803", "Text": "their bagels are fine , but they are a little overcooked , and not really a ' special ' bagel experience .", "Aspect_VA": [{"Aspect": "bagels", "VA": "6.40#6.84"}]}
+{"ID": "rest16_quad_train_805", "Text": "drawbacks : service is slow and they do n ' t toast !", "Aspect_VA": [{"Aspect": "service", "VA": "3.95#6.30"}]}
+{"ID": "rest16_quad_train_81", "Text": "as a japanese native , i ' ve lived in the tristate area for over 8 years , but i was just so amazed at this place .", "Aspect_VA": [{"Aspect": "place", "VA": "7.54#7.88"}]}
+{"ID": "rest16_quad_train_812", "Text": "dessert is a joke . . . dont bother", "Aspect_VA": [{"Aspect": "dessert", "VA": "5.83#6.15"}]}
+{"ID": "rest16_quad_train_814", "Text": "the restaurant has a family feel , not least with regard to the portions which are enormous ; the veal alone could have single - handedly solved third world famine .", "Aspect_VA": [{"Aspect": "restaurant", "VA": "5.90#6.41"}, {"Aspect": "portions", "VA": "5.89#6.99"}, {"Aspect": "veal", "VA": "4.83#6.00"}]}
+{"ID": "rest16_quad_train_816", "Text": "the wine list is extensive and can easily hike up an otherwise reasonably priced meal .", "Aspect_VA": [{"Aspect": "wine list", "VA": "6.88#7.06"}, {"Aspect": "meal", "VA": "6.02#6.33"}]}
+{"ID": "rest16_quad_train_819", "Text": "a pleasant surprise .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_820", "Text": "go there to relax and feel like your somewhere else .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_824", "Text": "this is the perfect spot for meeting friends , having lunch , dinner , pre - theatre or after - theatre drinks !", "Aspect_VA": [{"Aspect": "spot", "VA": "7.44#7.68"}]}
+{"ID": "rest16_quad_train_829", "Text": "go there once and oh yes . . . you will go back . . . you will . . .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_83", "Text": "the signs , the specials menus , food , and even all the waitstaff are all totally japanese .", "Aspect_VA": [{"Aspect": "signs", "VA": "5.98#6.47"}, {"Aspect": "specials menus", "VA": "5.80#6.35"}, {"Aspect": "food", "VA": "6.06#6.58"}, {"Aspect": "waitstaff", "VA": "5.03#6.26"}]}
+{"ID": "rest16_quad_train_839", "Text": "cozy romantic atomosphere with only around 15 tables at most .", "Aspect_VA": [{"Aspect": "atomosphere", "VA": "6.42#6.87"}]}
+{"ID": "rest16_quad_train_843", "Text": "too bad the food was n ' t of the same heritage .", "Aspect_VA": [{"Aspect": "food", "VA": "4.12#6.13"}]}
+{"ID": "rest16_quad_train_845", "Text": "a real dissapointment .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_846", "Text": "but that was n ' t the icing on the cake : a tiramisu that resembled nothing i have ever had .", "Aspect_VA": [{"Aspect": "tiramisu", "VA": "4.92#5.71"}]}
+{"ID": "rest16_quad_train_851", "Text": "it ' s great to go for a quick lunch either alone or with a friend .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_852", "Text": "it ' s definately not a place to go if you want to impress someone .", "Aspect_VA": [{"Aspect": "place", "VA": "4.05#6.36"}]}
+{"ID": "rest16_quad_train_853", "Text": "however , if you want great food at a great price and do n ' t mind the decor , you ca n ' t beat this place .", "Aspect_VA": [{"Aspect": "food", "VA": "6.39#6.84"}, {"Aspect": "decor", "VA": "6.73#6.96"}]}
+{"ID": "rest16_quad_train_858", "Text": "the food is wonderful , tasty and filling , and the service is professional and friendly .", "Aspect_VA": [{"Aspect": "food", "VA": "6.41#6.86"}, {"Aspect": "service", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_862", "Text": "i have to say that i am pleasantly suprised and i will most likely stop in again if i am in the neighborhood .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_863", "Text": "they all know you .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_868", "Text": "i thought i had died and gone to heaven .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_869", "Text": "great spot , whether looking for a couple of drinks or quiet dinner .", "Aspect_VA": [{"Aspect": "spot", "VA": "6.42#6.87"}]}
+{"ID": "rest16_quad_train_870", "Text": "warm and friendly in the winter and terrific outdoor seating in the warmer months .", "Aspect_VA": [{"Aspect": "outdoor seating", "VA": "7.23#7.35"}]}
+{"ID": "rest16_quad_train_875", "Text": "probably would not go again . . .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_88", "Text": "decent wine at reasonable prices .", "Aspect_VA": [{"Aspect": "wine", "VA": "6.43#6.87"}]}
+{"ID": "rest16_quad_train_880", "Text": "best reuben sandwich ever !", "Aspect_VA": [{"Aspect": "reuben sandwich", "VA": "7.45#7.72"}]}
+{"ID": "rest16_quad_train_886", "Text": "it just was n ' t thai .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_893", "Text": "authentic pakistani food .", "Aspect_VA": [{"Aspect": "pakistani food", "VA": "7.18#7.42"}]}
+{"ID": "rest16_quad_train_897", "Text": "bottles of wine are cheap and good .", "Aspect_VA": [{"Aspect": "bottles of wine", "VA": "6.43#6.88"}]}
+{"ID": "rest16_quad_train_898", "Text": "what more could you want ?", "Aspect_VA": []}
+{"ID": "rest16_quad_train_903", "Text": "this is the perfect date spot for williamsburg couples .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_904", "Text": "the jukebox plays everything from italian opera to the strokes .", "Aspect_VA": [{"Aspect": "jukebox", "VA": "6.36#6.52"}]}
+{"ID": "rest16_quad_train_907", "Text": "if only they delivered , they ' d make a mint !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_917", "Text": "went here last night - nice decor , good service , but the food was surprisingly excellent .", "Aspect_VA": [{"Aspect": "decor", "VA": "6.82#7.04"}, {"Aspect": "service", "VA": "6.63#6.88"}, {"Aspect": "food", "VA": "7.44#7.62"}]}
+{"ID": "rest16_quad_train_919", "Text": "ca n ' t wait to go back .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_92", "Text": "the service is excellent , the decor is great , and the food is delicious and comes in large portions .", "Aspect_VA": [{"Aspect": "service", "VA": "7.47#7.70"}, {"Aspect": "decor", "VA": "7.35#7.56"}, {"Aspect": "food", "VA": "7.41#7.65"}, {"Aspect": "portions", "VA": "6.89#7.21"}]}
+{"ID": "rest16_quad_train_924", "Text": "rao ' s has the best service and atmosphere in nyc .", "Aspect_VA": [{"Aspect": "service", "VA": "7.40#7.60"}, {"Aspect": "atmosphere", "VA": "7.41#7.61"}]}
+{"ID": "rest16_quad_train_927", "Text": "we recently decided to try this location , and to our delight , they have outdoor seating , perfect since i had my yorkie with me .", "Aspect_VA": [{"Aspect": "outdoor seating", "VA": "6.39#6.84"}]}
+{"ID": "rest16_quad_train_930", "Text": "staff is very accomodating .", "Aspect_VA": [{"Aspect": "staff", "VA": "7.07#7.33"}]}
+{"ID": "rest16_quad_train_938", "Text": "you must have the crabmeat lasagna which is out of this world and the chocolate bread pudding for dessert .", "Aspect_VA": [{"Aspect": "crabmeat lasagna", "VA": "7.47#7.59"}, {"Aspect": "chocolate bread pudding", "VA": "6.69#6.91"}]}
+{"ID": "rest16_quad_train_944", "Text": "everyone was more then happy with his choices .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_949", "Text": "simply some good tasting chinese food at incredible prices . . .", "Aspect_VA": [{"Aspect": "chinese food", "VA": "6.40#6.85"}]}
+{"ID": "rest16_quad_train_958", "Text": "a great place to meet up for some food and drinks . . .", "Aspect_VA": [{"Aspect": "place", "VA": "7.00#7.16"}]}
+{"ID": "rest16_quad_train_96", "Text": "the hostess is rude to the point of being offensive .", "Aspect_VA": [{"Aspect": "hostess", "VA": "6.41#6.86"}]}
+{"ID": "rest16_quad_train_963", "Text": "no thanks ! ! !", "Aspect_VA": []}
+{"ID": "rest16_quad_train_970", "Text": "with so many good restaurants on the uws , i do n ' t need overpriced food , absurdly arrogant wait - staff who do n ' t recognize they work at a glorified diner , clumsy service , and management that does n ' t care .", "Aspect_VA": [{"Aspect": "food", "VA": "4.74#6.35"}, {"Aspect": "wait - staff", "VA": "3.82#6.73"}, {"Aspect": "service", "VA": "3.75#6.97"}, {"Aspect": "management", "VA": "4.02#6.70"}]}
+{"ID": "rest16_quad_train_974", "Text": "he offers subpar service and has no personality .", "Aspect_VA": [{"Aspect": "service", "VA": "4.61#5.75"}]}
+{"ID": "rest16_quad_train_976", "Text": "there is no excuse for such lousy service !", "Aspect_VA": [{"Aspect": "service", "VA": "3.94#6.64"}]}
+{"ID": "rest16_quad_train_986", "Text": "personal pans are the perfect size for those hungry nights .", "Aspect_VA": [{"Aspect": "personal pans", "VA": "7.42#7.60"}]}
+{"ID": "rest16_quad_train_987", "Text": "i heartily recommend .", "Aspect_VA": []}
+{"ID": "rest16_quad_train_989", "Text": "never have i had such dramatic delivery guys ( a lot of huffing and panting and muttering under breath b / c i live in a walkup ) who always seem disappointed with their tips .", "Aspect_VA": [{"Aspect": "delivery guys", "VA": "4.07#7.16"}]}
+{"ID": "rest16_quad_train_994", "Text": "i would say that all was fine and tasty but the heaviness on my stomach someting that i ca n ' t not mention or undermine .", "Aspect_VA": []}
