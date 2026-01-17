@@ -148,16 +148,16 @@ def main():
         model_path = os.path.join(args.pretrained_model_dir, "va_roberta_multilingual_best.pth")
         if os.path.exists(model_path):
             use_pretrained = True
-            print(f"✅ Found pretrained model: {model_path}")
+            print(f" Found pretrained model: {model_path}")
         else:
             # Try HuggingFace format as fallback
             try:
                 config = AutoConfig.from_pretrained(args.pretrained_model_dir)
                 base_model_name = config.name_or_path if hasattr(config, 'name_or_path') else args.model_name
                 use_pretrained = True
-                print(f"✅ Found HuggingFace model: {args.pretrained_model_dir}")
+                print(f" Found HuggingFace model: {args.pretrained_model_dir}")
             except Exception:
-                print(f"⚠️  Pretrained model not found in: {args.pretrained_model_dir}")
+                print(f"  Pretrained model not found in: {args.pretrained_model_dir}")
                 print("   Using base model instead")
                 use_pretrained = False
     
@@ -167,7 +167,7 @@ def main():
     # Reduce batch size for large models to avoid OOM
     if 'large' in base_model_name.lower():
         CFG.batch_size = 2
-        print(f"⚠️  Large model detected, reducing batch size to {CFG.batch_size}")
+        print(f"  Large model detected, reducing batch size to {CFG.batch_size}")
     
     if use_pretrained and model_path and os.path.exists(model_path):
         # Load .pth checkpoint
@@ -180,14 +180,14 @@ def main():
                 model.load_state_dict(checkpoint['state_dict'])
             else:
                 model.load_state_dict(checkpoint)
-            print(f"✅ Loaded pretrained model weights from: {model_path}")
+            print(f" Loaded pretrained model weights from: {model_path}")
         except Exception as e:
-            print(f"⚠️  Error loading pretrained model: {e}")
+            print(f"  Error loading pretrained model: {e}")
             print("   Using base model instead")
     elif use_pretrained:
-        print("⚠️  Pretrained model path not found, using base model")
+        print("  Pretrained model path not found, using base model")
     else:
-        print("✅ Using base model (no pretraining)")
+        print(" Using base model (no pretraining)")
     
     model = model.to(CFG.device)
     
@@ -209,7 +209,7 @@ def main():
                 break
         
         if train_file is None:
-            print(f"⚠️  Training file not found for {args.lang}_{domain}")
+            print(f"  Training file not found for {args.lang}_{domain}")
             continue
         
         # Load test data
@@ -224,7 +224,7 @@ def main():
                 break
         
         if test_file is None:
-            print(f"⚠️  Test file not found for {args.lang}_{domain}")
+            print(f"  Test file not found for {args.lang}_{domain}")
             continue
         
         # Process data
@@ -250,12 +250,12 @@ def main():
         
         # Skip training if --skip_training flag is set (for experiment 2)
         if args.skip_training:
-            print("⚠️  Skipping training (inference only mode)")
+            print("  Skipping training (inference only mode)")
             print("   Loading best model if available, otherwise using current model...")
             best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
             if os.path.exists(best_model_path):
                 model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
-                print(f"✅ Loaded existing model: {best_model_path}")
+                print(f" Loaded existing model: {best_model_path}")
         else:
             # Training setup
             criterion = nn.MSELoss()
@@ -320,7 +320,7 @@ def main():
             }
             with open(results_json, 'w', encoding='utf-8') as f:
                 json.dump(training_results, f, indent=2, ensure_ascii=False)
-            print("✅ Inference-only mode: Skipping training")
+            print(" Inference-only mode: Skipping training")
         else:
             # Training loop with early stopping
             best_rmse = float('inf')
@@ -371,15 +371,15 @@ def main():
                         epoch_result['is_best'] = True
                         best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
                         torch.save(model.state_dict(), best_model_path)
-                        print(f"✅ Saved best model (RMSE: {best_rmse:.4f})")
-                        log_file.write(f"  ✅ Best model saved (RMSE: {best_rmse:.4f})\n")
+                        print(f" Saved best model (RMSE: {best_rmse:.4f})")
+                        log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
                     else:
                         patience_counter += 1
                         log_file.write(f"  Patience counter: {patience_counter}/{CFG.early_stopping_patience}\n")
                         if patience_counter >= CFG.early_stopping_patience:
                             early_stopped = True
                             print(f"Early stopping at epoch {epoch+1}")
-                            log_file.write(f"  ⚠️  Early stopping triggered\n")
+                            log_file.write(f"    Early stopping triggered\n")
                             break
                     
                     # Add epoch result to training results
@@ -432,7 +432,7 @@ def main():
                 best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
                 if os.path.exists(best_model_path):
                     model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
-                    print(f"✅ Loaded best model for prediction")
+                    print(f" Loaded best model for prediction")
         
         # Generate predictions
         print(f"\nGenerating predictions for: {test_file}")
@@ -502,12 +502,12 @@ def main():
                 }
                 f.write(json.dumps(output_record, ensure_ascii=False) + '\n')
         
-        print(f"✅ Predictions saved:")
+        print(f" Predictions saved:")
         print(f"  - {output_file} ({len(predictions)} records)")
         print(f"  - {predictions_file} (timestamped copy)")
     
     print(f"\n{'='*60}")
-    print(f"✅ Fine-tuning completed!")
+    print(f" Fine-tuning completed!")
     print(f"Predictions saved to: {pred_dir}")
     print(f"{'='*60}")
 
