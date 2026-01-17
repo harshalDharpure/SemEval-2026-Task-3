@@ -156,8 +156,13 @@ def main():
         base_model_name = config.name_or_path if hasattr(config, 'name_or_path') else args.model_name
                 use_pretrained = True
                 print(f" Found HuggingFace model: {args.pretrained_model_dir}")
+<<<<<<< HEAD
     except Exception:
                 print(f"Warning:  Pretrained model not found in: {args.pretrained_model_dir}")
+=======
+            except Exception:
+                print(f"  Pretrained model not found in: {args.pretrained_model_dir}")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
                 print("   Using base model instead")
                 use_pretrained = False
     
@@ -167,7 +172,11 @@ def main():
     # Reduce batch size for large models to avoid OOM
     if 'large' in base_model_name.lower():
         CFG.batch_size = 2
+<<<<<<< HEAD
         print(f"Warning:  Large model detected, reducing batch size to {CFG.batch_size}")
+=======
+        print(f"  Large model detected, reducing batch size to {CFG.batch_size}")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
     
     if use_pretrained and model_path and os.path.exists(model_path):
         # Load .pth checkpoint
@@ -182,10 +191,17 @@ def main():
                 model.load_state_dict(checkpoint)
             print(f" Loaded pretrained model weights from: {model_path}")
         except Exception as e:
+<<<<<<< HEAD
             print(f"Warning:  Error loading pretrained model: {e}")
             print("   Using base model instead")
     elif use_pretrained:
         print("Warning:  Pretrained model path not found, using base model")
+=======
+            print(f"  Error loading pretrained model: {e}")
+            print("   Using base model instead")
+    elif use_pretrained:
+        print("  Pretrained model path not found, using base model")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
     else:
         print(" Using base model (no pretraining)")
     
@@ -209,7 +225,11 @@ def main():
                 break
         
         if train_file is None:
+<<<<<<< HEAD
             print(f"Warning:  Training file not found for {args.lang}_{domain}")
+=======
+            print(f"  Training file not found for {args.lang}_{domain}")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
             continue
         
         # Load test data
@@ -224,7 +244,11 @@ def main():
                 break
         
         if test_file is None:
+<<<<<<< HEAD
             print(f"Warning:  Test file not found for {args.lang}_{domain}")
+=======
+            print(f"  Test file not found for {args.lang}_{domain}")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
             continue
         
         # Process data
@@ -250,7 +274,11 @@ def main():
         
         # Skip training if --skip_training flag is set (for experiment 2)
         if args.skip_training:
+<<<<<<< HEAD
             print("Warning:  Skipping training (inference only mode)")
+=======
+            print("  Skipping training (inference only mode)")
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
             print("   Loading best model if available, otherwise using current model...")
             best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
             if os.path.exists(best_model_path):
@@ -369,19 +397,35 @@ def main():
                 best_rmse = val_rmse
                 patience_counter = 0
                         epoch_result['is_best'] = True
+<<<<<<< HEAD
                 best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
                 torch.save(model.state_dict(), best_model_path)
                 print(f" Saved best model (RMSE: {best_rmse:.4f})")
                         log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
             else:
                 patience_counter += 1
+=======
+                        best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
+                        torch.save(model.state_dict(), best_model_path)
+                        print(f" Saved best model (RMSE: {best_rmse:.4f})")
+                        log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
+                    else:
+                        patience_counter += 1
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
                         log_file.write(f"  Patience counter: {patience_counter}/{CFG.early_stopping_patience}\n")
                 if patience_counter >= CFG.early_stopping_patience:
                             early_stopped = True
+<<<<<<< HEAD
                     print(f"Early stopping at epoch {epoch+1}")
                             log_file.write(f"  Warning:  Early stopping triggered\n")
                     break
         
+=======
+                            print(f"Early stopping at epoch {epoch+1}")
+                            log_file.write(f"    Early stopping triggered\n")
+                            break
+                    
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
                     # Add epoch result to training results
                     training_results['epochs_data'].append(epoch_result)
                     
@@ -431,7 +475,11 @@ def main():
             if not args.skip_training:
         best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
                 if os.path.exists(best_model_path):
+<<<<<<< HEAD
         model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
+=======
+                    model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
+>>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
                     print(f" Loaded best model for prediction")
         
         # Generate predictions
