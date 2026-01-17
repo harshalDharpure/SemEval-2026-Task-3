@@ -1,6 +1,6 @@
 # Large Model Experiments Plan
 
-## 📊 Model Size Comparison
+##  Model Size Comparison
 
 | Model | Parameters | Memory (approx) | Training Time (per language) |
 |-------|------------|-----------------|----------------------------|
@@ -9,12 +9,12 @@
 
 **Note**: XL variant doesn't exist for XLM-RoBERTa. Only base and large are available.
 
-## ⏱️ Time Estimates
+## Time Estimates
 
 ### Current Status (Base Model)
-- ✅ Experiment 1: Complete (3 languages)
-- ✅ Experiment 2: Complete (3 languages) 
-- ✅ Experiment 3: Complete (3 languages)
+- [OK] Experiment 1: Complete (3 languages)
+- [OK] Experiment 2: Complete (3 languages) 
+- [OK] Experiment 3: Complete (3 languages)
 - **Total time taken**: ~2-3 hours
 
 ### If We Add Large Model Experiments
@@ -30,10 +30,10 @@
 - **Total additional time**: ~30 min
 - **Total project time**: ~3-4 hours
 
-## 🎮 GPU Resources
+## GPU Resources
 
 Available GPUs:
-- **GPU 3**: 19GB free ⭐ (Best for large model)
+- **GPU 3**: 19GB free  (Best for large model)
 - GPU 0: 1.3GB free
 - GPU 1: 3.9GB free
 - GPU 2: 3.4GB free
@@ -41,7 +41,7 @@ Available GPUs:
 
 **Recommendation**: Use GPU 3 for large model experiments.
 
-## 💡 Recommendations
+##  Recommendations
 
 ### Option A: Full Large Model Experiments (Best Results)
 **Pros:**
@@ -77,7 +77,7 @@ Available GPUs:
 - Might miss potential improvements
 - No comparison with larger models
 
-## 🎯 My Recommendation
+##  My Recommendation
 
 **Go with Option B: Quick Test**
 
@@ -92,7 +92,7 @@ Available GPUs:
 - If large model doesn't help much, we save time
 - If it helps significantly, we can expand
 
-## 🚀 Implementation Plan
+##  Implementation Plan
 
 If you want to proceed:
 
@@ -108,13 +108,13 @@ If you want to proceed:
    python3 run_all_experiments.py --experiments 1,3 --languages eng rus ukr --domains restaurant --model_name xlm-roberta-large
    ```
 
-## 📈 Expected Outcomes
+##  Expected Outcomes
 
 **Best Case**: Large model improves RMSE by 5-10% (e.g., 0.58 → 0.52-0.55)
 **Realistic**: Large model similar performance (±2-3%)
 **Worst Case**: Large model slightly worse (overfitting)
 
-## ⚠️ Considerations
+## [WARN] Considerations
 
 1. **Batch Size**: May need to reduce from 4 to 2 for large model
 2. **Memory**: Monitor GPU memory usage
@@ -126,6 +126,6 @@ If you want to proceed:
 **My Vote**: **Option B (Quick Test)** - Validate with 30 min investment, then decide.
 
 What do you think? Should we:
-1. ✅ Quick test (30 min) - Recommended
+1. [OK] Quick test (30 min) - Recommended
 2. Full experiments (2-3 hours)
 3. Skip large models (current results are excellent)

@@ -2,7 +2,7 @@
 
 This folder contains ensemble methods to combine predictions from multiple models to improve performance.
 
-## 📁 Structure
+##  Structure
 
 ```
 ensemble/
@@ -13,14 +13,14 @@ ensemble/
 └── configs/                   # Ensemble configurations
 ```
 
-## 🎯 Ensemble Strategies
+##  Ensemble Strategies
 
 1. **Equal Weight Average**: Simple average of all model predictions
 2. **Weighted Average**: Weighted average (default: Exp3=0.7, Exp1=0.3)
 3. **Median**: Median of all predictions (robust to outliers)
 4. **Best Model**: Select prediction from best performing model
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Run All Ensemble Experiments
 
@@ -40,26 +40,26 @@ python3 ensemble_combiner.py \
     --weights 0.3 0.7
 ```
 
-## 📊 Ensemble Combinations
+##  Ensemble Combinations
 
 - **exp1_exp3**: Combine Experiment 1 (direct fine-tuning) + Experiment 3 (VA pretrained + fine-tuning)
 - **base_large**: Combine base model + large model predictions
 - **all_models**: Combine all available models
 
-## 📈 Expected Improvements
+##  Expected Improvements
 
 - **5-10% RMSE reduction** compared to single best model
 - **More robust predictions** through model diversity
 - **Better generalization** across different languages
 
-## 📝 Output Files
+##  Output Files
 
 - `results/{ensemble}_{strategy}/{lang}/ensemble_{lang}_{domain}_{timestamp}.jsonl` - Ensemble predictions
 - `results/{ensemble}_{strategy}/{lang}/ensemble_{lang}_{domain}_{timestamp}_metrics.json` - Evaluation metrics
 - `results/{ensemble}_{strategy}/{lang}/ensemble_{lang}_{domain}_{timestamp}_config.json` - Ensemble configuration
 - `results/ensemble_results_summary.csv` - Summary of all experiments
 
-## 🔍 Evaluation
+##  Evaluation
 
 Ensemble predictions are automatically evaluated using the official evaluation script:
 - RMSE_VA: Root Mean Square Error for Valence-Arousal

@@ -184,20 +184,20 @@ def main():
     predictions_list = []
     for pred_file in args.pred_files:
         if not os.path.exists(pred_file):
-            print(f"⚠️  Warning: {pred_file} not found, skipping...")
+            print(f"Warning:  Warning: {pred_file} not found, skipping...")
             continue
         pred_dict = load_predictions(pred_file)
         predictions_list.append(pred_dict)
-        print(f"  ✅ Loaded {len(pred_dict)} records from {os.path.basename(pred_file)}")
+        print(f"   Loaded {len(pred_dict)} records from {os.path.basename(pred_file)}")
     
     if not predictions_list:
-        print("❌ No valid prediction files found!")
+        print("Error: No valid prediction files found!")
         return
     
     # Validate weights
     if args.strategy == 'weighted_avg' and args.weights:
         if len(args.weights) != len(predictions_list):
-            print(f"⚠️  Warning: Number of weights ({len(args.weights)}) doesn't match number of models ({len(predictions_list)})")
+            print(f"Warning:  Warning: Number of weights ({len(args.weights)}) doesn't match number of models ({len(predictions_list)})")
             print("   Using equal weights instead")
             args.weights = None
     
@@ -212,7 +212,7 @@ def main():
     
     # Save combined predictions
     save_predictions(combined, args.output_file)
-    print(f"✅ Saved ensemble predictions to: {args.output_file}")
+    print(f" Saved ensemble predictions to: {args.output_file}")
     print(f"   Total records: {len(combined)}")
     
     # Save config
@@ -230,7 +230,7 @@ def main():
     config_file = args.output_file.replace('.jsonl', '_config.json')
     with open(config_file, 'w', encoding='utf-8') as f:
         json.dump(config, f, indent=2, ensure_ascii=False)
-    print(f"✅ Saved ensemble config to: {config_file}")
+    print(f" Saved ensemble config to: {config_file}")
 
 
 if __name__ == '__main__':

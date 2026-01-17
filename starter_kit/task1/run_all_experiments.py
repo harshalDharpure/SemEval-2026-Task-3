@@ -85,7 +85,7 @@ def run_experiment_2(lang, domain, model_name=MODEL_NAME):
     # Check if pretrained model exists
     pretrained_model = os.path.join(PRETRAIN_DIR, 'va_roberta_multilingual_best.pth')
     if not os.path.exists(pretrained_model):
-        print(f"⚠️  Pretrained model not found: {pretrained_model}")
+        print(f"Warning:  Pretrained model not found: {pretrained_model}")
         print("   Run pretraining first!")
         return {'status': 'failed', 'error': 'Pretrained model not found'}
     
@@ -126,7 +126,7 @@ def run_experiment_3(lang, domain, model_name=MODEL_NAME):
     # Check if pretrained model exists
     pretrained_model = os.path.join(PRETRAIN_DIR, 'va_roberta_multilingual_best.pth')
     if not os.path.exists(pretrained_model):
-        print(f"⚠️  Pretrained model not found: {pretrained_model}")
+        print(f"Warning:  Pretrained model not found: {pretrained_model}")
         print("   Run pretraining first!")
         return {'status': 'failed', 'error': 'Pretrained model not found'}
     
@@ -155,7 +155,7 @@ def evaluate_predictions(pred_file, gold_file):
     eval_script = os.path.join(BASE_DIR, 'evaluation_script', 'metrics_subtask_1_2_3.py')
     
     if not os.path.exists(eval_script):
-        print(f"⚠️  Evaluation script not found: {eval_script}")
+        print(f"Warning:  Evaluation script not found: {eval_script}")
         return None
     
     if not os.path.exists(pred_file) or not os.path.exists(gold_file):
@@ -215,7 +215,7 @@ def collect_results():
     # Create DataFrame
     df = pd.DataFrame(results)
     df.to_csv(RESULTS_TABLE, index=False)
-    print(f"\n✅ Results table saved: {RESULTS_TABLE}")
+    print(f"\n Results table saved: {RESULTS_TABLE}")
     return df
 
 def get_result_from_dir(exp_dir, lang, domain, exp_type):
@@ -299,7 +299,7 @@ def select_best_model(df):
                 best_models.append(best.to_dict())
                 print(f"  Best for {lang}: {best['model']} (RMSE: {best['eval_rmse_va']:.4f})")
             else:
-                print(f"  ⚠️  No valid results for {lang}")
+                print(f"  Warning:  No valid results for {lang}")
     
     # Save best models
     submission_dir = os.path.join(EXPERIMENTS_DIR, 'submission')
@@ -314,7 +314,7 @@ def select_best_model(df):
         best_df = pd.DataFrame(best_models)
         best_table = os.path.join(submission_dir, 'best_models_table.csv')
         best_df.to_csv(best_table, index=False)
-        print(f"\n✅ Best models selected and saved:")
+        print(f"\n Best models selected and saved:")
         print(f"  - JSON: {submission_file}")
         print(f"  - CSV: {best_table}")
     
@@ -354,7 +354,7 @@ def main():
             ]
             subprocess.run(cmd)
         else:
-            print(f"✅ Pretrained model already exists: {pretrained_model}")
+            print(f" Pretrained model already exists: {pretrained_model}")
     
     # Run experiments
     all_results = []
@@ -389,10 +389,10 @@ def main():
         print("="*60)
         best_models = select_best_model(df)
     else:
-        print("⚠️  No results collected. Make sure experiments completed successfully.")
+        print("Warning:  No results collected. Make sure experiments completed successfully.")
     
     print("\n" + "="*60)
-    print("✅ All Experiments Completed!")
+    print(" All Experiments Completed!")
     print("="*60)
     print(f"Results table: {RESULTS_TABLE}")
     print(f"Best models: {os.path.join(EXPERIMENTS_DIR, 'submission', 'best_models.json')}")

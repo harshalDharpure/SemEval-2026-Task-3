@@ -15,21 +15,21 @@ EXP1_PROCESS=$(ps aux | grep "run_all_experiments.*experiments 1.*large" | grep 
 EXP3_PROCESS=$(ps aux | grep "run_all_experiments.*experiments 3.*large" | grep -v grep)
 
 if [ -n "$EXP1_PROCESS" ]; then
-    echo "✅ Experiment 1 (Large) is running"
+    echo " Experiment 1 (Large) is running"
     echo "$EXP1_PROCESS" | awk '{print "  PID:", $2, "| CPU:", $3"%", "| Memory:", $4"%"}'
 else
-    echo "❌ Experiment 1 (Large) process not found"
+    echo "Error: Experiment 1 (Large) process not found"
 fi
 
 if [ -n "$EXP3_PROCESS" ]; then
-    echo "✅ Experiment 3 (Large) is running"
+    echo " Experiment 3 (Large) is running"
     echo "$EXP3_PROCESS" | awk '{print "  PID:", $2, "| CPU:", $3"%", "| Memory:", $4"%"}'
 else
-    echo "❌ Experiment 3 (Large) process not found"
+    echo "Error: Experiment 3 (Large) process not found"
 fi
 
 echo ""
-echo "📁 Experiment 1 (Large) Progress:"
+echo " Experiment 1 (Large) Progress:"
 for lang in eng rus ukr; do
     exp_dir="experiments/exp1_direct_finetune/${lang}_restaurant"
     if [ -d "$exp_dir" ]; then
@@ -48,7 +48,7 @@ for lang in eng rus ukr; do
 done
 
 echo ""
-echo "📁 Experiment 3 (Large) Progress:"
+echo " Experiment 3 (Large) Progress:"
 for lang in eng rus ukr; do
     exp_dir="experiments/exp3_va_finetuned/${lang}_restaurant"
     if [ -d "$exp_dir" ]; then
@@ -67,11 +67,11 @@ for lang in eng rus ukr; do
 done
 
 echo ""
-echo "🎮 GPU 3 Status:"
+echo "GPU 3 Status:"
 nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv,noheader | grep "^3," | awk -F', ' '{printf "  Memory: %s used, %s free | Utilization: %s\n", $2, $3, $4}'
 
 echo ""
-echo "📝 Latest Logs:"
+echo " Latest Logs:"
 LATEST_EXP1=$(ls -t exp1_large_*.log 2>/dev/null | head -1)
 LATEST_EXP3=$(ls -t exp3_large_*.log 2>/dev/null | head -1)
 
@@ -87,7 +87,7 @@ fi
 
 echo ""
 echo "=========================================="
-echo "💡 Estimated Time Remaining:"
+echo " Estimated Time Remaining:"
 echo "  - Per language: ~20-30 minutes"
 echo "  - Total (6 experiments): ~2-3 hours"
 echo "=========================================="

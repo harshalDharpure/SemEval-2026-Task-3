@@ -10,23 +10,23 @@ echo "Time: $(date)"
 echo ""
 
 # Check running processes
-echo "📊 Running Processes:"
+echo " Running Processes:"
 RUNNING=$(ps aux | grep -E "(run_all_experiments|pretrain|finetune)" | grep -v grep | wc -l)
 if [ $RUNNING -gt 0 ]; then
-    echo "  ✅ $RUNNING experiment process(es) running"
+    echo "   $RUNNING experiment process(es) running"
     ps aux | grep -E "(run_all_experiments|pretrain|finetune)" | grep -v grep | awk '{print "    PID:", $2, "|", $11, $12, $13, $14}'
 else
-    echo "  ⚠️  No experiments running"
+    echo "  Warning:  No experiments running"
 fi
 echo ""
 
 # GPU Status
-echo "🎮 GPU Status:"
+echo "GPU Status:"
 nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader | head -1 | awk -F', ' '{printf "  GPU %s: %s | Usage: %s | Memory: %s/%s | Temp: %s°C\n", $1, $2, $3, $4, $5, $6}'
 echo ""
 
 # Experiment Progress
-echo "📁 Experiment Progress:"
+echo " Experiment Progress:"
 if [ -d "experiments" ]; then
     for exp in exp1_direct_finetune exp2_va_pretrained exp3_va_finetuned; do
         exp_dir="experiments/$exp"
@@ -49,9 +49,9 @@ if [ -d "experiments" ]; then
                             if [ -n "$latest_json" ]; then
                                 # Check if training completed
                                 if grep -q "training_completed" "$latest_json" 2>/dev/null; then
-                                    echo "      ✅ $lang_name: Completed"
+                                    echo "       $lang_name: Completed"
                                 else
-                                    echo "      ⏳ $lang_name: In progress"
+                                    echo "      IN PROGRESS $lang_name: In progress"
                                 fi
                             fi
                         fi
@@ -66,7 +66,7 @@ fi
 echo ""
 
 # Latest Results
-echo "📈 Latest Results:"
+echo " Latest Results:"
 LATEST_RESULTS=$(find experiments -name "*_results_*.json" -type f -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -1 | cut -d' ' -f2-)
 if [ -n "$LATEST_RESULTS" ]; then
     echo "  Latest: $(basename $LATEST_RESULTS)"
@@ -84,9 +84,9 @@ try:
     print(f"    Best RMSE: {data.get('best_rmse', data.get('final_best_rmse', 'N/A'))}")
     print(f"    Epochs: {data.get('total_epochs_trained', len(data.get('epochs_data', [])))}")
     if data.get('training_completed'):
-        print(f"    Status: ✅ Completed")
+        print(f"    Status:  Completed")
     else:
-        print(f"    Status: ⏳ In progress")
+        print(f"    Status: IN PROGRESS In progress")
 except Exception as e:
     print(f"    Error reading: {e}")
 EOF
@@ -97,7 +97,7 @@ fi
 echo ""
 
 # Log Status
-echo "📝 Log Files:"
+echo " Log Files:"
 LATEST_LOG=$(ls -t experiments_*.log 2>/dev/null | head -1)
 if [ -n "$LATEST_LOG" ]; then
     echo "  Latest: $LATEST_LOG"
@@ -110,30 +110,30 @@ fi
 echo ""
 
 # Results Table Status
-echo "📊 Results Table:"
+echo " Results Table:"
 if [ -f "experiments/experiment_results.csv" ]; then
     ROW_COUNT=$(wc -l < experiments/experiment_results.csv)
-    echo "  ✅ experiment_results.csv exists ($((ROW_COUNT-1)) experiments)"
+    echo "   experiment_results.csv exists ($((ROW_COUNT-1)) experiments)"
     echo "  Preview:"
     head -5 experiments/experiment_results.csv | column -t -s',' 2>/dev/null | sed 's/^/    /' || head -3 experiments/experiment_results.csv | sed 's/^/    /'
 else
-    echo "  ⏳ Will be created after all experiments complete"
+    echo "  IN PROGRESS Will be created after all experiments complete"
 fi
 echo ""
 
 # Best Models Status
-echo "🏆 Best Models:"
+echo " Best Models:"
 if [ -f "experiments/submission/best_models.json" ]; then
-    echo "  ✅ Best models selected"
+    echo "   Best models selected"
     echo "  Preview:"
     head -15 experiments/submission/best_models.json | sed 's/^/    /'
 else
-    echo "  ⏳ Will be selected after all experiments complete"
+    echo "  IN PROGRESS Will be selected after all experiments complete"
 fi
 echo ""
 
 echo "=========================================="
-echo "💡 Tips:"
+echo " Tips:"
 echo "  - Monitor continuously: watch -n 10 bash monitor_experiments.sh"
 echo "  - View live log: tail -f experiments_*.log"
 echo "  - Check GPU: watch -n 1 nvidia-smi"

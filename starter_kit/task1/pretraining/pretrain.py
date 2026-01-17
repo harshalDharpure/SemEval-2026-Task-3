@@ -141,16 +141,16 @@ def process_data(jsonl_data):
         
         # Handle Aspect_VA format (Task 1)
         if 'Aspect_VA' in record:
-            for aspect_va in record.get('Aspect_VA', []):
-                aspect = aspect_va['Aspect']
-                va_str = aspect_va['VA']
-                valence, arousal = map(float, va_str.split('#'))
-                processed.append({
-                    'Text': text,
-                    'Aspect': aspect,
-                    'Valence': valence,
-                    'Arousal': arousal
-                })
+        for aspect_va in record.get('Aspect_VA', []):
+            aspect = aspect_va['Aspect']
+            va_str = aspect_va['VA']
+            valence, arousal = map(float, va_str.split('#'))
+            processed.append({
+                'Text': text,
+                'Aspect': aspect,
+                'Valence': valence,
+                'Arousal': arousal
+            })
         
         # Handle Quadruplet format (Task 3) - extract Aspect and VA
         elif 'Quadruplet' in record:
@@ -352,15 +352,15 @@ def main():
         log_file.write(f"Languages: {', '.join(args.languages)}\n")
         log_file.write(f"Total samples: {len(all_data)}\n")
         log_file.write(f"{'='*60}\n\n")
-        
-        for epoch in range(CFG.epochs):
+    
+    for epoch in range(CFG.epochs):
             epoch_start = datetime.now()
-            print(f"\nEpoch {epoch+1}/{CFG.epochs}")
+        print(f"\nEpoch {epoch+1}/{CFG.epochs}")
             log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
             
-            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
-            val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
-            
+        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
+        val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
+        
             epoch_time = (datetime.now() - epoch_start).total_seconds()
             print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f} (Time: {epoch_time:.2f}s)")
             log_file.write(f"  Train Loss: {train_loss:.4f}\n")
@@ -378,15 +378,15 @@ def main():
                 'timestamp': epoch_start.strftime('%Y-%m-%d %H:%M:%S'),
                 'epoch_time_seconds': epoch_time
             }
-            
-            # Save best model
-            if val_rmse < best_rmse:
-                best_rmse = val_rmse
+        
+        # Save best model
+        if val_rmse < best_rmse:
+            best_rmse = val_rmse
                 epoch_result['is_best'] = True
-                best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
-                torch.save(model.state_dict(), best_model_path)
-                print(f"✅ Saved best model (RMSE: {best_rmse:.4f})")
-                log_file.write(f"  ✅ Best model saved (RMSE: {best_rmse:.4f})\n")
+            best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
+            torch.save(model.state_dict(), best_model_path)
+            print(f" Saved best model (RMSE: {best_rmse:.4f})")
+                log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
             
             # Add to results
             training_results['epochs_data'].append(epoch_result)
@@ -430,7 +430,7 @@ def main():
         log_file.write(f"Total epochs: {len(training_results['epochs_data'])}\n")
         log_file.write(f"{'='*60}\n")
     
-    print(f"\n✅ Pretraining completed!")
+    print(f"\n Pretraining completed!")
     print(f"Best RMSE: {best_rmse:.4f}")
     print(f"Models saved to: {args.output_dir}")
     print(f"\nResults saved to separate files:")

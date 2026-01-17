@@ -107,7 +107,7 @@ Epoch 1/5 - 2026-01-14 00:15:23
   Val Loss: 0.4567
   Val RMSE: 0.3456
   Time: 45.67s
-  ✅ Best model saved (RMSE: 0.3456)
+  [OK] Best model saved (RMSE: 0.3456)
 ...
 ```
 
@@ -158,10 +158,10 @@ Example:
 - `finetune_eng_restaurant_config_20260114_001459.json`
 
 This ensures:
-- ✅ No file overwrites
-- ✅ Easy to track experiment runs
-- ✅ Can compare multiple runs
-- ✅ Chronological ordering
+- [OK] No file overwrites
+- [OK] Easy to track experiment runs
+- [OK] Can compare multiple runs
+- [OK] Chronological ordering
 
 ## Accessing Results
 

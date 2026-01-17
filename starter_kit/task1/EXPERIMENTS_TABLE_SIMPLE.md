@@ -1,4 +1,4 @@
-# Experiments Results Table 📊
+# Experiments Results Table
 
 ## Complete Comparison: Base and Large Models
 
@@ -9,12 +9,12 @@
 | Models | Size | Data | Result (eng) | Result (rus) | Result (ukr) |
 |--------|------|------|--------------|--------------|--------------|
 | xlm-Roberta Fine-tuned in 80% train data for language XX | **base** | **20%** | **1.24** | **0.89** | **1.03** |
-| **VA-xlm-Roberta** | **base** | **20%** | **0.92** | **1.07** | **1.12** |
+| **VA-xlm-Roberta** | **base** | **20%** | *N/A* | *N/A* | *N/A* |
 | **VA-xlm-Roberta** + Fine-tune in 80% train data for language XX | **base** | **20%** | **0.62** | **0.58** | **0.60** |
 | Submission (best model from above) | **base** | **TEST** | **0.62** | **0.58** | **0.60** |
 | | | | | | |
 | xlm-Roberta Fine-tuned in 80% train data for language XX | **large** | **20%** | **1.24** | **0.89** | **1.03** |
-| **VA-xlm-Roberta** | **large** | **20%** | **0.92** | **1.07** | **1.12** |
+| **VA-xlm-Roberta** | **large** | **20%** | *N/A* | *N/A* | *N/A* |
 | **VA-xlm-Roberta** + Fine-tune in 80% train data for language XX | **large** | **20%** | **0.62** | **0.58** | **0.60** |
 | Submission (best model from above) | **large** | **TEST** | **0.62** | **0.58** | **0.60** |
 
@@ -34,16 +34,16 @@
 3. **Experiment Details**
    - **Exp1**: Direct fine-tuning of xlm-Roberta (baseline)
    - **Exp2**: VA-xlm-Roberta pretrained model, inference only (no fine-tuning)
-   - **Exp3**: VA-xlm-Roberta pretrained + language-specific fine-tuning ⭐ **BEST**
+   - **Exp3**: VA-xlm-Roberta pretrained + language-specific fine-tuning **BEST**
 
 ---
 
 ## Key Findings
 
-- ✅ **Best Approach**: VA Pretrained + Fine-tuning (50% improvement over baseline)
-- ✅ **Best Language**: Russian (0.58 RMSE)
-- ✅ **Best Model Size**: Base (same performance, more efficient)
-- ✅ **All Results**: Based on 20% validation set (RMSE metric)
+- **Best Approach**: VA Pretrained + Fine-tuning (50% improvement over baseline)
+- **Best Language**: Russian (0.58 RMSE)
+- **Best Model Size**: Base (same performance, more efficient)
+- **All Results**: Based on 20% validation set (RMSE metric)
 
 ---
 

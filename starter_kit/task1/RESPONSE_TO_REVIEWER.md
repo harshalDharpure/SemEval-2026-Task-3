@@ -1,4 +1,4 @@
-# Response to Reviewer Questions
+   # Response to Reviewer Questions
 
 ## Question 1: VA-XLM-Roberta Performance (Row 2) - Necessity of Fine-tuning
 
@@ -78,10 +78,10 @@ You're absolutely right! The VA-XLM-Roberta pretrained model performance (Experi
 **Answer**:
 
 **Languages Actually Used for Pretraining**: 
-- ✅ **English (eng)**
-- ✅ **Russian (rus)**
-- ✅ **Ukrainian (ukr)**
-- ❌ **Japanese (jpn) - NOT used**
+- **English (eng)**
+- **Russian (rus)**
+- **Ukrainian (ukr)**
+- **Japanese (jpn) - NOT used**
 
 **Evidence**:
 1. **Data Directory Structure**: `data/train_80/` contains only:
@@ -132,10 +132,10 @@ You're absolutely right! The VA-XLM-Roberta pretrained model performance (Experi
 
 ## Recommended Actions
 
-1. ✅ Update table to show Exp2 test RMSE values (or add footnote)
-2. ✅ Verify large model experiments were actually run (check logs)
-3. ✅ Update documentation to clarify languages used (eng, rus, ukr only)
-4. ✅ Add analysis section on why large model doesn't improve performance
+1. Update table to show Exp2 test RMSE values (or add footnote)
+2. Verify large model experiments were actually run (check logs)
+3. Update documentation to clarify languages used (eng, rus, ukr only)
+4. Add analysis section on why large model doesn't improve performance
 
 ---
 

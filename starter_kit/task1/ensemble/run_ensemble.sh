@@ -15,5 +15,5 @@ python3 run_ensemble_experiments.py \
     --languages eng rus ukr
 
 echo ""
-echo "✅ Ensemble experiments completed!"
+echo " Ensemble experiments completed!"
 echo "Check results in: ensemble/results/"

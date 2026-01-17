@@ -136,10 +136,10 @@ def main():
                 for record in test_jsonl:
                     f.write(json.dumps(record, ensure_ascii=False) + '\n')
             
-            print(f"  ✅ Train: {len(train_jsonl)} records -> {train_file_path}")
-            print(f"  ✅ Test: {len(test_jsonl)} records -> {test_file_path}")
+            print(f"   Train: {len(train_jsonl)} records -> {train_file_path}")
+            print(f"   Test: {len(test_jsonl)} records -> {test_file_path}")
     
-    print(f"\n✅ Dataset splitting completed!")
+    print(f"\n Dataset splitting completed!")
     print(f"Train data: {output_train_dir}")
     print(f"Test data: {output_test_dir}")
 

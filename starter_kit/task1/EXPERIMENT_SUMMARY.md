@@ -100,10 +100,10 @@ After all experiments complete:
 
 ## Current Status
 
-✅ **Code Ready**: All experiment scripts are implemented
-✅ **Result Saving**: Separate files with timestamps
-✅ **GPU Support**: Automatic GPU detection and usage
-⏳ **Training**: Can be started with `bash run_experiments_gpu.sh`
+[OK] **Code Ready**: All experiment scripts are implemented
+[OK] **Result Saving**: Separate files with timestamps
+[OK] **GPU Support**: Automatic GPU detection and usage
+IN PROGRESS **Training**: Can be started with `bash run_experiments_gpu.sh`
 
 ## Next Steps
 

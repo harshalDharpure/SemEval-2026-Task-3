@@ -18,9 +18,9 @@ def run_command(cmd, description):
     print(f"Command: {' '.join(cmd)}")
     result = subprocess.run(cmd, capture_output=False)
     if result.returncode != 0:
-        print(f"❌ Error: {description} failed!")
+        print(f"Error: Error: {description} failed!")
         sys.exit(1)
-    print(f"✅ {description} completed!")
+    print(f" {description} completed!")
 
 def main():
     parser = argparse.ArgumentParser(description='Run complete training pipeline')
@@ -89,10 +89,10 @@ def main():
                     os.path.join(pred_source, file),
                     os.path.join(pred_dest, file)
                 )
-        print(f"✅ Predictions moved to {pred_dest}/")
+        print(f" Predictions moved to {pred_dest}/")
     
     print("\n" + "="*60)
-    print("✅ Pipeline completed successfully!")
+    print(" Pipeline completed successfully!")
     print("="*60)
     print("\nOutput locations:")
     print(f"  - Pretrained models: pretraining/models/")

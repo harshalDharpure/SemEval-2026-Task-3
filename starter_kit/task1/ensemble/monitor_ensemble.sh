@@ -14,14 +14,14 @@ echo ""
 # Check if process is running
 PROCESS=$(ps aux | grep "run_ensemble_experiments" | grep -v grep)
 if [ -n "$PROCESS" ]; then
-    echo "✅ Ensemble experiments are running"
+    echo " Ensemble experiments are running"
     echo "$PROCESS" | awk '{print "  PID:", $2, "| CPU:", $3"%", "| Memory:", $4"%"}'
 else
-    echo "❌ Ensemble experiments process not found (may have completed)"
+    echo "Error: Ensemble experiments process not found (may have completed)"
 fi
 
 echo ""
-echo "📁 Progress by Language:"
+echo " Progress by Language:"
 cd ensemble
 
 for lang in eng rus ukr; do
@@ -48,7 +48,7 @@ for lang in eng rus ukr; do
 done
 
 echo ""
-echo "📝 Latest Log:"
+echo " Latest Log:"
 LATEST_LOG=$(ls -t ensemble_experiments_*.log 2>/dev/null | head -1)
 if [ -n "$LATEST_LOG" ]; then
     echo "  $LATEST_LOG"
@@ -58,16 +58,16 @@ else
 fi
 
 echo ""
-echo "📊 Summary File:"
+echo " Summary File:"
 if [ -f "results/ensemble_results_summary.csv" ]; then
-    echo "  ✅ Summary exists"
+    echo "   Summary exists"
     echo ""
     head -5 results/ensemble_results_summary.csv 2>/dev/null | column -t -s, 2>/dev/null || head -5 results/ensemble_results_summary.csv
 else
-    echo "  ⏳ Summary not ready yet"
+    echo "  IN PROGRESS Summary not ready yet"
 fi
 
 echo ""
 echo "=========================================="
-echo "💡 Estimated Time: ~10-15 minutes"
+echo " Estimated Time: ~10-15 minutes"
 echo "=========================================="

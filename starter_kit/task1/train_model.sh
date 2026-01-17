@@ -34,7 +34,7 @@ python3 pretraining/pretrain.py \
     --model_name "$MODEL_NAME"
 
 echo ""
-echo "✅ Pretraining completed!"
+echo " Pretraining completed!"
 echo ""
 
 # Step 2: Fine-tuning
@@ -57,7 +57,7 @@ python3 finetuning/finetune.py \
 
 echo ""
 echo "=========================================="
-echo "✅ Training Pipeline Completed!"
+echo " Training Pipeline Completed!"
 echo "=========================================="
 echo ""
 echo "Results saved in separate files:"

@@ -11,14 +11,14 @@ Epoch 1/5 - 2026-01-14 12:16:53
   Val Loss: 2.9200
   Val RMSE: 1.2005
   Time: 85.17s
-  ✅ Best model saved (RMSE: 1.2005)
+  Best model saved (RMSE: 1.2005)
 
 Epoch 2/5 - 2026-01-14 12:18:22
   Train Loss: 3.9413
   Val Loss: 2.4894
   Val RMSE: 1.0895
   Time: 83.98s
-  ✅ Best model saved (RMSE: 1.0895)
+  Best model saved (RMSE: 1.0895)
 
 Epoch 3/5 - 2026-01-14 12:19:49
   Train Loss: 3.0604
@@ -32,7 +32,7 @@ Epoch 4/5 - 2026-01-14 12:21:14
   Val Loss: 2.1804
   Val RMSE: 1.0307
   Time: 60.24s
-  ✅ Best model saved (RMSE: 1.0307)
+  Best model saved (RMSE: 1.0307)
 
 Epoch 5/5 - 2026-01-14 12:22:17
   Train Loss: 2.6400

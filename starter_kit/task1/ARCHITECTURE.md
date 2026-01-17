@@ -120,7 +120,7 @@ This will:
 
 ## Alignment with Flowchart
 
-✅ **Matches the flowchart architecture:**
+[OK] **Matches the flowchart architecture:**
 - 80/20 data split
 - Multilingual pretraining (4 languages)
 - English fine-tuning

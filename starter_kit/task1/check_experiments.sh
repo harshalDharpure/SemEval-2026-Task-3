@@ -47,20 +47,20 @@ echo ""
 # Check results table
 echo "5. Results Table:"
 if [ -f "experiments/experiment_results.csv" ]; then
-    echo "  ✅ Results table exists"
+    echo "   Results table exists"
     wc -l experiments/experiment_results.csv
 else
-    echo "  ⏳ Results table not created yet (will be created after all experiments complete)"
+    echo "  IN PROGRESS Results table not created yet (will be created after all experiments complete)"
 fi
 echo ""
 
 # Check best models
 echo "6. Best Models Selection:"
 if [ -f "experiments/submission/best_models.json" ]; then
-    echo "  ✅ Best models selected"
+    echo "   Best models selected"
     cat experiments/submission/best_models.json | head -20
 else
-    echo "  ⏳ Best models not selected yet (will be selected after all experiments complete)"
+    echo "  IN PROGRESS Best models not selected yet (will be selected after all experiments complete)"
 fi
 echo ""
 

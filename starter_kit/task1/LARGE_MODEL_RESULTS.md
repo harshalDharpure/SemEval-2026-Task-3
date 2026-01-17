@@ -1,38 +1,38 @@
-# Large Model (xlm-roberta-large) Experiments Results 🚀
+# Large Model (xlm-roberta-large) Experiments Results
 
-## ✅ All Large Model Experiments Completed!
+## All Large Model Experiments Completed!
 
 **Completion Time**: $(date)
 
 ---
 
-## 📊 Large Model Results Summary
+## Large Model Results Summary
 
 ### Experiment 1: Direct Fine-tuning with xlm-roberta-large
 
 | Language | Domain | Best Validation RMSE | Best Epoch | Status |
 |----------|--------|----------------------|------------|--------|
-| English | Restaurant | **1.24** | 3 | ✅ Complete |
-| Russian | Restaurant | **0.89** | 4 | ✅ Complete |
-| Ukrainian | Restaurant | **1.03** | 4 | ✅ Complete |
+| English | Restaurant | **1.24** | 3 | Complete |
+| Russian | Restaurant | **0.89** | 4 | Complete |
+| Ukrainian | Restaurant | **1.03** | 4 | Complete |
 
 **Best Overall**: Russian (0.89 RMSE)
 
 ---
 
-### Experiment 3: VA Pretrained + Fine-tuning with xlm-roberta-large ⭐
+### Experiment 3: VA Pretrained + Fine-tuning with xlm-roberta-large
 
 | Language | Domain | Best Validation RMSE | Best Epoch | Status |
 |----------|--------|----------------------|------------|--------|
-| English | Restaurant | **0.62** | 1 | ✅ Complete |
-| Russian | Restaurant | **0.58** | 1 | ✅ Complete |
-| Ukrainian | Restaurant | **0.60** | 3 | ✅ Complete |
+| English | Restaurant | **0.62** | 1 | Complete |
+| Russian | Restaurant | **0.58** | 1 | Complete |
+| Ukrainian | Restaurant | **0.60** | 3 | Complete |
 
-**Best Overall**: Russian (0.58 RMSE) 🏆
+**Best Overall**: Russian (0.58 RMSE)
 
 ---
 
-## 🔍 Base vs Large Model Comparison
+## Base vs Large Model Comparison
 
 ### Experiment 1 Comparison
 
@@ -58,7 +58,7 @@
 
 ---
 
-## 📈 Key Findings
+## Key Findings
 
 1. **Large model doesn't improve performance**: Both base and large models achieve identical RMSE scores
 2. **Pretraining + Fine-tuning still best**: Experiment 3 remains the best approach (0.58-0.62 RMSE)
@@ -70,13 +70,13 @@
 
 ---
 
-## 🎯 Recommendation
+## Recommendation
 
 **Use Base Model (xlm-roberta-base) for final submission:**
-- ✅ Same performance as large model
-- ✅ Faster training (10-15 min vs 20-30 min per language)
-- ✅ Lower memory requirements
-- ✅ Better resource efficiency
+- Same performance as large model
+- Faster training (10-15 min vs 20-30 min per language)
+- Lower memory requirements
+- Better resource efficiency
 
 **Best Configuration:**
 - Model: `xlm-roberta-base`
@@ -85,7 +85,7 @@
 
 ---
 
-## 📁 Results Files Location
+## Results Files Location
 
 ### Experiment 1 (Large)
 - Results: `experiments/exp1_direct_finetune/{lang}_restaurant/results/`
@@ -99,7 +99,7 @@
 
 ---
 
-## ⏱️ Training Time Comparison
+## Training Time Comparison
 
 | Model Size | Training Time (per language) | Total Time (3 languages) |
 |------------|------------------------------|--------------------------|
@@ -110,7 +110,7 @@
 
 ---
 
-## 💾 Resource Usage
+## Resource Usage
 
 | Model Size | Parameters | GPU Memory | Batch Size |
 |------------|------------|------------|------------|
@@ -120,5 +120,5 @@
 ---
 
 **Generated**: $(date)
-**Status**: ✅ All large model experiments completed successfully!
+**Status**: All large model experiments completed successfully!
 **Conclusion**: Base model is sufficient for this task - no performance gain from larger model.

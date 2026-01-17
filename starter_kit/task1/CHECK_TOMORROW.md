@@ -17,7 +17,7 @@ bash monitor_experiments.sh
 
 ## What to Look For
 
-### ✅ If Experiments Completed Successfully:
+### [OK] If Experiments Completed Successfully:
 
 1. **Results Table Created**:
    ```bash
@@ -35,13 +35,13 @@ bash monitor_experiments.sh
    # Should show 9 files (3 experiments × 3 languages)
    ```
 
-### ⏳ If Experiments Still Running:
+### IN PROGRESS If Experiments Still Running:
 
 - Check GPU usage: `nvidia-smi`
 - View progress: `tail -f experiments_*.log`
 - Check latest results: `bash monitor_experiments.sh`
 
-### ⚠️ If Experiments Stopped:
+### [WARN] If Experiments Stopped:
 
 - Check log for errors: `tail -100 experiments_*.log`
 - Restart if needed: `bash run_experiments_gpu.sh`

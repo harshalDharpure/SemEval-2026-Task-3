@@ -11,7 +11,7 @@ Epoch 1/5 - 2026-01-14 10:52:53
   Val Loss: 0.6769
   Val RMSE: 0.5801
   Time: 25.35s
-  ✅ Best model saved (RMSE: 0.5801)
+  Best model saved (RMSE: 0.5801)
 
 Epoch 2/5 - 2026-01-14 10:53:20
   Train Loss: 0.9663
@@ -33,7 +33,7 @@ Epoch 4/5 - 2026-01-14 10:54:09
   Val RMSE: 0.7518
   Time: 24.45s
   Patience counter: 3/3
-  ⚠️  Early stopping triggered
+  Early stopping triggered
 
 ============================================================
 Training Completed: 2026-01-14 10:54:33

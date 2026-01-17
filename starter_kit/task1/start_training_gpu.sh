@@ -41,7 +41,7 @@ wait $PRETRAIN_PID
 PRETRAIN_EXIT=$?
 
 if [ $PRETRAIN_EXIT -eq 0 ]; then
-    echo "✅ Pretraining completed successfully!"
+    echo " Pretraining completed successfully!"
     echo ""
     
     # Step 2: Fine-tuning (in background)
@@ -70,6 +70,6 @@ if [ $PRETRAIN_EXIT -eq 0 ]; then
     echo "To check status: ps aux | grep finetune"
     echo "To stop: kill $FINETUNE_PID"
 else
-    echo "❌ Pretraining failed with exit code: $PRETRAIN_EXIT"
+    echo "Error: Pretraining failed with exit code: $PRETRAIN_EXIT"
     exit 1
 fi

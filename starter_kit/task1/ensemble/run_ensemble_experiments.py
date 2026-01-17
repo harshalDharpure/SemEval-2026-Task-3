@@ -101,7 +101,7 @@ def evaluate_ensemble(pred_file: str, lang: str) -> dict:
     gold_file = os.path.join(GOLD_DATA_DIR, lang, f'{lang}_{DOMAIN}_train_alltasks_test_20.jsonl')
     
     if not os.path.exists(gold_file):
-        print(f"⚠️  Gold file not found: {gold_file}")
+        print(f"Warning:  Gold file not found: {gold_file}")
         return None
     
     eval_script = os.path.join(PARENT_DIR, 'evaluation_script', 'metrics_subtask_1_2_3.py')
@@ -115,7 +115,7 @@ def evaluate_ensemble(pred_file: str, lang: str) -> dict:
         )
         
         if result.returncode != 0:
-            print(f"⚠️  Evaluation failed: {result.stderr}")
+            print(f"Warning:  Evaluation failed: {result.stderr}")
             return None
         
         # Parse output
@@ -131,7 +131,7 @@ def evaluate_ensemble(pred_file: str, lang: str) -> dict:
         
         return metrics
     except Exception as e:
-        print(f"⚠️  Evaluation error: {e}")
+        print(f"Warning:  Evaluation error: {e}")
         return None
 
 
@@ -158,10 +158,10 @@ def run_ensemble_experiment(models: list, strategy: str, lang: str, weights: lis
             rmse = get_model_rmse(config['dir'], lang, DOMAIN)
             model_performances.append(rmse if rmse else 1.0)
         else:
-            print(f"⚠️  Warning: Prediction file not found for {config['name']}")
+            print(f"Warning:  Warning: Prediction file not found for {config['name']}")
     
     if not pred_files:
-        print(f"❌ No valid prediction files found for ensemble")
+        print(f"Error: No valid prediction files found for ensemble")
         return None
     
     # Prepare weights for weighted_avg
@@ -207,7 +207,7 @@ def run_ensemble_experiment(models: list, strategy: str, lang: str, weights: lis
     result = subprocess.run(cmd, capture_output=True, text=True)
     
     if result.returncode != 0:
-        print(f"❌ Ensemble combination failed: {result.stderr}")
+        print(f"Error: Ensemble combination failed: {result.stderr}")
         return None
     
     print(result.stdout)
@@ -217,7 +217,7 @@ def run_ensemble_experiment(models: list, strategy: str, lang: str, weights: lis
     metrics = evaluate_ensemble(output_file, lang)
     
     if metrics:
-        print(f"✅ RMSE: {metrics.get('RMSE_VA', 'N/A'):.4f}")
+        print(f" RMSE: {metrics.get('RMSE_VA', 'N/A'):.4f}")
         print(f"   PCC_V: {metrics.get('PCC_V', 'N/A'):.4f}")
         print(f"   PCC_A: {metrics.get('PCC_A', 'N/A'):.4f}")
         
@@ -246,7 +246,7 @@ def run_ensemble_experiment(models: list, strategy: str, lang: str, weights: lis
             'metrics_file': metrics_file
         }
     else:
-        print(f"⚠️  Evaluation failed")
+        print(f"Warning:  Evaluation failed")
         return None
 
 
@@ -298,7 +298,7 @@ def main():
     # Run experiments
     for ensemble_key in ensembles_to_test:
         if ensemble_key not in ensemble_combinations:
-            print(f"⚠️  Unknown ensemble: {ensemble_key}")
+            print(f"Warning:  Unknown ensemble: {ensemble_key}")
             continue
         
         models = ensemble_combinations[ensemble_key]
@@ -318,18 +318,18 @@ def main():
         print("ENSEMBLE EXPERIMENTS SUMMARY")
         print(f"{'='*60}")
         print(df.to_string(index=False))
-        print(f"\n✅ Summary saved to: {summary_file}")
+        print(f"\n Summary saved to: {summary_file}")
         
         # Find best ensemble
         best = df.loc[df['rmse'].idxmin()]
-        print(f"\n🏆 Best Ensemble:")
+        print(f"\n Best Ensemble:")
         print(f"   Combination: {best['ensemble']}")
         print(f"   Strategy: {best['strategy']}")
         print(f"   Language: {best['language']}")
         print(f"   RMSE: {best['rmse']:.4f}")
     
     print(f"\n{'='*60}")
-    print("✅ All ensemble experiments completed!")
+    print(" All ensemble experiments completed!")
     print(f"{'='*60}")
 
 
