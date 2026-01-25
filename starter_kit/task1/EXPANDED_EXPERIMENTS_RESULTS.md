@@ -19,7 +19,7 @@ This file tracks results from the **expanded experiment matrix** including:
 
 | Model | Languages | Status | RMSE (eng) | RMSE (rus) | RMSE (ukr) | RMSE (jpn) | RMSE (tat) | RMSE (zho) | Best Epoch |
 |-------|-----------|--------|------------|------------|------------|------------|------------|------------|------------|
-| base | eng, jpn, rus, tat, ukr, zho | ✅ **COMPLETE** | - | - | - | - | - | - | - |
+| base | eng, jpn, rus, tat, ukr, zho | ✅ **COMPLETE** | 0.8518 | 0.9793 | 1.1747 | 0.5783 | 1.3387 | 0.6090 | - |
 | large | eng, jpn, rus, tat, ukr, zho | 🔄 **RUNNING** | - | - | - | - | - | - | - |
 | xl | eng, jpn, rus, tat, ukr, zho | ⏳ PENDING | - | - | - | - | - | - | - |
 | mbert | eng, jpn, rus, tat, ukr, zho | ⏳ PENDING | - | - | - | - | - | - | - |
@@ -43,7 +43,7 @@ This file tracks results from the **expanded experiment matrix** including:
 
 | Model | Languages | Status | RMSE (eng) | RMSE (rus) | RMSE (ukr) | RMSE (jpn) | RMSE (tat) | RMSE (zho) | Best Epoch |
 |-------|-----------|--------|------------|------------|------------|------------|------------|------------|------------|
-| base | eng, jpn, rus, tat, ukr, zho | 🔄 **RUNNING** | - | - | - | - | - | - | - |
+| base | eng, jpn, rus, tat, ukr, zho | 🔄 **RUNNING** | - | - | - | 0.4787 | 1.2427 | 0.4844 | - |
 | large | eng, jpn, rus, tat, ukr, zho | ⏳ PENDING | - | - | - | - | - | - | - |
 | xl | eng, jpn, rus, tat, ukr, zho | ⏳ PENDING | - | - | - | - | - | - | - |
 | mbert | eng, jpn, rus, tat, ukr, zho | ⏳ PENDING | - | - | - | - | - | - | - |
@@ -78,7 +78,7 @@ This file tracks results from the **expanded experiment matrix** including:
 ### English (eng)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  0.8518  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
 | Exp3 | base | language_specific | - | 🔄 Running |
@@ -86,7 +86,7 @@ This file tracks results from the **expanded experiment matrix** including:
 ### Russian (rus)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  0.9793  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
 | Exp3 | base | language_specific | - | 🔄 Running |
@@ -94,7 +94,7 @@ This file tracks results from the **expanded experiment matrix** including:
 ### Ukrainian (ukr)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  1.1747  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
 | Exp3 | base | language_specific | - | 🔄 Running |
@@ -102,26 +102,26 @@ This file tracks results from the **expanded experiment matrix** including:
 ### Japanese (jpn)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  0.5783  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
-| Exp3 | base | language_specific | - | 🔄 Running |
+| Exp3 | base | language_specific |  0.4787  | ✅ Complete |
 
 ### Tatar (tat)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  1.3387  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
-| Exp3 | base | language_specific | - | 🔄 Running |
+| Exp3 | base | language_specific |  1.2427  | ✅ Complete |
 
 ### Chinese (zho)
 | Experiment | Model | Data Structure | RMSE | Status |
 |------------|-------|----------------|------|--------|
-| Exp1 | base | language_specific | - | ✅ Complete |
+| Exp1 | base | language_specific |  0.6090  | ✅ Complete |
 | Exp1 | large | language_specific | - | 🔄 Running |
 | Exp1 | base | multilingual_shuffled | - | 🔄 Running |
-| Exp3 | base | language_specific | - | 🔄 Running |
+| Exp3 | base | language_specific |  0.4844  | ✅ Complete |
 
 ---
 
