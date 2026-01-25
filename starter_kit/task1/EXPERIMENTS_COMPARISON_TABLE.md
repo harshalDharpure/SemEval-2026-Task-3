@@ -11,14 +11,17 @@ This table provides a comprehensive comparison of all experiments conducted for 
 | Models | Size | Data | Result (eng) | Result (rus) | Result (ukr) | Best Epoch |
 |--------|------|------|--------------|--------------|--------------|------------|
 | **xlm-Roberta Fine-tuned in 80% train data** | base | 20% | **1.24** | **0.89** | **1.03** | 3-4 |
-| **VA-xlm-Roberta** (Pretrained, Inference Only) | base | 20% | *N/A* | *N/A* | *N/A* | 0 |
+| **VA-xlm-Roberta** (Pretrained, Inference Only) | base | 20% | **0.96** | **1.00** | **1.05** | 0 |
 | **VA-xlm-Roberta + Fine-tune in 80% train data** | base | 20% | **0.62** | **0.58** | **0.60** | 1-3 |
 | **Submission (Best Model)** | base | TEST | **0.62** | **0.58** | **0.60** | - |
 | | | | | | | |
 | **xlm-Roberta Fine-tuned in 80% train data** | large | 20% | **1.24** | **0.89** | **1.03** | 3-4 |
-| **VA-xlm-Roberta** (Pretrained, Inference Only) | large | 20% | *N/A* | *N/A* | *N/A* | 0 |
+| **VA-xlm-Roberta** (Pretrained, Inference Only) | large | 20% | **0.96** | **1.00** | **1.05** | 0 |
 | **VA-xlm-Roberta + Fine-tune in 80% train data** | large | 20% | **0.62** | **0.58** | **0.60** | 1-3 |
 | **Submission (Best Model)** | large | TEST | **0.62** | **0.58** | **0.60** | - |
+| | | | | | | |
+| **Additional Languages (Experiment 2 - Base Model)** | | | | | | |
+| **VA-xlm-Roberta** (Pretrained, Inference Only) | base | 20% | **0.88** (jpn) | **1.46** (tat) | **1.13** (zho) | 0 |
 
 **Note**: All results are **RMSE (Root Mean Squared Error)** values. Lower is better.
 
@@ -36,9 +39,9 @@ This table provides a comprehensive comparison of all experiments conducted for 
 - **Recommendation**: Use **base model** for final submission (faster, lower memory, same performance)
 
 ### 3. **Experiment Comparison**
-- **Exp1 (Direct Fine-tuning)**: Baseline approach, moderate performance
-- **Exp2 (VA Pretrained, Inference Only)**: No fine-tuning, predictions generated but not evaluated
-- **Exp3 (VA Pretrained + Fine-tuning)**: **Best approach** - Significant improvements across all languages
+- **Exp1 (Direct Fine-tuning)**: Baseline approach, moderate performance (avg RMSE: 1.05)
+- **Exp2 (VA Pretrained, Inference Only)**: Pretrained model without fine-tuning (avg RMSE: 1.00) - Better than Exp1 for English, similar/worse for other languages
+- **Exp3 (VA Pretrained + Fine-tuning)**: **Best approach** - Significant improvements across all languages (avg RMSE: 0.60)
 
 ---
 
@@ -48,7 +51,7 @@ This table provides a comprehensive comparison of all experiments conducted for 
 | Experiment | Model | Size | RMSE | Improvement |
 |------------|-------|------|------|-------------|
 | Exp1 | xlm-Roberta Direct Fine-tune | base | 1.24 | Baseline |
-| Exp2 | VA-xlm-Roberta (Inference) | base | N/A | - |
+| Exp2 | VA-xlm-Roberta (Inference) | base | **0.96** | **23% better** |
 | Exp3 | VA-xlm-Roberta + Fine-tune | base | **0.62** | **50% better** |
 | Exp1 | xlm-Roberta Direct Fine-tune | large | 1.24 | Same as base |
 | Exp3 | VA-xlm-Roberta + Fine-tune | large | **0.62** | Same as base |
@@ -57,7 +60,7 @@ This table provides a comprehensive comparison of all experiments conducted for 
 | Experiment | Model | Size | RMSE | Improvement |
 |------------|-------|------|------|-------------|
 | Exp1 | xlm-Roberta Direct Fine-tune | base | 0.89 | Baseline |
-| Exp2 | VA-xlm-Roberta (Inference) | base | N/A | - |
+| Exp2 | VA-xlm-Roberta (Inference) | base | **1.00** | 12% worse |
 | Exp3 | VA-xlm-Roberta + Fine-tune | base | **0.58** | **35% better** |
 | Exp1 | xlm-Roberta Direct Fine-tune | large | 0.89 | Same as base |
 | Exp3 | VA-xlm-Roberta + Fine-tune | large | **0.58** | Same as base |
@@ -66,10 +69,17 @@ This table provides a comprehensive comparison of all experiments conducted for 
 | Experiment | Model | Size | RMSE | Improvement |
 |------------|-------|------|------|-------------|
 | Exp1 | xlm-Roberta Direct Fine-tune | base | 1.03 | Baseline |
-| Exp2 | VA-xlm-Roberta (Inference) | base | N/A | - |
+| Exp2 | VA-xlm-Roberta (Inference) | base | **1.05** | 2% worse |
 | Exp3 | VA-xlm-Roberta + Fine-tune | base | **0.60** | **42% better** |
 | Exp1 | xlm-Roberta Direct Fine-tune | large | 1.03 | Same as base |
 | Exp3 | VA-xlm-Roberta + Fine-tune | large | **0.60** | Same as base |
+
+### Additional Languages (jpn, tat, zho)
+| Language | Experiment | Model | Size | RMSE | Status |
+|----------|------------|-------|------|------|--------|
+| Japanese (jpn) | Exp2 | VA-xlm-Roberta (Inference) | base | **0.88** | Complete |
+| Tatar (tat) | Exp2 | VA-xlm-Roberta (Inference) | base | **1.46** | Complete |
+| Chinese (zho) | Exp2 | VA-xlm-Roberta (Inference) | base | **1.13** | Complete |
 
 ---
 
@@ -84,7 +94,7 @@ This table provides a comprehensive comparison of all experiments conducted for 
 | Experiment | Average RMSE (eng+rus+ukr) | Status |
 |-----------|----------------------------|--------|
 | Exp1 (Direct Fine-tune) | 1.05 | Complete |
-| Exp2 (VA Inference Only) | N/A | Complete (no training) |
+| Exp2 (VA Inference Only) | **1.00** | Complete (no training) |
 | Exp3 (VA + Fine-tune) | **0.60** | **Best** |
 
 ---

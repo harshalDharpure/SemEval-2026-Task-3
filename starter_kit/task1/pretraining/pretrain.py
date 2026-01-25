@@ -141,16 +141,16 @@ def process_data(jsonl_data):
         
         # Handle Aspect_VA format (Task 1)
         if 'Aspect_VA' in record:
-        for aspect_va in record.get('Aspect_VA', []):
-            aspect = aspect_va['Aspect']
-            va_str = aspect_va['VA']
-            valence, arousal = map(float, va_str.split('#'))
-            processed.append({
-                'Text': text,
-                'Aspect': aspect,
-                'Valence': valence,
-                'Arousal': arousal
-            })
+            for aspect_va in record.get('Aspect_VA', []):
+                aspect = aspect_va['Aspect']
+                va_str = aspect_va['VA']
+                valence, arousal = map(float, va_str.split('#'))
+                processed.append({
+                    'Text': text,
+                    'Aspect': aspect,
+                    'Valence': valence,
+                    'Arousal': arousal
+                })
         
         # Handle Quadruplet format (Task 3) - extract Aspect and VA
         elif 'Quadruplet' in record:
@@ -244,16 +244,28 @@ def validate(model, dataloader, criterion, device):
 
 def main():
     parser = argparse.ArgumentParser(description='Pretrain Multilingual VA-RoBERTa')
-    parser.add_argument('--data_dir', type=str, required=True, help='Directory containing training data')
+    parser.add_argument('--data_dir', type=str, required=True, help='Directory containing training data OR path to single JSONL file')
     parser.add_argument('--output_dir', type=str, default='./pretraining/models', help='Output directory')
     parser.add_argument('--languages', nargs='+', default=['eng', 'jpn', 'rus', 'ukr'], help='Languages to train on (English, Japanese, Russian, Ukrainian)')
     parser.add_argument('--domains', nargs='+', default=['restaurant'], help='Domains to train on')
-    parser.add_argument('--model_name', type=str, default='xlm-roberta-base', help='Base model name')
+    parser.add_argument('--model_name', type=str, default='xlm-roberta-base', help='Base model name (xlm-roberta-base, xlm-roberta-large, xlm-roberta-xl)')
+    parser.add_argument('--data_format', type=str, default='folder', choices=['folder', 'single_jsonl'], 
+                       help='Data format: folder (language folders) or single_jsonl (single shuffled file)')
     
     args = parser.parse_args()
     
     # Update CFG
     CFG.model_name = args.model_name
+    
+    # Adjust batch size for larger models (avoid matching 'xlm-*' as XL)
+    model_lc = args.model_name.lower()
+    is_xl_model = ("roberta-xl" in model_lc) or model_lc.endswith("-xl") or model_lc.endswith("_xl")
+    if is_xl_model or ('large' in model_lc):
+        if is_xl_model:
+            CFG.batch_size = 1  # XL models need very small batch size
+        else:
+            CFG.batch_size = 2  # Large models
+        print(f"Large/XL model detected, setting batch_size to {CFG.batch_size}")
     
     # Create output directory
     os.makedirs(args.output_dir, exist_ok=True)
@@ -261,16 +273,38 @@ def main():
     # Load and process data
     print("Loading training data...")
     all_data = []
-    for lang in args.languages:
-        for domain in args.domains:
-            data_file = os.path.join(args.data_dir, lang, f"{lang}_{domain}_train_alltasks_train_80.jsonl")
-            if os.path.exists(data_file):
-                print(f"Loading {data_file}...")
-                jsonl_data = load_jsonl(data_file)
-                processed = process_data(jsonl_data)
-                all_data.extend(processed)
-            else:
-                print(f"Warning: {data_file} not found")
+    
+    # Check if data_dir is a single JSONL file
+    if args.data_format == 'single_jsonl' or (os.path.isfile(args.data_dir) and args.data_dir.endswith('.jsonl')):
+        # Load from single JSONL file
+        data_file = args.data_dir if os.path.isfile(args.data_dir) else args.data_dir
+        print(f"Loading from single JSONL file: {data_file}...")
+        jsonl_data = load_jsonl(data_file)
+        processed = process_data(jsonl_data)
+        all_data.extend(processed)
+        print(f"Loaded {len(processed)} samples from single file")
+    else:
+        # Load from language folders (original format)
+        for lang in args.languages:
+            for domain in args.domains:
+                # Try multiple file patterns
+                data_file_patterns = [
+                    os.path.join(args.data_dir, lang, f"{lang}_{domain}_train_alltasks_train_80.jsonl"),
+                    os.path.join(args.data_dir, lang, f"{lang}_{domain}_train_task1_train_80.jsonl")
+                ]
+                data_file = None
+                for pattern in data_file_patterns:
+                    if os.path.exists(pattern):
+                        data_file = pattern
+                        break
+                
+                if data_file and os.path.exists(data_file):
+                    print(f"Loading {data_file}...")
+                    jsonl_data = load_jsonl(data_file)
+                    processed = process_data(jsonl_data)
+                    all_data.extend(processed)
+                else:
+                    print(f"Warning: No data file found for {lang}_{domain}")
     
     if not all_data:
         print("Error: No training data found!")
@@ -352,15 +386,15 @@ def main():
         log_file.write(f"Languages: {', '.join(args.languages)}\n")
         log_file.write(f"Total samples: {len(all_data)}\n")
         log_file.write(f"{'='*60}\n\n")
-    
-    for epoch in range(CFG.epochs):
+        
+        for epoch in range(CFG.epochs):
             epoch_start = datetime.now()
-        print(f"\nEpoch {epoch+1}/{CFG.epochs}")
+            print(f"\nEpoch {epoch+1}/{CFG.epochs}")
             log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
             
-        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
-        val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
-        
+            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
+            val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
+            
             epoch_time = (datetime.now() - epoch_start).total_seconds()
             print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f} (Time: {epoch_time:.2f}s)")
             log_file.write(f"  Train Loss: {train_loss:.4f}\n")
@@ -378,14 +412,14 @@ def main():
                 'timestamp': epoch_start.strftime('%Y-%m-%d %H:%M:%S'),
                 'epoch_time_seconds': epoch_time
             }
-        
-        # Save best model
-        if val_rmse < best_rmse:
-            best_rmse = val_rmse
+            
+            # Save best model
+            if val_rmse < best_rmse:
+                best_rmse = val_rmse
                 epoch_result['is_best'] = True
-            best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
-            torch.save(model.state_dict(), best_model_path)
-            print(f" Saved best model (RMSE: {best_rmse:.4f})")
+                best_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_best.pth")
+                torch.save(model.state_dict(), best_model_path)
+                print(f" Saved best model (RMSE: {best_rmse:.4f})")
                 log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
             
             # Add to results
@@ -405,6 +439,11 @@ def main():
             training_results['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             with open(results_json, 'w', encoding='utf-8') as f:
                 json.dump(training_results, f, indent=2, ensure_ascii=False)
+        
+        log_file.write(f"\n{'='*60}\n")
+        log_file.write(f"Training Completed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        log_file.write(f"Best RMSE: {best_rmse:.4f}\n")
+        log_file.write(f"{'='*60}\n")
     
     # Save final model
     final_model_path = os.path.join(args.output_dir, "va_roberta_multilingual_final.pth")

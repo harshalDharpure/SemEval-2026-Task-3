@@ -24,17 +24,28 @@ def jsonl_to_df(jsonl_data):
     rows = []
     for record in jsonl_data:
         text = record['Text']
-        for aspect_va in record.get('Aspect_VA', []):
-            aspect = aspect_va['Aspect']
-            va_str = aspect_va['VA']
-            valence, arousal = map(float, va_str.split('#'))
-            rows.append({
-                'ID': record['ID'],
-                'Text': text,
-                'Aspect': aspect,
-                'Valence': valence,
-                'Arousal': arousal
-            })
+        # Handle both Aspect_VA and Quadruplet formats
+        aspect_va_list = record.get('Aspect_VA', [])
+        if not aspect_va_list:
+            # Try Quadruplet format
+            aspect_va_list = record.get('Quadruplet', [])
+        
+        for aspect_va in aspect_va_list:
+            aspect = aspect_va.get('Aspect', aspect_va.get('Category', 'UNKNOWN'))
+            va_str = aspect_va.get('VA', '')
+            if va_str:
+                try:
+                    valence, arousal = map(float, va_str.split('#'))
+                    rows.append({
+                        'ID': record['ID'],
+                        'Text': text,
+                        'Aspect': aspect,
+                        'Valence': valence,
+                        'Arousal': arousal
+                    })
+                except (ValueError, AttributeError) as e:
+                    # Skip invalid VA format
+                    continue
     return pd.DataFrame(rows)
 
 def reconstruct_jsonl(grouped_df):
@@ -51,14 +62,16 @@ def reconstruct_jsonl(grouped_df):
                 "Aspect": row["Aspect"],
                 "VA": f"{row['Valence']:.2f}#{row['Arousal']:.2f}"
             })
-        reconstructed_data.append(record)
+        # Only add records that have at least one aspect
+        if record["Aspect_VA"]:
+            reconstructed_data.append(record)
     return reconstructed_data
 
 def main():
     parser = argparse.ArgumentParser(description='Split dataset into 80/20 train/test')
     parser.add_argument('--input_dir', type=str, required=True, help='Input directory with original data')
     parser.add_argument('--output_dir', type=str, default='./data', help='Output directory for split data')
-    parser.add_argument('--languages', nargs='+', default=['eng', 'jpn', 'rus', 'ukr'], help='Languages to process (English, Japanese, Russian, Ukrainian)')
+    parser.add_argument('--languages', nargs='+', default=['eng', 'jpn', 'rus', 'tat', 'ukr', 'zho'], help='Languages to process (English, Japanese, Russian, Tatar, Ukrainian, Chinese)')
     parser.add_argument('--test_size', type=float, default=0.2, help='Test set size (default: 0.2)')
     parser.add_argument('--seed', type=int, default=42, help='Random seed')
     
@@ -88,15 +101,26 @@ def main():
             if not filename.endswith('.jsonl'):
                 continue
             
+            # Only process training files, skip dev/test files
+            if 'dev' in filename.lower() or 'test' in filename.lower():
+                continue
+            if 'train' not in filename.lower():
+                continue
+            
             input_file = os.path.join(lang_dir, filename)
             print(f"Processing {input_file}...")
             
             # Load and convert to DataFrame
             jsonl_data = load_jsonl(input_file)
+            if not jsonl_data:
+                print(f"  Warning: {input_file} is empty, skipping...")
+                continue
+            
             df = jsonl_to_df(jsonl_data)
             
-            # Group by ID to maintain record structure
-            grouped = df.groupby('ID')
+            if df.empty:
+                print(f"  Warning: {input_file} has no valid data, skipping...")
+                continue
             
             # Get unique IDs and split
             unique_ids = df['ID'].unique()

@@ -26,38 +26,47 @@ from pretrain import VARoBERTaModel, VADataset, process_data, load_jsonl, set_se
 # Configuration
 class CFG:
     max_len = 192
-    batch_size = 4  # Will be reduced to 2 for large models if needed
-    epochs = 5
+    batch_size = 1  # Reduced to 1 to avoid OOM, use gradient accumulation
+    epochs = 15  # Increased from 5 to allow more training (early stopping will prevent overfitting)
     lr = 1.5e-5
     dropout = 0.1
     fc_dropout = 0.3
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     seed = 42
-    early_stopping_patience = 3
+    early_stopping_patience = 5  # Increased from 3 to 5 - wait longer before stopping
+    gradient_accumulation_steps = 8  # Accumulate gradients over multiple steps (effective batch size = 8)
 
 set_seed(CFG.seed)
 
-def train_epoch(model, dataloader, criterion, optimizer, device):
-    """Train for one epoch"""
+def train_epoch(model, dataloader, criterion, optimizer, device, gradient_accumulation_steps=1):
+    """Train for one epoch with gradient accumulation"""
     model.train()
     total_loss = 0
-    for batch in tqdm(dataloader, desc="Fine-tuning"):
+    optimizer.zero_grad()
+    
+    for step, batch in enumerate(tqdm(dataloader, desc="Fine-tuning")):
         input_ids = batch['input_ids'].to(device)
         attention_mask = batch['attention_mask'].to(device)
         valence = batch['valence'].to(device)
         arousal = batch['arousal'].to(device)
         
-        optimizer.zero_grad()
         pred_valence, pred_arousal = model(input_ids, attention_mask)
         
         loss_v = criterion(pred_valence, valence)
         loss_a = criterion(pred_arousal, arousal)
-        loss = loss_v + loss_a
+        loss = (loss_v + loss_a) / gradient_accumulation_steps
         
         loss.backward()
-        optimizer.step()
+        total_loss += loss.item() * gradient_accumulation_steps
         
-        total_loss += loss.item()
+        if (step + 1) % gradient_accumulation_steps == 0:
+            optimizer.step()
+            optimizer.zero_grad()
+    
+    # Handle remaining gradients if any
+    if len(dataloader) % gradient_accumulation_steps != 0:
+        optimizer.step()
+        optimizer.zero_grad()
     
     return total_loss / len(dataloader)
 
@@ -151,18 +160,13 @@ def main():
             print(f" Found pretrained model: {model_path}")
         else:
             # Try HuggingFace format as fallback
-    try:
-        config = AutoConfig.from_pretrained(args.pretrained_model_dir)
-        base_model_name = config.name_or_path if hasattr(config, 'name_or_path') else args.model_name
+            try:
+                config = AutoConfig.from_pretrained(args.pretrained_model_dir)
+                base_model_name = config.name_or_path if hasattr(config, 'name_or_path') else args.model_name
                 use_pretrained = True
                 print(f" Found HuggingFace model: {args.pretrained_model_dir}")
-<<<<<<< HEAD
-    except Exception:
-                print(f"Warning:  Pretrained model not found in: {args.pretrained_model_dir}")
-=======
             except Exception:
                 print(f"  Pretrained model not found in: {args.pretrained_model_dir}")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
                 print("   Using base model instead")
                 use_pretrained = False
     
@@ -172,11 +176,7 @@ def main():
     # Reduce batch size for large models to avoid OOM
     if 'large' in base_model_name.lower():
         CFG.batch_size = 2
-<<<<<<< HEAD
-        print(f"Warning:  Large model detected, reducing batch size to {CFG.batch_size}")
-=======
         print(f"  Large model detected, reducing batch size to {CFG.batch_size}")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
     
     if use_pretrained and model_path and os.path.exists(model_path):
         # Load .pth checkpoint
@@ -191,17 +191,10 @@ def main():
                 model.load_state_dict(checkpoint)
             print(f" Loaded pretrained model weights from: {model_path}")
         except Exception as e:
-<<<<<<< HEAD
-            print(f"Warning:  Error loading pretrained model: {e}")
-            print("   Using base model instead")
-    elif use_pretrained:
-        print("Warning:  Pretrained model path not found, using base model")
-=======
             print(f"  Error loading pretrained model: {e}")
             print("   Using base model instead")
     elif use_pretrained:
         print("  Pretrained model path not found, using base model")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
     else:
         print(" Using base model (no pretraining)")
     
@@ -225,11 +218,7 @@ def main():
                 break
         
         if train_file is None:
-<<<<<<< HEAD
-            print(f"Warning:  Training file not found for {args.lang}_{domain}")
-=======
             print(f"  Training file not found for {args.lang}_{domain}")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
             continue
         
         # Load test data
@@ -244,11 +233,7 @@ def main():
                 break
         
         if test_file is None:
-<<<<<<< HEAD
-            print(f"Warning:  Test file not found for {args.lang}_{domain}")
-=======
             print(f"  Test file not found for {args.lang}_{domain}")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
             continue
         
         # Process data
@@ -272,215 +257,198 @@ def main():
         val_loader = DataLoader(val_dataset, batch_size=CFG.batch_size, shuffle=False)
         test_loader = DataLoader(test_dataset, batch_size=CFG.batch_size, shuffle=False)
         
-        # Skip training if --skip_training flag is set (for experiment 2)
-        if args.skip_training:
-<<<<<<< HEAD
-            print("Warning:  Skipping training (inference only mode)")
-=======
-            print("  Skipping training (inference only mode)")
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
-            print("   Loading best model if available, otherwise using current model...")
-            best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
-            if os.path.exists(best_model_path):
-                model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
-                print(f" Loaded existing model: {best_model_path}")
-        else:
-        # Training setup
-        criterion = nn.MSELoss()
-        optimizer = torch.optim.AdamW(model.parameters(), lr=CFG.lr)
-        
-        # Initialize results storage with separate files
+        # Initialize results storage (needed for both training and inference-only modes)
         results_dir = os.path.join(args.output_dir, 'results')
         if not os.path.exists(results_dir):
             os.makedirs(results_dir)
         
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-        results_json = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_results_{timestamp}.json')
-        results_csv = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_metrics_{timestamp}.csv')
-        results_log = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_log_{timestamp}.txt')
-        config_file = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_config_{timestamp}.json')
         predictions_file = os.path.join(results_dir, f'predictions_{args.lang}_{domain}_{timestamp}.jsonl')
         
-        # Save training configuration
-        config = {
-            'model_name': f"va_roberta_{args.lang}_{domain}",
-            'pretrained_model': args.pretrained_model_dir,
-            'language': args.lang,
-            'domain': domain,
-            'epochs': CFG.epochs,
-            'batch_size': CFG.batch_size,
-            'learning_rate': CFG.lr,
-            'max_len': CFG.max_len,
-            'dropout': CFG.dropout,
-            'fc_dropout': CFG.fc_dropout,
-            'early_stopping_patience': CFG.early_stopping_patience,
-            'train_samples': len(train_split),
-            'val_samples': len(val_split),
-            'test_samples': len(test_data),
-            'start_time': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        }
-        with open(config_file, 'w', encoding='utf-8') as f:
-            json.dump(config, f, indent=2, ensure_ascii=False)
-        
-        # Initialize CSV file
-        with open(results_csv, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerow(['Epoch', 'Train_Loss', 'Val_Loss', 'Val_RMSE', 'Is_Best', 'Early_Stopped', 'Timestamp'])
-        
-        # Initialize results dictionary
-        training_results = {
-            'config': config,
-            'epochs_data': []
-        }
-        
-        # Training loop with early stopping (skip if inference only)
+        # Skip training if --skip_training flag is set (for experiment 2)
         if args.skip_training:
-            # Create minimal results for inference-only mode
+            print("  Skipping training (inference only mode)")
+            print("   Loading pretrained model...")
+            # For inference-only, load pretrained model
+            model_path = os.path.join(args.pretrained_model_dir, "va_roberta_multilingual_best.pth")
+            if os.path.exists(model_path):
+                model.load_state_dict(torch.load(model_path, map_location=CFG.device))
+                print(f" Loaded pretrained model: {model_path}")
+            else:
+                print(f" Warning: Pretrained model not found: {model_path}")
+                print("   Using base model without pretrained weights")
+        else:
+            # Training setup
+            criterion = nn.MSELoss()
+            optimizer = torch.optim.AdamW(model.parameters(), lr=CFG.lr)
+            
+            # Results files (results_dir and predictions_file already defined above)
+            results_json = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_results_{timestamp}.json')
+            results_csv = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_metrics_{timestamp}.csv')
+            results_log = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_log_{timestamp}.txt')
+            config_file = os.path.join(results_dir, f'finetune_{args.lang}_{domain}_config_{timestamp}.json')
+            predictions_file = os.path.join(results_dir, f'predictions_{args.lang}_{domain}_{timestamp}.jsonl')
+            
+            # Save training configuration
+            config = {
+                'model_name': f"va_roberta_{args.lang}_{domain}",
+                'pretrained_model': args.pretrained_model_dir,
+                'language': args.lang,
+                'domain': domain,
+                'epochs': CFG.epochs,
+                'batch_size': CFG.batch_size,
+                'learning_rate': CFG.lr,
+                'max_len': CFG.max_len,
+                'dropout': CFG.dropout,
+                'fc_dropout': CFG.fc_dropout,
+                'early_stopping_patience': CFG.early_stopping_patience,
+                'train_samples': len(train_split),
+                'val_samples': len(val_split),
+                'test_samples': len(test_data),
+                'start_time': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            }
+            with open(config_file, 'w', encoding='utf-8') as f:
+                json.dump(config, f, indent=2, ensure_ascii=False)
+            
+            # Initialize CSV file
+            with open(results_csv, 'w', newline='', encoding='utf-8') as f:
+                writer = csv.writer(f)
+                writer.writerow(['Epoch', 'Train_Loss', 'Val_Loss', 'Val_RMSE', 'Is_Best', 'Early_Stopped', 'Timestamp'])
+            
+            # Initialize results dictionary
             training_results = {
                 'config': config,
-                'epochs_data': [],
-                'training_completed': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-                'final_best_rmse': 'N/A (inference only)',
-                'best_epoch': 0,
-                'total_epochs_trained': 0,
-                'early_stopped': False,
-                'mode': 'inference_only'
+                'epochs_data': []
             }
-            with open(results_json, 'w', encoding='utf-8') as f:
-                json.dump(training_results, f, indent=2, ensure_ascii=False)
-            print(" Inference-only mode: Skipping training")
-        else:
-        # Training loop with early stopping
-        best_rmse = float('inf')
-        patience_counter = 0
-            early_stopped = False
             
-            print(f"Results will be saved to: {results_dir}")
-            
-            # Open log file
-            with open(results_log, 'w', encoding='utf-8') as log_file:
-                log_file.write(f"Fine-tuning Log - Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-                log_file.write(f"{'='*60}\n")
-                log_file.write(f"Language: {args.lang}, Domain: {domain}\n")
-                log_file.write(f"Pretrained model: {args.pretrained_model_dir}\n")
-                log_file.write(f"Train samples: {len(train_split)}, Val samples: {len(val_split)}\n")
-                log_file.write(f"{'='*60}\n\n")
-        
-        for epoch in range(CFG.epochs):
-                    epoch_start = datetime.now()
-            print(f"\nEpoch {epoch+1}/{CFG.epochs}")
-                    log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
-                    
-            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
-            val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
-            
-                    epoch_time = (datetime.now() - epoch_start).total_seconds()
-                    print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f} (Time: {epoch_time:.2f}s)")
-                    log_file.write(f"  Train Loss: {train_loss:.4f}\n")
-                    log_file.write(f"  Val Loss: {val_loss:.4f}\n")
-                    log_file.write(f"  Val RMSE: {val_rmse:.4f}\n")
-                    log_file.write(f"  Time: {epoch_time:.2f}s\n")
-                    
-                    # Prepare epoch results
-                    epoch_result = {
-                        'epoch': epoch + 1,
-                        'train_loss': float(train_loss),
-                        'val_loss': float(val_loss),
-                        'val_rmse': float(val_rmse),
-                        'is_best': False,
-                        'timestamp': epoch_start.strftime('%Y-%m-%d %H:%M:%S'),
-                        'epoch_time_seconds': epoch_time
-                    }
-            
-            # Save best model
-            if val_rmse < best_rmse:
-                best_rmse = val_rmse
-                patience_counter = 0
-                        epoch_result['is_best'] = True
-<<<<<<< HEAD
-                best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
-                torch.save(model.state_dict(), best_model_path)
-                print(f" Saved best model (RMSE: {best_rmse:.4f})")
-                        log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
-            else:
-                patience_counter += 1
-=======
-                        best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
-                        torch.save(model.state_dict(), best_model_path)
-                        print(f" Saved best model (RMSE: {best_rmse:.4f})")
-                        log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
-                    else:
-                        patience_counter += 1
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
-                        log_file.write(f"  Patience counter: {patience_counter}/{CFG.early_stopping_patience}\n")
-                if patience_counter >= CFG.early_stopping_patience:
-                            early_stopped = True
-<<<<<<< HEAD
-                    print(f"Early stopping at epoch {epoch+1}")
-                            log_file.write(f"  Warning:  Early stopping triggered\n")
-                    break
-        
-=======
-                            print(f"Early stopping at epoch {epoch+1}")
-                            log_file.write(f"    Early stopping triggered\n")
-                            break
-                    
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
-                    # Add epoch result to training results
-                    training_results['epochs_data'].append(epoch_result)
-                    
-                    # Append to CSV
-                    with open(results_csv, 'a', newline='', encoding='utf-8') as f:
-                        writer = csv.writer(f)
-                        writer.writerow([
-                            epoch + 1, train_loss, val_loss, val_rmse,
-                            'Yes' if epoch_result['is_best'] else 'No',
-                            'Yes' if early_stopped else 'No',
-                            epoch_start.strftime('%Y-%m-%d %H:%M:%S')
-                        ])
-                    
-                    # Save JSON after each epoch
-                    training_results['best_rmse'] = float(best_rmse)
-                    training_results['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-                    with open(results_json, 'w', encoding='utf-8') as f:
-                        json.dump(training_results, f, indent=2, ensure_ascii=False)
-                    print(f'Results saved to separate files')
-                
-                # Final training summary
-                training_results['training_completed'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-                training_results['final_best_rmse'] = float(best_rmse)
-                training_results['best_epoch'] = max([ep['epoch'] for ep in training_results['epochs_data'] if ep['is_best']], default=0)
-                training_results['total_epochs_trained'] = len(training_results['epochs_data'])
-                training_results['early_stopped'] = early_stopped
-                
+            # Training loop with early stopping (skip if inference only)
+            if args.skip_training:
+                # Create minimal results for inference-only mode
+                training_results = {
+                    'config': config,
+                    'epochs_data': [],
+                    'training_completed': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+                    'final_best_rmse': 'N/A (inference only)',
+                    'best_epoch': 0,
+                    'total_epochs_trained': 0,
+                    'early_stopped': False,
+                    'mode': 'inference_only'
+                }
                 with open(results_json, 'w', encoding='utf-8') as f:
                     json.dump(training_results, f, indent=2, ensure_ascii=False)
+                print(" Inference-only mode: Skipping training")
+            else:
+                # Training loop with early stopping
+                best_rmse = float('inf')
+                patience_counter = 0
+                early_stopped = False
                 
-                log_file.write(f"\n{'='*60}\n")
-                log_file.write(f"Training Completed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-                log_file.write(f"Best RMSE: {best_rmse:.4f} at epoch {training_results['best_epoch']}\n")
-                log_file.write(f"Total epochs: {len(training_results['epochs_data'])}\n")
-                log_file.write(f"Early stopped: {early_stopped}\n")
-                log_file.write(f"{'='*60}\n")
-            
-            print(f'\nTraining completed. Results saved to separate files:')
-            print(f'  - JSON: {results_json}')
-            print(f'  - CSV: {results_csv}')
-            print(f'  - Log: {results_log}')
-            print(f'  - Config: {config_file}')
-            if not args.skip_training:
-                print(f'Best RMSE: {best_rmse:.4f} at epoch {training_results["best_epoch"]}')
-            
-            # Load best model for prediction (if training was done)
-            if not args.skip_training:
-        best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
-                if os.path.exists(best_model_path):
-<<<<<<< HEAD
-        model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
-=======
-                    model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
->>>>>>> 853c7fbfd5d956cd9b7ca862769477837f66c06d
-                    print(f" Loaded best model for prediction")
+                print(f"Results will be saved to: {results_dir}")
+                
+                # Open log file
+                with open(results_log, 'w', encoding='utf-8') as log_file:
+                    log_file.write(f"Fine-tuning Log - Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+                    log_file.write(f"{'='*60}\n")
+                    log_file.write(f"Language: {args.lang}, Domain: {domain}\n")
+                    log_file.write(f"Pretrained model: {args.pretrained_model_dir}\n")
+                    log_file.write(f"Train samples: {len(train_split)}, Val samples: {len(val_split)}\n")
+                    log_file.write(f"{'='*60}\n\n")
+                    
+                    for epoch in range(CFG.epochs):
+                        epoch_start = datetime.now()
+                        print(f"\nEpoch {epoch+1}/{CFG.epochs}")
+                        log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
+                        
+                        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device, CFG.gradient_accumulation_steps)
+                        val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
+                        
+                        epoch_time = (datetime.now() - epoch_start).total_seconds()
+                        print(f"Train Loss: {train_loss:.4f}, Val Loss: {val_loss:.4f}, Val RMSE: {val_rmse:.4f} (Time: {epoch_time:.2f}s)")
+                        log_file.write(f"  Train Loss: {train_loss:.4f}\n")
+                        log_file.write(f"  Val Loss: {val_loss:.4f}\n")
+                        log_file.write(f"  Val RMSE: {val_rmse:.4f}\n")
+                        log_file.write(f"  Time: {epoch_time:.2f}s\n")
+                        
+                        # Prepare epoch results
+                        epoch_result = {
+                            'epoch': epoch + 1,
+                            'train_loss': float(train_loss),
+                            'val_loss': float(val_loss),
+                            'val_rmse': float(val_rmse),
+                            'is_best': False,
+                            'timestamp': epoch_start.strftime('%Y-%m-%d %H:%M:%S'),
+                            'epoch_time_seconds': epoch_time
+                        }
+                        
+                        # Save best model
+                        if val_rmse < best_rmse:
+                            best_rmse = val_rmse
+                            patience_counter = 0
+                            epoch_result['is_best'] = True
+                            best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
+                            torch.save(model.state_dict(), best_model_path)
+                            print(f" Saved best model (RMSE: {best_rmse:.4f})")
+                            log_file.write(f"   Best model saved (RMSE: {best_rmse:.4f})\n")
+                        else:
+                            patience_counter += 1
+                            log_file.write(f"  Patience counter: {patience_counter}/{CFG.early_stopping_patience}\n")
+                            if patience_counter >= CFG.early_stopping_patience:
+                                early_stopped = True
+                                print(f"Early stopping at epoch {epoch+1}")
+                                log_file.write(f"    Early stopping triggered\n")
+                                break
+                        
+                        # Add epoch result to training results
+                        training_results['epochs_data'].append(epoch_result)
+                        
+                        # Append to CSV
+                        with open(results_csv, 'a', newline='', encoding='utf-8') as f:
+                            writer = csv.writer(f)
+                            writer.writerow([
+                                epoch + 1, train_loss, val_loss, val_rmse,
+                                'Yes' if epoch_result['is_best'] else 'No',
+                                'Yes' if early_stopped else 'No',
+                                epoch_start.strftime('%Y-%m-%d %H:%M:%S')
+                            ])
+                        
+                        # Save JSON after each epoch
+                        training_results['best_rmse'] = float(best_rmse)
+                        training_results['last_updated'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                        with open(results_json, 'w', encoding='utf-8') as f:
+                            json.dump(training_results, f, indent=2, ensure_ascii=False)
+                        print(f'Results saved to separate files')
+                    
+                    # Final training summary
+                    training_results['training_completed'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    training_results['final_best_rmse'] = float(best_rmse)
+                    training_results['best_epoch'] = max([ep['epoch'] for ep in training_results['epochs_data'] if ep['is_best']], default=0)
+                    training_results['total_epochs_trained'] = len(training_results['epochs_data'])
+                    training_results['early_stopped'] = early_stopped
+                    
+                    with open(results_json, 'w', encoding='utf-8') as f:
+                        json.dump(training_results, f, indent=2, ensure_ascii=False)
+                    
+                    log_file.write(f"\n{'='*60}\n")
+                    log_file.write(f"Training Completed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+                    log_file.write(f"Best RMSE: {best_rmse:.4f} at epoch {training_results['best_epoch']}\n")
+                    log_file.write(f"Total epochs: {len(training_results['epochs_data'])}\n")
+                    log_file.write(f"Early stopped: {early_stopped}\n")
+                    log_file.write(f"{'='*60}\n")
+                
+                print(f'\nTraining completed. Results saved to separate files:')
+                print(f'  - JSON: {results_json}')
+                print(f'  - CSV: {results_csv}')
+                print(f'  - Log: {results_log}')
+                print(f'  - Config: {config_file}')
+                if not args.skip_training:
+                    print(f'Best RMSE: {best_rmse:.4f} at epoch {training_results["best_epoch"]}')
+                
+                # Load best model for prediction (if training was done)
+                if not args.skip_training:
+                    best_model_path = os.path.join(args.output_dir, f"va_roberta_{args.lang}_{domain}_best.pth")
+                    if os.path.exists(best_model_path):
+                        model.load_state_dict(torch.load(best_model_path, map_location=CFG.device))
+                        print(f" Loaded best model for prediction")
         
         # Generate predictions
         print(f"\nGenerating predictions for: {test_file}")
@@ -517,10 +485,10 @@ def main():
                 for aspect in test_aspects[i]:
                     if pred_idx < len(predictions):
                         pred = predictions[pred_idx]
-                    aspect_va_list.append({
+                        aspect_va_list.append({
                             'Aspect': aspect,
-                        'VA': f"{pred['valence']:.2f}#{pred['arousal']:.2f}"
-                    })
+                            'VA': f"{pred['valence']:.2f}#{pred['arousal']:.2f}"
+                        })
                         pred_idx += 1
                 
                 output_record = {

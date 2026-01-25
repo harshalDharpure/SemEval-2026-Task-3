@@ -61,6 +61,15 @@ TRAINING_TIME_ESTIMATE.md
 predictions/
 *.pred
 
+# Experiment outputs (large files)
+starter_kit/task1/experiments/*/
+starter_kit/task1/pretraining/models/
+starter_kit/task1/pretraining/models_large/
+starter_kit/task1/submission_large/
+starter_kit/task1/submission/all_languages/
+starter_kit/task1/experiments/experiment_status.json
+starter_kit/task1/experiments/*.json
+
 # Archives
 *.zip
 *.tar
