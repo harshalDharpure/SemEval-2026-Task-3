@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap Visualizations - Index</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .heatmap-card {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .heatmap-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .heatmap-card a {
+            text-decoration: none;
+            color: #333;
+        }
+        .heatmap-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .heatmap-file {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Heatmap Visualizations</h1>
+        <div class="subtitle">MSE/RMSE by Aspect Category</div>
+        
+        <div class="grid">
+
+            <div class="heatmap-card">
+                <a href="heatmap_eng_laptop_rmse.html">
+                    <div class="heatmap-title">ENG - Laptop</div>
+                    <div class="heatmap-file">heatmap_eng_laptop_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_eng_restaurant_rmse.html">
+                    <div class="heatmap-title">ENG - Restaurant</div>
+                    <div class="heatmap-file">heatmap_eng_restaurant_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_jpn_finance_rmse.html">
+                    <div class="heatmap-title">JPN - Finance</div>
+                    <div class="heatmap-file">heatmap_jpn_finance_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_jpn_hotel_rmse.html">
+                    <div class="heatmap-title">JPN - Hotel</div>
+                    <div class="heatmap-file">heatmap_jpn_hotel_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_rus_restaurant_rmse.html">
+                    <div class="heatmap-title">RUS - Restaurant</div>
+                    <div class="heatmap-file">heatmap_rus_restaurant_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_tat_restaurant_rmse.html">
+                    <div class="heatmap-title">TAT - Restaurant</div>
+                    <div class="heatmap-file">heatmap_tat_restaurant_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_ukr_restaurant_rmse.html">
+                    <div class="heatmap-title">UKR - Restaurant</div>
+                    <div class="heatmap-file">heatmap_ukr_restaurant_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_zho_finance_rmse.html">
+                    <div class="heatmap-title">ZHO - Finance</div>
+                    <div class="heatmap-file">heatmap_zho_finance_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_zho_laptop_rmse.html">
+                    <div class="heatmap-title">ZHO - Laptop</div>
+                    <div class="heatmap-file">heatmap_zho_laptop_rmse.html</div>
+                </a>
+            </div>
+
+            <div class="heatmap-card">
+                <a href="heatmap_zho_restaurant_rmse.html">
+                    <div class="heatmap-title">ZHO - Restaurant</div>
+                    <div class="heatmap-file">heatmap_zho_restaurant_rmse.html</div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

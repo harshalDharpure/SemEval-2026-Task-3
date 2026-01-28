@@ -20,12 +20,13 @@ from pathlib import Path
 from typing import Optional, Dict, Tuple, List
 
 # Model configurations
+# NOTE: Only base and large models are used in experiments
+# XL and mdeberta models are excluded
 MODELS = {
-    'base': 'xlm-roberta-base',
-    'large': 'xlm-roberta-large',
-    'xl': 'facebook/xlm-roberta-xxl',  # Using XXL as XL alternative (verify availability)
-    'mbert': 'bert-base-multilingual-cased',
-    'mdeberta': 'microsoft/mdeberta-v3-base'
+    'base': 'FacebookAI/xlm-roberta-base',
+    'large': 'FacebookAI/xlm-roberta-large',
+    # 'xl': 'facebook/xlm-roberta-xl',  # EXCLUDED - Not used in experiments
+    # 'mdeberta': 'microsoft/mdeberta-v3-base',  # EXCLUDED - Not used in experiments
 }
 
 # Languages
@@ -70,19 +71,31 @@ def _query_gpus() -> List[Tuple[int, int, int, int]]:
     return gpus
 
 
-def pick_gpu(preferred: Optional[int] = None) -> Optional[int]:
+def pick_gpu(preferred: Optional[int] = None, min_free_memory_mb: int = 10000) -> Optional[int]:
     """
     Picks a GPU index. If preferred is provided, returns it.
-    Otherwise chooses the GPU with the most free memory (tie-break: lower util, then lower index).
+    Otherwise chooses a FREE GPU (utilization < 10% and free memory > min_free_memory_mb).
+    Among free GPUs, chooses the one with the most free memory (tie-break: lower util, then lower index).
     """
     if preferred is not None:
         return preferred
     gpus = _query_gpus()
     if not gpus:
         return None
-    # maximize free memory, then minimize util, then minimize index
+    
+    # Filter for free GPUs only (utilization < 10% and sufficient free memory)
+    free_gpus = [
+        gpu for gpu in gpus
+        if gpu[3] < 10 and (gpu[2] - gpu[1]) >= min_free_memory_mb
+    ]
+    
+    if not free_gpus:
+        print("Warning: No free GPUs found. Using GPU with most free memory anyway.")
+        free_gpus = gpus
+    
+    # Among free GPUs, maximize free memory, then minimize util, then minimize index
     gpus_sorted = sorted(
-        gpus,
+        free_gpus,
         key=lambda t: (-(t[2] - t[1]), t[3], t[0]),
     )
     return gpus_sorted[0][0]
@@ -164,8 +177,16 @@ def experiment_1_direct_finetune(model_size, model_name, data_structure, lang=No
             print(f"No domains found for {lang}")
             return False
         
+        # Use model-specific fine-tuning script
+        if 'large' in model_name.lower():
+            finetune_script = 'finetuning/finetune_large.py'
+        elif 'base' in model_name.lower() or model_size == 'base':
+            finetune_script = 'finetuning/finetune_base.py'
+        else:
+            finetune_script = 'finetuning/finetune.py'  # Fallback for xl, mdeberta
+        
         cmd = [
-            sys.executable, 'finetuning/finetune.py',
+            sys.executable, finetune_script,
             '--pretrained_model_dir', 'NONE',
             '--data_dir', data_dir,
             '--test_data_dir', test_dir,
@@ -204,13 +225,26 @@ def experiment_2_pretrained_only(model_size, model_name, data_structure, lang=No
     output_dir = f"experiments/{exp_name}"
     os.makedirs(output_dir, exist_ok=True)
     
-    # Check if pretrained model exists
+    # Check if pretrained model exists - Experiment 3 saves them in experiments/exp3_*_pretrain/
+    # Try Experiment 3 location first, then fallback to old pretraining/models locations
+    exp3_pretrain_dir = f"experiments/exp3_pretrain_finetune_{model_size}_language_specific_pretrain"
     pretrain_dir_base = f"pretraining/models"
     pretrain_dir_large = f"pretraining/models_large"
+    pretrain_dir_xl = f"pretraining/models_xl"
+    pretrain_dir_mdeberta = f"pretraining/models_mdeberta"
     
     # Determine which pretrained model to use based on model size
-    if 'large' in model_name.lower():
+    # First check Experiment 3 location
+    if os.path.exists(exp3_pretrain_dir):
+        pretrain_dir = exp3_pretrain_dir
+    elif 'large' in model_name.lower():
         pretrain_dir = pretrain_dir_large
+    elif 'xl' in model_name.lower():
+        pretrain_dir = pretrain_dir_xl
+    elif 'mdeberta' in model_name.lower() or 'deberta' in model_name.lower():
+        pretrain_dir = pretrain_dir_mdeberta
+    elif 'base' in model_name.lower():
+        pretrain_dir = pretrain_dir_base
     else:
         pretrain_dir = pretrain_dir_base
     
@@ -242,8 +276,16 @@ def experiment_2_pretrained_only(model_size, model_name, data_structure, lang=No
             print(f"Warning: No training files found for {lang}")
             return False
         
+        # Use model-specific fine-tuning script
+        if 'large' in model_name.lower():
+            finetune_script = 'finetuning/finetune_large.py'
+        elif 'base' in model_name.lower() or model_size == 'base':
+            finetune_script = 'finetuning/finetune_base.py'
+        else:
+            finetune_script = 'finetuning/finetune.py'  # Fallback for xl, mdeberta
+        
         cmd = [
-            sys.executable, 'finetuning/finetune.py',
+            sys.executable, finetune_script,
             '--pretrained_model_dir', pretrain_dir,
             '--data_dir', data_dir,
             '--test_data_dir', test_dir,
@@ -258,8 +300,16 @@ def experiment_2_pretrained_only(model_size, model_name, data_structure, lang=No
         train_file = DATA_PATHS['multilingual_shuffled']['train']
         test_file = DATA_PATHS['multilingual_shuffled']['test']
         
+        # Use model-specific fine-tuning script
+        if 'large' in model_name.lower():
+            finetune_script = 'finetuning/finetune_large.py'
+        elif 'base' in model_name.lower() or model_size == 'base':
+            finetune_script = 'finetuning/finetune_base.py'
+        else:
+            finetune_script = 'finetuning/finetune.py'  # Fallback for xl, mdeberta
+        
         cmd = [
-            sys.executable, 'finetuning/finetune.py',
+            sys.executable, finetune_script,
             '--pretrained_model_dir', pretrain_dir,
             '--data_dir', train_file,
             '--test_data_dir', test_file,
@@ -289,14 +339,25 @@ def experiment_3_pretrain_finetune(model_size, model_name, data_structure, lang=
     os.makedirs(pretrain_dir, exist_ok=True)
     os.makedirs(finetune_dir, exist_ok=True)
     
-    # Step 1: Pretraining
+    # Step 1: Pretraining - Use model-specific script
+    if 'large' in model_name.lower():
+        pretrain_script = 'pretraining/pretrain_large.py'
+    elif 'base' in model_name.lower() or model_size == 'base':
+        pretrain_script = 'pretraining/pretrain_base.py'
+    elif 'xl' in model_name.lower():
+        pretrain_script = 'pretraining/pretrain_xl.py'
+    elif 'mdeberta' in model_name.lower() or 'deberta' in model_name.lower():
+        pretrain_script = 'pretraining/pretrain_mdeberta.py'
+    else:
+        pretrain_script = 'pretraining/pretrain.py'
+    
     if data_structure == 'language_specific':
         data_dir = DATA_PATHS['language_specific']['train']
         languages = LANGUAGES  # Pretrain on all languages
         domains = ['restaurant', 'laptop', 'finance', 'hotel']  # All domains
         
         pretrain_cmd = [
-            sys.executable, 'pretraining/pretrain.py',
+            sys.executable, pretrain_script,
             '--data_dir', data_dir,
             '--output_dir', pretrain_dir,
             '--languages'] + languages + [
@@ -308,19 +369,24 @@ def experiment_3_pretrain_finetune(model_size, model_name, data_structure, lang=
         # Multilingual shuffled
         data_dir = DATA_PATHS['multilingual_shuffled']['train']
         pretrain_cmd = [
-            sys.executable, 'pretraining/pretrain.py',
+            sys.executable, pretrain_script,
             '--data_dir', data_dir,
             '--output_dir', pretrain_dir,
             '--model_name', model_name,
             '--data_format', 'single_jsonl'
         ]
     
+    # Check if pretraining already exists
+    pretrained_model_path = os.path.join(pretrain_dir, "va_roberta_multilingual_best.pth")
+    if not os.path.exists(pretrained_model_path):
     description = f"Experiment 3: Pretraining | Model: {model_size} | Data: {data_structure}"
     env_overrides = {}
     if gpu is not None:
         env_overrides["CUDA_VISIBLE_DEVICES"] = str(gpu)
     if not run_command(pretrain_cmd, description, log_file, env_overrides=env_overrides):
         return False
+    else:
+        print(f"Pretraining already exists at {pretrained_model_path}, skipping pretraining step")
     
     # Step 2: Fine-tuning
     if data_structure == 'language_specific' and lang:
@@ -338,8 +404,16 @@ def experiment_3_pretrain_finetune(model_size, model_name, data_structure, lang=
         if not domains:
             return False
         
+        # Use model-specific fine-tuning script
+        if 'large' in model_name.lower():
+            finetune_script = 'finetuning/finetune_large.py'
+        elif 'base' in model_name.lower() or model_size == 'base':
+            finetune_script = 'finetuning/finetune_base.py'
+        else:
+            finetune_script = 'finetuning/finetune.py'  # Fallback for xl, mdeberta
+        
         finetune_cmd = [
-            sys.executable, 'finetuning/finetune.py',
+            sys.executable, finetune_script,
             '--pretrained_model_dir', pretrain_dir,
             '--data_dir', data_dir,
             '--test_data_dir', test_dir,
@@ -359,8 +433,8 @@ def main():
     parser = argparse.ArgumentParser(description='Run comprehensive experiments')
     parser.add_argument('--experiment', type=str, choices=['1', '2', '3', 'all'], default='all',
                        help='Which experiment to run (1=direct finetune, 2=pretrained only inference, 3=pretrain+finetune, all=all)')
-    parser.add_argument('--model_size', type=str, choices=['base', 'large', 'xl', 'mbert', 'mdeberta', 'all'], default='all',
-                       help='Model size to use')
+    parser.add_argument('--model_size', type=str, choices=['base', 'large', 'all'], default='all',
+                       help='Model size to use (base or large only - xl and mdeberta are excluded)')
     parser.add_argument('--data_structure', type=str, choices=['language_specific', 'multilingual_shuffled', 'all'], 
                        default='all', help='Data structure to use')
     parser.add_argument('--languages', nargs='+', default=LANGUAGES,
@@ -423,9 +497,16 @@ def main():
             preferred_gpu = int(args.gpu)
         except ValueError:
             preferred_gpu = None
-    selected_gpu = pick_gpu(preferred_gpu)
+    selected_gpu = pick_gpu(preferred_gpu, min_free_memory_mb=10000)
     if selected_gpu is None:
         print("Warning: Could not query GPUs; running without CUDA_VISIBLE_DEVICES pinning.")
+    else:
+        gpus = _query_gpus()
+        gpu_info = next((g for g in gpus if g[0] == selected_gpu), None)
+        if gpu_info:
+            free_mem = gpu_info[2] - gpu_info[1]
+            util = gpu_info[3]
+            print(f"Selected FREE GPU: {selected_gpu} (Free Memory: {free_mem}MB, Utilization: {util}%)")
     else:
         print(f"Selected GPU: {selected_gpu} (CUDA_VISIBLE_DEVICES={selected_gpu})")
     

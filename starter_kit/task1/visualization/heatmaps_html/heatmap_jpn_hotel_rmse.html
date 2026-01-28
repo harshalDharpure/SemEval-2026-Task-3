@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_jpn_hotel_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Jpn Hotel</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.118)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (1.827)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">NULL</td>
+                    <td class="count">76</td>
+                    <td class="heatmap-cell" style="background-color: rgb(217, 162, 30);">0.8602</td>
+                    <td class="heatmap-cell" style="background-color: rgb(120, 185, 77);">0.4403</td>
+                    <td class="heatmap-cell" style="background-color: rgb(168, 174, 53);">0.6502</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">部屋</td>
+                    <td class="count">63</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 156, 19);">0.9576</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 64);">0.5512</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">0.7544</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">立地</td>
+                    <td class="count">25</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 179, 65);">0.5463</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.5057</td>
+                    <td class="heatmap-cell" style="background-color: rgb(139, 181, 67);">0.5260</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ホテル</td>
+                    <td class="count">23</td>
+                    <td class="heatmap-cell" style="background-color: rgb(150, 178, 62);">0.5715</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">0.6038</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5877</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">朝食</td>
+                    <td class="count">22</td>
+                    <td class="heatmap-cell" style="background-color: rgb(235, 107, 43);">1.4873</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 176, 59);">0.5995</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 149, 21);">1.0434</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">対応</td>
+                    <td class="count">19</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 23);">1.0762</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.3807</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">0.7284</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">風呂</td>
+                    <td class="count">18</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 121, 36);">1.3412</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 180, 65);">0.5438</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 157, 21);">0.9425</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">駅</td>
+                    <td class="count">17</td>
+                    <td class="heatmap-cell" style="background-color: rgb(179, 171, 48);">0.6979</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 74);">0.4602</td>
+                    <td class="heatmap-cell" style="background-color: rgb(152, 178, 61);">0.5791</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">スタッフ</td>
+                    <td class="count">12</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.0294</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5949</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 35);">0.8121</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">食事</td>
+                    <td class="count">12</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 180, 65);">0.5442</td>
+                    <td class="heatmap-cell" style="background-color: rgb(122, 185, 76);">0.4501</td>
+                    <td class="heatmap-cell" style="background-color: rgb(133, 182, 70);">0.4972</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">温泉</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">0.6449</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">0.5367</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5908</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">大浴場</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 61);">0.5774</td>
+                    <td class="heatmap-cell" style="background-color: rgb(102, 190, 85);">0.3652</td>
+                    <td class="heatmap-cell" style="background-color: rgb(127, 184, 73);">0.4713</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">露天風呂</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 129, 31);">1.2514</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 166, 39);">0.7772</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 20);">1.0143</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">接客</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(177, 171, 49);">0.6887</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 57);">0.6158</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 174, 53);">0.6522</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">アメニティ</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 90);">0.3223</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 189, 83);">0.3853</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.3538</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">値段</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(72, 197, 100);">0.2340</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 57);">0.6144</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 78);">0.4242</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">お風呂</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 79, 58);">1.7878</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.5303</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 138, 27);">1.1591</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">お食事</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 36);">0.8021</td>
+                    <td class="heatmap-cell" style="background-color: rgb(221, 161, 28);">0.8797</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">0.8409</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">設備</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.1158</td>
+                    <td class="heatmap-cell" style="background-color: rgb(188, 169, 44);">0.7357</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 158, 23);">0.9258</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">サウナ</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 101, 46);">1.5549</td>
+                    <td class="heatmap-cell" style="background-color: rgb(82, 195, 95);">0.2770</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">0.9160</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">景色</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.8439</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 168, 42);">0.7565</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">0.8002</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">宿泊</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5521</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">0.6019</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 62);">0.5770</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ゲームコーナー</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 136, 28);">1.1781</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">0.6204</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 160, 26);">0.8992</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">価格</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(204, 165, 36);">0.8051</td>
+                    <td class="heatmap-cell" style="background-color: rgb(111, 188, 81);">0.4023</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">0.6037</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">フロント</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(113, 187, 80);">0.4094</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 79);">0.4228</td>
+                    <td class="heatmap-cell" style="background-color: rgb(114, 187, 79);">0.4161</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">繁華街</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(74, 197, 99);">0.2423</td>
+                    <td class="heatmap-cell" style="background-color: rgb(75, 196, 98);">0.2475</td>
+                    <td class="heatmap-cell" style="background-color: rgb(75, 196, 98);">0.2449</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">朝ごはん</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 96, 49);">1.6117</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.3531</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">0.9824</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">館内</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(79, 195, 96);">0.2655</td>
+                    <td class="heatmap-cell" style="background-color: rgb(55, 201, 108);">0.1598</td>
+                    <td class="heatmap-cell" style="background-color: rgb(67, 198, 102);">0.2126</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">お風呂場</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.1183</td>
+                    <td class="heatmap-cell" style="background-color: rgb(123, 185, 75);">0.4524</td>
+                    <td class="heatmap-cell" style="background-color: rgb(84, 194, 94);">0.2853</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">水回り</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 120, 36);">1.3492</td>
+                    <td class="heatmap-cell" style="background-color: rgb(131, 183, 71);">0.4913</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 158, 23);">0.9203</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">種類</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 102, 46);">1.5465</td>
+                    <td class="heatmap-cell" style="background-color: rgb(70, 198, 101);">0.2232</td>
+                    <td class="heatmap-cell" style="background-color: rgb(222, 160, 27);">0.8848</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">お部屋</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(64, 199, 103);">0.2002</td>
+                    <td class="heatmap-cell" style="background-color: rgb(68, 198, 102);">0.2167</td>
+                    <td class="heatmap-cell" style="background-color: rgb(66, 198, 102);">0.2085</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">夕食</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 93, 50);">1.6418</td>
+                    <td class="heatmap-cell" style="background-color: rgb(194, 167, 41);">0.7613</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 134, 29);">1.2015</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ロビー</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">0.4672</td>
+                    <td class="heatmap-cell" style="background-color: rgb(127, 184, 73);">0.4734</td>
+                    <td class="heatmap-cell" style="background-color: rgb(127, 184, 73);">0.4703</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">サービス</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(143, 180, 65);">0.5430</td>
+                    <td class="heatmap-cell" style="background-color: rgb(102, 190, 85);">0.3635</td>
+                    <td class="heatmap-cell" style="background-color: rgb(123, 185, 75);">0.4532</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">配慮</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">1.8272</td>
+                    <td class="heatmap-cell" style="background-color: rgb(87, 193, 93);">0.2981</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 147, 22);">1.0626</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">施設</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(76, 196, 98);">0.2500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(85, 194, 94);">0.2880</td>
+                    <td class="heatmap-cell" style="background-color: rgb(80, 195, 96);">0.2690</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

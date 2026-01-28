@@ -18,31 +18,39 @@ import csv
 from sklearn.metrics import mean_squared_error
 from datetime import datetime
 
-# Import model from pretraining
+# Import model from pretraining - will use model-specific configs
 import sys
-sys.path.append(os.path.join(os.path.dirname(__file__), '../pretraining'))
-from pretrain import VARoBERTaModel, VADataset, process_data, load_jsonl, set_seed
+sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+
+# Import model classes (same for all models)
+from pretraining.pretrain import VARoBERTaModel, VADataset, process_data, load_jsonl, set_seed
+
+# Model-specific configs will be loaded based on model_name argument
 
 # Configuration
 class CFG:
     max_len = 192
-    batch_size = 1  # Reduced to 1 to avoid OOM, use gradient accumulation
+    batch_size = 4  # Set to 4 for all models
     epochs = 15  # Increased from 5 to allow more training (early stopping will prevent overfitting)
     lr = 1.5e-5
     dropout = 0.1
     fc_dropout = 0.3
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     seed = 42
-    early_stopping_patience = 5  # Increased from 3 to 5 - wait longer before stopping
-    gradient_accumulation_steps = 8  # Accumulate gradients over multiple steps (effective batch size = 8)
+    early_stopping_patience = 50  # Very high patience - train until good RMSE is achieved
+    gradient_accumulation_steps = 1  # No gradient accumulation needed with batch_size=4
+    use_float16 = True  # Use mixed precision training for memory efficiency
 
 set_seed(CFG.seed)
 
-def train_epoch(model, dataloader, criterion, optimizer, device, gradient_accumulation_steps=1):
-    """Train for one epoch with gradient accumulation"""
+def train_epoch(model, dataloader, criterion, optimizer, device, gradient_accumulation_steps=1, scaler=None):
+    """Train for one epoch with gradient accumulation and mixed precision"""
     model.train()
     total_loss = 0
     optimizer.zero_grad()
+    
+    use_amp = scaler is not None
+    autocast_context = torch.cuda.amp.autocast() if use_amp else None
     
     for step, batch in enumerate(tqdm(dataloader, desc="Fine-tuning")):
         input_ids = batch['input_ids'].to(device)
@@ -50,8 +58,22 @@ def train_epoch(model, dataloader, criterion, optimizer, device, gradient_accumu
         valence = batch['valence'].to(device)
         arousal = batch['arousal'].to(device)
         
+        if use_amp:
+            with autocast_context:
         pred_valence, pred_arousal = model(input_ids, attention_mask)
-        
+                loss_v = criterion(pred_valence, valence)
+                loss_a = criterion(pred_arousal, arousal)
+                loss = (loss_v + loss_a) / gradient_accumulation_steps
+            
+            scaler.scale(loss).backward()
+            total_loss += loss.item() * gradient_accumulation_steps
+            
+            if (step + 1) % gradient_accumulation_steps == 0:
+                scaler.step(optimizer)
+                scaler.update()
+                optimizer.zero_grad()
+        else:
+            pred_valence, pred_arousal = model(input_ids, attention_mask)
         loss_v = criterion(pred_valence, valence)
         loss_a = criterion(pred_arousal, arousal)
         loss = (loss_v + loss_a) / gradient_accumulation_steps
@@ -65,6 +87,10 @@ def train_epoch(model, dataloader, criterion, optimizer, device, gradient_accumu
     
     # Handle remaining gradients if any
     if len(dataloader) % gradient_accumulation_steps != 0:
+        if use_amp:
+            scaler.step(optimizer)
+            scaler.update()
+        else:
         optimizer.step()
         optimizer.zero_grad()
     
@@ -170,13 +196,28 @@ def main():
                 print("   Using base model instead")
                 use_pretrained = False
     
+    # Load model-specific config based on model name
+    if 'large' in base_model_name.lower():
+        from config_large import CFG_LARGE as CFG
+        CFG.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"  Using Large model config: {CFG.model_name}")
+        print(f"  Batch size: {CFG.batch_size}, Float16: {CFG.use_float16}, Patience: {CFG.early_stopping_patience}")
+    elif 'xl' in base_model_name.lower():
+        from config_xl import CFG_XL as CFG
+        CFG.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"  Using XL model config: {CFG.model_name}")
+        print(f"  Batch size: {CFG.batch_size}, Float16: {CFG.use_float16}, Patience: {CFG.early_stopping_patience}")
+    elif 'mdeberta' in base_model_name.lower() or 'deberta' in base_model_name.lower():
+        from config_mdeberta import CFG_MDEBERTA as CFG
+        CFG.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"  Using mDeBERTa model config: {CFG.model_name}")
+        print(f"  Batch size: {CFG.batch_size}, Float16: {CFG.use_float16}, Patience: {CFG.early_stopping_patience}")
+    else:
+        print("  Warning: Unknown model, using default config")
+        CFG.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    
     model = VARoBERTaModel(base_model_name)
     tokenizer = AutoTokenizer.from_pretrained(base_model_name)
-    
-    # Reduce batch size for large models to avoid OOM
-    if 'large' in base_model_name.lower():
-        CFG.batch_size = 2
-        print(f"  Large model detected, reducing batch size to {CFG.batch_size}")
     
     if use_pretrained and model_path and os.path.exists(model_path):
         # Load .pth checkpoint
@@ -199,6 +240,13 @@ def main():
         print(" Using base model (no pretraining)")
     
     model = model.to(CFG.device)
+    # Use mixed precision training with float16
+    if CFG.use_float16 and CFG.device.type == 'cuda':
+        from torch.cuda.amp import GradScaler
+        scaler = GradScaler()
+        print("  Using mixed precision training (float16)")
+    else:
+        scaler = None
     
     # Fine-tune on each domain
     for domain in args.domains:
@@ -359,7 +407,7 @@ def main():
                         print(f"\nEpoch {epoch+1}/{CFG.epochs}")
                         log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
                         
-                        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device, CFG.gradient_accumulation_steps)
+                        train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device, CFG.gradient_accumulation_steps, scaler)
                         val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
                         
                         epoch_time = (datetime.now() - epoch_start).total_seconds()

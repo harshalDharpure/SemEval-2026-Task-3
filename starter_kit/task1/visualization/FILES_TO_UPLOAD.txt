@@ -1,0 +1,52 @@
+================================================================================
+FILES TO UPLOAD TO COLAB NOTEBOOK
+================================================================================
+
+YOU NEED 2 TYPES OF FILES:
+
+1. GOLD STANDARD FILE (Test Data with Ground Truth)
+   Location: data/test_20/{lang}/{lang}_{domain}_train_alltasks_test_20.jsonl
+   
+   Example:
+   ✅ data/test_20/eng/eng_restaurant_train_alltasks_test_20.jsonl
+
+2. PREDICTION FILE(S) (Your Model Predictions)
+   Location: experiments/{exp_dir}/subtask_1/_converted/pred_{lang}_{domain}.jsonl
+   
+   Examples:
+   ✅ experiments/exp3_pretrain_finetune_base_language_specific_eng_finetune/subtask_1/_converted/pred_eng_restaurant.jsonl
+   ✅ experiments/exp1_direct_finetune_base_language_specific_eng/subtask_1/_converted/pred_eng_restaurant.jsonl
+   ✅ experiments/exp2_pretrained_only_base_language_specific_eng/subtask_1/_converted/pred_eng_restaurant.jsonl
+
+================================================================================
+RECOMMENDED UPLOAD (Best Results):
+================================================================================
+
+Gold File:
+  data/test_20/eng/eng_restaurant_train_alltasks_test_20.jsonl
+
+Prediction File:
+  experiments/exp3_pretrain_finetune_base_language_specific_eng_finetune/subtask_1/_converted/pred_eng_restaurant.jsonl
+
+================================================================================
+FOR COMPARISON (All 3 Experiments):
+================================================================================
+
+Gold File (upload once):
+  data/test_20/eng/eng_restaurant_train_alltasks_test_20.jsonl
+
+Prediction Files (upload all 3):
+  1. experiments/exp1_direct_finetune_base_language_specific_eng/subtask_1/_converted/pred_eng_restaurant.jsonl
+  2. experiments/exp2_pretrained_only_base_language_specific_eng/subtask_1/_converted/pred_eng_restaurant.jsonl
+  3. experiments/exp3_pretrain_finetune_base_language_specific_eng_finetune/subtask_1/_converted/pred_eng_restaurant.jsonl
+
+================================================================================
+IMPORTANT NOTES:
+================================================================================
+
+✅ Gold and prediction files must be for the SAME language and domain
+✅ Prediction files must be from the "_converted" directory
+✅ If _converted directory doesn't exist, convert files first:
+   python evaluation/convert_predictions_to_eval_format.py experiments/{exp_dir}/subtask_1
+
+================================================================================

@@ -24,9 +24,12 @@ def generate_predictions_for_file(model, tokenizer, test_file, output_file, devi
     processed_data = []
     for record in test_data:
         text = record['Text']
-        # Extract aspects from Aspect_VA, Quadruplet, or Triplet
+        # Extract aspects from Aspect_VA, Quadruplet, Triplet, or direct 'Aspect' field (official test format)
         aspects = []
-        if 'Aspect_VA' in record:
+        if 'Aspect' in record and isinstance(record['Aspect'], list):
+            # Official test format: 'Aspect' is a direct list
+            aspects = record['Aspect']
+        elif 'Aspect_VA' in record:
             aspects = [item['Aspect'] for item in record.get('Aspect_VA', [])]
         elif 'Quadruplet' in record:
             aspects = [item['Aspect'] for item in record.get('Quadruplet', []) if item.get('Aspect') != 'NULL']
@@ -38,7 +41,9 @@ def generate_predictions_for_file(model, tokenizer, test_file, output_file, devi
             processed_data.append({
                 'Text': text,
                 'Aspect': aspect,
-                'ID': record['ID']
+                'ID': record['ID'],
+                'Valence': 5.0,  # Dummy value for inference (not used)
+                'Arousal': 5.0   # Dummy value for inference (not used)
             })
     
     if not processed_data:
@@ -85,7 +90,10 @@ def generate_predictions_for_file(model, tokenizer, test_file, output_file, devi
         
         # Extract aspects
         aspects = []
-        if 'Aspect_VA' in record:
+        if 'Aspect' in record and isinstance(record['Aspect'], list):
+            # Official test format: 'Aspect' is a direct list
+            aspects = record['Aspect']
+        elif 'Aspect_VA' in record:
             aspects = [item['Aspect'] for item in record.get('Aspect_VA', [])]
         elif 'Quadruplet' in record:
             aspects = [item['Aspect'] for item in record.get('Quadruplet', []) if item.get('Aspect') != 'NULL']

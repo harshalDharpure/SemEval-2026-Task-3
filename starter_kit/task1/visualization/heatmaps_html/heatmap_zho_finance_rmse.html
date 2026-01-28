@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_zho_finance_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Zho Finance</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.140)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (1.165)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">營收</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.6070</td>
+                    <td class="heatmap-cell" style="background-color: rgb(165, 174, 55);">0.4516</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 40);">0.5293</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">獲利</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 157, 20);">0.6402</td>
+                    <td class="heatmap-cell" style="background-color: rgb(153, 177, 61);">0.4183</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 40);">0.5292</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">評等展望</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.3887</td>
+                    <td class="heatmap-cell" style="background-color: rgb(87, 193, 93);">0.2474</td>
+                    <td class="heatmap-cell" style="background-color: rgb(114, 187, 79);">0.3181</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">新產品</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.4090</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.2812</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 74);">0.3451</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">研發成本</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(89, 193, 92);">0.2527</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 89);">0.2644</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 90);">0.2585</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">產品開發時程</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.2823</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 89);">0.2644</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 88);">0.2733</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">效能</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 19);">0.6744</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 50);">0.4786</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.5765</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">地緣政治</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">1.1650</td>
+                    <td class="heatmap-cell" style="background-color: rgb(50, 202, 110);">0.1524</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">0.6587</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">產品線</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(210, 163, 33);">0.5679</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.1396</td>
+                    <td class="heatmap-cell" style="background-color: rgb(128, 183, 73);">0.3538</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">稅後淨利</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.2968</td>
+                    <td class="heatmap-cell" style="background-color: rgb(89, 193, 92);">0.2526</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 87);">0.2747</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">全球經濟</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 143, 24);">0.7297</td>
+                    <td class="heatmap-cell" style="background-color: rgb(72, 197, 100);">0.2080</td>
+                    <td class="heatmap-cell" style="background-color: rgb(172, 173, 52);">0.4688</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_eng_restaurant_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Eng Restaurant</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.241)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (4.287)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">NULL</td>
+                    <td class="count">172</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">1.7262</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 64);">1.2675</td>
+                    <td class="heatmap-cell" style="background-color: rgb(168, 174, 54);">1.4968</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">food</td>
+                    <td class="count">55</td>
+                    <td class="heatmap-cell" style="background-color: rgb(185, 170, 45);">1.6703</td>
+                    <td class="heatmap-cell" style="background-color: rgb(137, 181, 69);">1.1763</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">1.4233</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">service</td>
+                    <td class="count">51</td>
+                    <td class="heatmap-cell" style="background-color: rgb(211, 163, 33);">1.9361</td>
+                    <td class="heatmap-cell" style="background-color: rgb(115, 187, 79);">0.9542</td>
+                    <td class="heatmap-cell" style="background-color: rgb(163, 175, 56);">1.4452</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">place</td>
+                    <td class="count">39</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 160, 26);">2.0922</td>
+                    <td class="heatmap-cell" style="background-color: rgb(118, 186, 77);">0.9900</td>
+                    <td class="heatmap-cell" style="background-color: rgb(172, 173, 51);">1.5411</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">restaurant</td>
+                    <td class="count">19</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 156, 19);">2.2409</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 87);">0.7742</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">1.5076</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">staff</td>
+                    <td class="count">10</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">1.9804</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">1.0606</td>
+                    <td class="heatmap-cell" style="background-color: rgb(170, 173, 52);">1.5205</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">decor</td>
+                    <td class="count">9</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 188, 83);">0.8781</td>
+                    <td class="heatmap-cell" style="background-color: rgb(86, 194, 93);">0.6534</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 88);">0.7657</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">menu</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 58);">1.4123</td>
+                    <td class="heatmap-cell" style="background-color: rgb(123, 185, 75);">1.0397</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">1.2260</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">sandwiches</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 132, 30);">2.8483</td>
+                    <td class="heatmap-cell" style="background-color: rgb(199, 166, 39);">1.8166</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 153, 19);">2.3325</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">fish</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 57);">1.4205</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">1.0541</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">1.2373</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">wine list</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(143, 180, 65);">1.2464</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 90);">0.7119</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.9792</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">atmosphere</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">1.1059</td>
+                    <td class="heatmap-cell" style="background-color: rgb(82, 195, 95);">0.6162</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.8611</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">rolls</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(138, 181, 68);">1.1916</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 88);">0.7697</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.9806</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">pizza</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">1.8743</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">1.3890</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 171, 47);">1.6316</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">sushi</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 143, 24);">2.5687</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">1.0553</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">1.8120</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">bagels</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">1.1718</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 82);">0.8996</td>
+                    <td class="heatmap-cell" style="background-color: rgb(123, 185, 75);">1.0357</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ambiance</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(112, 187, 81);">0.9207</td>
+                    <td class="heatmap-cell" style="background-color: rgb(87, 193, 92);">0.6693</td>
+                    <td class="heatmap-cell" style="background-color: rgb(99, 190, 87);">0.7950</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">waiter</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">2.7365</td>
+                    <td class="heatmap-cell" style="background-color: rgb(128, 183, 73);">1.0911</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">1.9138</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">spot</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(168, 174, 53);">1.4991</td>
+                    <td class="heatmap-cell" style="background-color: rgb(105, 189, 84);">0.8515</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">1.1753</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ambience</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">2.3840</td>
+                    <td class="heatmap-cell" style="background-color: rgb(104, 189, 84);">0.8382</td>
+                    <td class="heatmap-cell" style="background-color: rgb(179, 171, 48);">1.6111</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">manager</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 135, 28);">2.7902</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">1.4250</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">2.1076</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">portions</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">1.2900</td>
+                    <td class="heatmap-cell" style="background-color: rgb(101, 190, 86);">0.8135</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 74);">1.0518</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">pancakes</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">1.9550</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 21);">2.4105</td>
+                    <td class="heatmap-cell" style="background-color: rgb(235, 157, 21);">2.1828</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">indian food</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(96, 191, 88);">0.7593</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">1.0568</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 81);">0.9081</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">casa la femme</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">4.2874</td>
+                    <td class="heatmap-cell" style="background-color: rgb(175, 172, 50);">1.5686</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 129, 31);">2.9280</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">people</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 180, 65);">1.2527</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.8641</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">1.0584</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">hummus</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 58);">1.4126</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">1.1749</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">1.2937</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">sommelier</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(179, 171, 48);">1.6160</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.3626</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">1.4893</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">chinese food</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">1.3600</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 189, 83);">0.8720</td>
+                    <td class="heatmap-cell" style="background-color: rgb(131, 183, 71);">1.1160</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">meal</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">1.4304</td>
+                    <td class="heatmap-cell" style="background-color: rgb(163, 175, 56);">1.4531</td>
+                    <td class="heatmap-cell" style="background-color: rgb(162, 175, 56);">1.4417</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">server</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">1.3852</td>
+                    <td class="heatmap-cell" style="background-color: rgb(153, 177, 61);">1.3438</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.3645</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">dessert</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 92, 51);">3.8586</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">1.1578</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 23);">2.5082</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">sauce</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(122, 185, 76);">1.0292</td>
+                    <td class="heatmap-cell" style="background-color: rgb(103, 189, 85);">0.8331</td>
+                    <td class="heatmap-cell" style="background-color: rgb(113, 187, 80);">0.9312</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">crust</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">1.1072</td>
+                    <td class="heatmap-cell" style="background-color: rgb(86, 194, 93);">0.6531</td>
+                    <td class="heatmap-cell" style="background-color: rgb(108, 188, 83);">0.8802</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">drinks</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(138, 181, 68);">1.1880</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.9768</td>
+                    <td class="heatmap-cell" style="background-color: rgb(127, 184, 73);">1.0824</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">hostess</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 90, 52);">3.9254</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">1.0683</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 22);">2.4968</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">wait staff</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(90, 193, 91);">0.6951</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.2415</td>
+                    <td class="heatmap-cell" style="background-color: rgb(68, 198, 102);">0.4683</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">outdoor seating</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">1.5080</td>
+                    <td class="heatmap-cell" style="background-color: rgb(115, 187, 79);">0.9556</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">1.2318</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

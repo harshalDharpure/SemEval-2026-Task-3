@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_eng_laptop_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Eng Laptop</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.289)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (2.886)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">NULL</td>
+                    <td class="count">268</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 148, 21);">1.7103</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.0126</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">1.3615</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">laptop</td>
+                    <td class="count">81</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 23);">1.7462</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">1.0212</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">1.3837</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">keyboard</td>
+                    <td class="count">53</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 141, 25);">1.8278</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 65);">0.9419</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">1.3848</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">screen</td>
+                    <td class="count">42</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 144, 23);">1.7725</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 177, 59);">1.0155</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">1.3940</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">chromebook</td>
+                    <td class="count">38</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 19);">1.6369</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.9543</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">1.2956</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">battery life</td>
+                    <td class="count">34</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 30);">1.9833</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.0088</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.4961</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">computer</td>
+                    <td class="count">31</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 135, 28);">1.9264</td>
+                    <td class="heatmap-cell" style="background-color: rgb(165, 174, 55);">1.0754</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.5009</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">machine</td>
+                    <td class="count">25</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 159, 23);">1.5060</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">1.0050</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">1.2555</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">product</td>
+                    <td class="count">24</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 30);">1.9815</td>
+                    <td class="heatmap-cell" style="background-color: rgb(152, 178, 61);">0.9901</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">1.4858</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">trackpad</td>
+                    <td class="count">22</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 134, 29);">1.9408</td>
+                    <td class="heatmap-cell" style="background-color: rgb(127, 184, 73);">0.8269</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">1.3839</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">battery</td>
+                    <td class="count">19</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 133, 29);">1.9508</td>
+                    <td class="heatmap-cell" style="background-color: rgb(168, 174, 53);">1.0984</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 158, 22);">1.5246</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">display</td>
+                    <td class="count">18</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 143, 24);">1.7842</td>
+                    <td class="heatmap-cell" style="background-color: rgb(162, 175, 56);">1.0560</td>
+                    <td class="heatmap-cell" style="background-color: rgb(217, 162, 30);">1.4201</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">touchscreen</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 159, 24);">1.5052</td>
+                    <td class="heatmap-cell" style="background-color: rgb(173, 172, 51);">1.1288</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">1.3170</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">touch screen</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 140, 26);">1.8453</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">1.2539</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 157, 20);">1.5496</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">os</td>
+                    <td class="count">9</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 133, 29);">1.9540</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 82);">0.7118</td>
+                    <td class="heatmap-cell" style="background-color: rgb(204, 165, 36);">1.3329</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">hardware</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 93, 50);">2.5990</td>
+                    <td class="heatmap-cell" style="background-color: rgb(119, 186, 77);">0.7747</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 149, 21);">1.6869</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">touchpad</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 102, 46);">2.4575</td>
+                    <td class="heatmap-cell" style="background-color: rgb(138, 181, 68);">0.8966</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.6771</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">build</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 41);">1.2711</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 79);">0.7528</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.0119</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">asus</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 127, 33);">2.0574</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">1.0905</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 156, 18);">1.5739</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">keys</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(171, 173, 52);">1.1180</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.6465</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 182, 69);">0.8822</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">tablet</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 143, 24);">1.7914</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 182, 69);">0.8827</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">1.3371</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">backlit keyboard</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(235, 157, 21);">1.5398</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">1.2133</td>
+                    <td class="heatmap-cell" style="background-color: rgb(211, 163, 33);">1.3766</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">speakers</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 102, 46);">2.4608</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.4983</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 30);">1.9796</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">unit</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.5931</td>
+                    <td class="heatmap-cell" style="background-color: rgb(172, 173, 52);">1.1213</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">1.3572</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">apple</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 30);">1.9786</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.9719</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 160, 26);">1.4753</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">build quality</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(104, 189, 84);">0.6718</td>
+                    <td class="heatmap-cell" style="background-color: rgb(79, 195, 96);">0.5075</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 90);">0.5896</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">chromeos</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(228, 159, 24);">1.4933</td>
+                    <td class="heatmap-cell" style="background-color: rgb(113, 187, 80);">0.7350</td>
+                    <td class="heatmap-cell" style="background-color: rgb(171, 173, 52);">1.1142</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">amazon</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 129, 31);">2.0189</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 160, 25);">1.4784</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 23);">1.7486</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">chrome</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 156, 19);">1.5672</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 75);">0.8043</td>
+                    <td class="heatmap-cell" style="background-color: rgb(182, 170, 47);">1.1857</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">operating system</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.5898</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.9696</td>
+                    <td class="heatmap-cell" style="background-color: rgb(196, 167, 40);">1.2797</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">processor</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">1.4821</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">0.8176</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 49);">1.1499</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">lenovo</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">1.3580</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.8472</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">1.1026</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">bluetooth</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 115, 39);">2.2414</td>
+                    <td class="heatmap-cell" style="background-color: rgb(171, 173, 52);">1.1131</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.6772</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">device</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 133, 29);">1.9481</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.7618</td>
+                    <td class="heatmap-cell" style="background-color: rgb(207, 164, 34);">1.3550</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">screen resolution</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(214, 162, 31);">1.4013</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.8713</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 50);">1.1363</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ram</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 153, 19);">1.6231</td>
+                    <td class="heatmap-cell" style="background-color: rgb(114, 187, 79);">0.7434</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 170, 47);">1.1832</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">setup</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 156, 19);">1.5659</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 65);">0.9413</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">1.2536</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">power button</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 120, 36);">2.1658</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 75);">0.8048</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">1.4853</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">windows 10</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 139, 26);">1.8484</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.9116</td>
+                    <td class="heatmap-cell" style="background-color: rgb(211, 163, 33);">1.3800</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">wifi</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 31);">1.9906</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">0.8214</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">1.4060</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">item</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(204, 165, 36);">1.3319</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 65);">0.9422</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 50);">1.1371</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">hdd</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 177, 59);">1.0171</td>
+                    <td class="heatmap-cell" style="background-color: rgb(121, 185, 76);">0.7866</td>
+                    <td class="heatmap-cell" style="background-color: rgb(139, 181, 68);">0.9018</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">sound quality</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 140, 25);">1.8324</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">1.3084</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 156, 19);">1.5704</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">surface</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.8095</td>
+                    <td class="heatmap-cell" style="background-color: rgb(218, 162, 29);">1.4248</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 154, 18);">1.6172</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">acer</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(209, 164, 34);">1.3672</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 181, 67);">0.9088</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 50);">1.1380</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">shipping</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 156, 18);">1.5852</td>
+                    <td class="heatmap-cell" style="background-color: rgb(163, 175, 56);">1.0651</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">1.3251</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">model</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 131, 30);">1.9818</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">1.0481</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 158, 23);">1.5149</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">mouse pad</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 116, 38);">2.2346</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.7600</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.4973</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">set up</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">1.2924</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">1.1339</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">1.2131</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">graphics</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 158, 22);">1.5296</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">0.8178</td>
+                    <td class="heatmap-cell" style="background-color: rgb(180, 171, 48);">1.1737</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">retina display</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.8071</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">1.2415</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 158, 22);">1.5243</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">asus chromebook</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 129, 32);">2.0224</td>
+                    <td class="heatmap-cell" style="background-color: rgb(185, 170, 45);">1.2077</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 154, 18);">1.6150</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">speaker</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 117, 38);">2.2065</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.0075</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 154, 18);">1.6070</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">customer service</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">2.8858</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">1.2395</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 126, 33);">2.0627</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">headphones</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 98, 48);">2.5224</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.2887</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">1.4055</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">dvd drive</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(111, 188, 81);">0.7176</td>
+                    <td class="heatmap-cell" style="background-color: rgb(108, 188, 82);">0.7034</td>
+                    <td class="heatmap-cell" style="background-color: rgb(109, 188, 82);">0.7105</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">apps</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 134, 29);">1.9407</td>
+                    <td class="heatmap-cell" style="background-color: rgb(152, 178, 61);">0.9888</td>
+                    <td class="heatmap-cell" style="background-color: rgb(224, 160, 26);">1.4648</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">design</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 49);">1.1607</td>
+                    <td class="heatmap-cell" style="background-color: rgb(82, 195, 95);">0.5297</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.8452</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">body</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">1.3192</td>
+                    <td class="heatmap-cell" style="background-color: rgb(139, 181, 67);">0.9045</td>
+                    <td class="heatmap-cell" style="background-color: rgb(170, 173, 52);">1.1119</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">memory</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 148, 22);">1.7138</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">1.1026</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">1.4082</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">core m3</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 114, 39);">2.2571</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 54);">1.0861</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.6716</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">mousepad</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 125, 33);">2.0789</td>
+                    <td class="heatmap-cell" style="background-color: rgb(89, 193, 92);">0.5749</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">1.3269</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">webcam</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 133, 29);">1.9500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">1.2430</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.5965</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">track pad</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 160, 25);">1.4783</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.9683</td>
+                    <td class="heatmap-cell" style="background-color: rgb(187, 169, 44);">1.2233</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">storage</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(216, 162, 30);">1.4149</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">1.0111</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">1.2130</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">color</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">1.4340</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 189, 83);">0.6932</td>
+                    <td class="heatmap-cell" style="background-color: rgb(163, 175, 56);">1.0636</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">samsung chromebooks</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(189, 169, 43);">1.2344</td>
+                    <td class="heatmap-cell" style="background-color: rgb(92, 192, 90);">0.5929</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.9136</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

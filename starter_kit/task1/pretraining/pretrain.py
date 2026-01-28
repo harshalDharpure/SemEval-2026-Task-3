@@ -18,9 +18,15 @@ import csv
 from sklearn.metrics import mean_squared_error
 from datetime import datetime
 
-# Configuration
+# Configuration - Will be imported from model-specific config files
+# This is a base class, actual config imported from config_large.py or config_xl.py
+import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Default config (will be overridden by model-specific configs)
 class CFG:
-    model_name = "xlm-roberta-base"
+    model_name = None  # Must be set from model-specific config
     max_len = 192
     batch_size = 4
     epochs = 5
@@ -29,6 +35,7 @@ class CFG:
     fc_dropout = 0.3
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     seed = 42
+    use_float16 = True
 
 def set_seed(seed=42):
     """Set random seed for reproducibility"""
@@ -182,10 +189,12 @@ def process_data(jsonl_data):
     
     return processed
 
-def train_epoch(model, dataloader, criterion, optimizer, device):
-    """Train for one epoch"""
+def train_epoch(model, dataloader, criterion, optimizer, device, scaler=None):
+    """Train for one epoch with mixed precision"""
     model.train()
     total_loss = 0
+    use_amp = scaler is not None
+    
     for batch in tqdm(dataloader, desc="Training"):
         input_ids = batch['input_ids'].to(device)
         attention_mask = batch['attention_mask'].to(device)
@@ -193,14 +202,25 @@ def train_epoch(model, dataloader, criterion, optimizer, device):
         arousal = batch['arousal'].to(device)
         
         optimizer.zero_grad()
-        pred_valence, pred_arousal = model(input_ids, attention_mask)
         
-        loss_v = criterion(pred_valence, valence)
-        loss_a = criterion(pred_arousal, arousal)
-        loss = loss_v + loss_a
-        
-        loss.backward()
-        optimizer.step()
+        if use_amp:
+            with torch.cuda.amp.autocast():
+                pred_valence, pred_arousal = model(input_ids, attention_mask)
+                loss_v = criterion(pred_valence, valence)
+                loss_a = criterion(pred_arousal, arousal)
+                loss = loss_v + loss_a
+            
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            pred_valence, pred_arousal = model(input_ids, attention_mask)
+            loss_v = criterion(pred_valence, valence)
+            loss_a = criterion(pred_arousal, arousal)
+            loss = loss_v + loss_a
+            
+            loss.backward()
+            optimizer.step()
         
         total_loss += loss.item()
     
@@ -257,15 +277,9 @@ def main():
     # Update CFG
     CFG.model_name = args.model_name
     
-    # Adjust batch size for larger models (avoid matching 'xlm-*' as XL)
-    model_lc = args.model_name.lower()
-    is_xl_model = ("roberta-xl" in model_lc) or model_lc.endswith("-xl") or model_lc.endswith("_xl")
-    if is_xl_model or ('large' in model_lc):
-        if is_xl_model:
-            CFG.batch_size = 1  # XL models need very small batch size
-        else:
-            CFG.batch_size = 2  # Large models
-        print(f"Large/XL model detected, setting batch_size to {CFG.batch_size}")
+    # Batch size is set to 4 for all models (no reduction needed)
+    # Using float16 for memory efficiency
+    print(f"Using batch_size: {CFG.batch_size} with float16 mixed precision")
     
     # Create output directory
     os.makedirs(args.output_dir, exist_ok=True)
@@ -320,6 +334,14 @@ def main():
     # Initialize tokenizer and model
     tokenizer = AutoTokenizer.from_pretrained(CFG.model_name)
     model = VARoBERTaModel(CFG.model_name).to(CFG.device)
+    
+    # Use mixed precision training with float16
+    if CFG.use_float16 and CFG.device.type == 'cuda':
+        from torch.cuda.amp import GradScaler
+        scaler = GradScaler()
+        print("Using mixed precision training (float16)")
+    else:
+        scaler = None
     
     # Create datasets and dataloaders
     train_dataset = VADataset(train_data, tokenizer, CFG.max_len)
@@ -392,7 +414,7 @@ def main():
             print(f"\nEpoch {epoch+1}/{CFG.epochs}")
             log_file.write(f"\nEpoch {epoch+1}/{CFG.epochs} - {epoch_start.strftime('%Y-%m-%d %H:%M:%S')}\n")
             
-            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device)
+            train_loss = train_epoch(model, train_loader, criterion, optimizer, CFG.device, scaler)
             val_loss, val_rmse = validate(model, val_loader, criterion, CFG.device)
             
             epoch_time = (datetime.now() - epoch_start).total_seconds()

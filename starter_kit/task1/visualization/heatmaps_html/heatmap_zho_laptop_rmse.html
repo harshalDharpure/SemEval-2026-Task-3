@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_zho_laptop_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Zho Laptop</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.120)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (1.942)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">筆電</td>
+                    <td class="count">89</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 144, 24);">1.1629</td>
+                    <td class="heatmap-cell" style="background-color: rgb(187, 169, 44);">0.7738</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">0.9684</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">價格</td>
+                    <td class="count">65</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 141, 25);">1.2016</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.6281</td>
+                    <td class="heatmap-cell" style="background-color: rgb(217, 162, 30);">0.9149</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">規格</td>
+                    <td class="count">56</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">0.9616</td>
+                    <td class="heatmap-cell" style="background-color: rgb(182, 170, 47);">0.7500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8558</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">效能</td>
+                    <td class="count">55</td>
+                    <td class="heatmap-cell" style="background-color: rgb(223, 160, 27);">0.9417</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 50);">0.7155</td>
+                    <td class="heatmap-cell" style="background-color: rgb(199, 166, 39);">0.8286</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">重量</td>
+                    <td class="count">37</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 153, 19);">1.0612</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 167, 40);">0.8197</td>
+                    <td class="heatmap-cell" style="background-color: rgb(223, 160, 27);">0.9404</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">螢幕</td>
+                    <td class="count">31</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">1.2365</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 54);">0.6770</td>
+                    <td class="heatmap-cell" style="background-color: rgb(226, 159, 25);">0.9567</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">CP值</td>
+                    <td class="count">21</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 20);">1.0762</td>
+                    <td class="heatmap-cell" style="background-color: rgb(185, 169, 45);">0.7673</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">0.9217</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">外觀</td>
+                    <td class="count">19</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 144, 24);">1.1616</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">0.6913</td>
+                    <td class="heatmap-cell" style="background-color: rgb(220, 161, 28);">0.9264</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">電競筆電</td>
+                    <td class="count">17</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 124, 34);">1.3903</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">0.5648</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 158, 23);">0.9775</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">散熱</td>
+                    <td class="count">16</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 148, 21);">1.1128</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5854</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">0.8491</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">外型</td>
+                    <td class="count">14</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.6215</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.5632</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">0.5923</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">設計</td>
+                    <td class="count">12</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 22);">1.1352</td>
+                    <td class="heatmap-cell" style="background-color: rgb(165, 174, 55);">0.6745</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9049</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">續航力</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 136, 28);">1.2558</td>
+                    <td class="heatmap-cell" style="background-color: rgb(172, 173, 52);">0.7031</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 158, 23);">0.9794</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鍵盤</td>
+                    <td class="count">10</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 112, 40);">1.5215</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 62);">0.6068</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 153, 19);">1.0642</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">續航</td>
+                    <td class="count">9</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">0.8707</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 64);">0.5809</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 49);">0.7258</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">記憶體</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 101, 46);">1.6496</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">0.5400</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.0948</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">價錢</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 139, 26);">1.2155</td>
+                    <td class="heatmap-cell" style="background-color: rgb(109, 188, 82);">0.4129</td>
+                    <td class="heatmap-cell" style="background-color: rgb(196, 167, 40);">0.8142</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">CPU</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.1835</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.5340</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8587</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">顏色</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(177, 172, 49);">0.7262</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5844</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">0.6553</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">售價</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.9509</td>
+                    <td class="heatmap-cell" style="background-color: rgb(131, 183, 71);">0.5142</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 49);">0.7326</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">雙螢幕</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(222, 161, 28);">0.9353</td>
+                    <td class="heatmap-cell" style="background-color: rgb(88, 193, 92);">0.3160</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.6256</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">OLED</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.1505</td>
+                    <td class="heatmap-cell" style="background-color: rgb(187, 169, 44);">0.7754</td>
+                    <td class="heatmap-cell" style="background-color: rgb(228, 159, 25);">0.9630</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">造型</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.1202</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">0.5401</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 91);">0.3301</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">處理器</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 130, 31);">1.3177</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 188, 83);">0.4053</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8615</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">筆電效能</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 19);">1.0693</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 140, 25);">1.2045</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 22);">1.1369</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">厚度</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 23);">1.1442</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">0.7979</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">0.9710</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">顯卡</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 141, 25);">1.1988</td>
+                    <td class="heatmap-cell" style="background-color: rgb(115, 187, 79);">0.4403</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 167, 40);">0.8196</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">性能</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 157, 20);">1.0098</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 75);">0.4830</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 171, 47);">0.7464</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">青色的i5+4050</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9044</td>
+                    <td class="heatmap-cell" style="background-color: rgb(214, 162, 31);">0.9018</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9031</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">聯想的筆電</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.1530</td>
+                    <td class="heatmap-cell" style="background-color: rgb(132, 183, 71);">0.5188</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8359</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">UX5304</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 159, 24);">0.9727</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.3991</td>
+                    <td class="heatmap-cell" style="background-color: rgb(168, 174, 54);">0.6859</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">ROG</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8585</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.4514</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">0.6549</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">品質</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0414</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">0.7879</td>
+                    <td class="heatmap-cell" style="background-color: rgb(217, 162, 30);">0.9146</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">AI筆電</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 115, 39);">1.4925</td>
+                    <td class="heatmap-cell" style="background-color: rgb(119, 186, 77);">0.4585</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 158, 23);">0.9755</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">vivobook</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8620</td>
+                    <td class="heatmap-cell" style="background-color: rgb(119, 186, 77);">0.4580</td>
+                    <td class="heatmap-cell" style="background-color: rgb(162, 175, 56);">0.6600</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">品管</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 82, 56);">1.8691</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 157, 21);">0.9993</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 120, 36);">1.4342</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">電池</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(137, 181, 68);">0.5443</td>
+                    <td class="heatmap-cell" style="background-color: rgb(78, 196, 97);">0.2704</td>
+                    <td class="heatmap-cell" style="background-color: rgb(108, 188, 83);">0.4073</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">MSITitanGT77HX</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">1.9425</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 88);">0.3587</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.1506</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">輕薄筆電</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(162, 175, 56);">0.6581</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.4017</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.5299</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">小筆電</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">1.2426</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 178, 63);">0.5961</td>
+                    <td class="heatmap-cell" style="background-color: rgb(218, 161, 29);">0.9194</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">風扇噪音</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 85, 55);">1.8354</td>
+                    <td class="heatmap-cell" style="background-color: rgb(143, 180, 65);">0.5711</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 140, 25);">1.2033</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">MSI</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 180, 65);">0.5753</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">0.6361</td>
+                    <td class="heatmap-cell" style="background-color: rgb(150, 178, 62);">0.6057</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">Zenbook</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(222, 161, 27);">0.9357</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 49);">0.7322</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8339</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">聯想</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 94, 50);">1.7297</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">0.5651</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.1474</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">筆電造型</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8631</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.5615</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">0.7123</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">PD充電</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(228, 159, 25);">0.9638</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 50);">0.7217</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">0.8428</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">價位</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.0831</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">0.8437</td>
+                    <td class="heatmap-cell" style="background-color: rgb(228, 159, 25);">0.9634</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">外型設計</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(143, 180, 65);">0.5723</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 62);">0.6087</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 63);">0.5905</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">LG</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">1.2450</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">0.9235</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.0843</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">FA507NU</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.1888</td>
+                    <td class="heatmap-cell" style="background-color: rgb(194, 167, 41);">0.8071</td>
+                    <td class="heatmap-cell" style="background-color: rgb(235, 157, 21);">0.9980</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">觸控板尺吋</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 94, 50);">1.7313</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 64);">0.5886</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 144, 23);">1.1600</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">定價</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 94, 50);">1.7373</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.5634</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.1503</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">chromebook</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">0.8419</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">0.6838</td>
+                    <td class="heatmap-cell" style="background-color: rgb(184, 170, 46);">0.7628</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">機種</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">0.9695</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 90);">0.3387</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">0.6541</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">配備</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 139, 26);">1.2241</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 158, 23);">0.9769</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 149, 21);">1.1005</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">筆電架</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 153, 19);">1.0571</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.4492</td>
+                    <td class="heatmap-cell" style="background-color: rgb(182, 170, 47);">0.7531</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">新機種</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(216, 162, 30);">0.9073</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.5576</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 49);">0.7325</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

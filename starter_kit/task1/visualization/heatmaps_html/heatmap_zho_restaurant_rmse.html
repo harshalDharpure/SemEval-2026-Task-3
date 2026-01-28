@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heatmap - heatmap_zho_restaurant_rmse</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .aspect {
+            font-weight: bold;
+            color: #333;
+        }
+        .count {
+            text-align: center;
+            color: #666;
+        }
+        .heatmap-cell {
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            min-width: 100px;
+        }
+        .legend {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        .legend-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .legend-scale {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-color {
+            width: 30px;
+            height: 20px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Heatmap: Zho Restaurant</h1>
+        
+        <div class="legend">
+            <div class="legend-title">Color Scale (RMSE):</div>
+            <div class="legend-scale">
+                <span>Low (0.000)</span>
+                <div class="legend-color" style="background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);"></div>
+                <span>High (2.151)</span>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspect Category</th>
+                    <th>Sample Count</th>
+                    <th>Valence RMSE</th>
+                    <th>Arousal RMSE</th>
+                    <th>Average RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td class="aspect">口感</td>
+                    <td class="count">41</td>
+                    <td class="heatmap-cell" style="background-color: rgb(230, 158, 23);">1.0084</td>
+                    <td class="heatmap-cell" style="background-color: rgb(153, 177, 61);">0.5884</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">0.7984</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">NULL</td>
+                    <td class="count">35</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.0030</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">0.6636</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">0.8333</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">味道</td>
+                    <td class="count">27</td>
+                    <td class="heatmap-cell" style="background-color: rgb(221, 161, 28);">0.9592</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">0.6996</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 166, 39);">0.8294</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">價格</td>
+                    <td class="count">22</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">0.9446</td>
+                    <td class="heatmap-cell" style="background-color: rgb(159, 176, 58);">0.6194</td>
+                    <td class="heatmap-cell" style="background-color: rgb(189, 169, 43);">0.7820</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">湯頭</td>
+                    <td class="count">20</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">0.9497</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">0.5587</td>
+                    <td class="heatmap-cell" style="background-color: rgb(184, 170, 46);">0.7542</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">份量</td>
+                    <td class="count">20</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8769</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5487</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 50);">0.7128</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">餐點</td>
+                    <td class="count">20</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 167, 41);">0.8067</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 177, 59);">0.6018</td>
+                    <td class="heatmap-cell" style="background-color: rgb(175, 172, 50);">0.7043</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">肉</td>
+                    <td class="count">18</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 158, 22);">1.0224</td>
+                    <td class="heatmap-cell" style="background-color: rgb(177, 172, 49);">0.7167</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8695</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">服務</td>
+                    <td class="count">16</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 144, 23);">1.2260</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 57);">0.6266</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9263</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">雞肉</td>
+                    <td class="count">15</td>
+                    <td class="heatmap-cell" style="background-color: rgb(218, 162, 29);">0.9406</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 63);">0.5566</td>
+                    <td class="heatmap-cell" style="background-color: rgb(183, 170, 46);">0.7486</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">肉質</td>
+                    <td class="count">14</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 166, 39);">0.8297</td>
+                    <td class="heatmap-cell" style="background-color: rgb(115, 187, 79);">0.3791</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 177, 59);">0.6044</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">口味</td>
+                    <td class="count">12</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">0.8593</td>
+                    <td class="heatmap-cell" style="background-color: rgb(159, 176, 58);">0.6223</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 170, 47);">0.7408</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">調味</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8419</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5953</td>
+                    <td class="heatmap-cell" style="background-color: rgb(177, 171, 49);">0.7186</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">湯</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 128, 32);">1.4449</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 62);">0.5768</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 158, 23);">1.0108</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">料</td>
+                    <td class="count">11</td>
+                    <td class="heatmap-cell" style="background-color: rgb(199, 166, 38);">0.8380</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.4809</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 54);">0.6595</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">炒飯</td>
+                    <td class="count">10</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">0.9894</td>
+                    <td class="heatmap-cell" style="background-color: rgb(185, 169, 45);">0.7634</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8764</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">裝潢</td>
+                    <td class="count">9</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5954</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5900</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5927</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">環境</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(222, 161, 28);">0.9614</td>
+                    <td class="heatmap-cell" style="background-color: rgb(173, 173, 51);">0.6939</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 167, 39);">0.8277</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">座位</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(194, 167, 41);">0.8097</td>
+                    <td class="heatmap-cell" style="background-color: rgb(199, 166, 39);">0.8365</td>
+                    <td class="heatmap-cell" style="background-color: rgb(196, 167, 40);">0.8231</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">整體</td>
+                    <td class="count">8</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.9127</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4882</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">0.7004</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">布丁</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">1.3240</td>
+                    <td class="heatmap-cell" style="background-color: rgb(227, 159, 25);">0.9884</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 21);">1.1562</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">生魚片</td>
+                    <td class="count">7</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">0.7892</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 82);">0.3506</td>
+                    <td class="heatmap-cell" style="background-color: rgb(150, 178, 62);">0.5699</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">大腸</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(219, 161, 29);">0.9448</td>
+                    <td class="heatmap-cell" style="background-color: rgb(172, 173, 52);">0.6882</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 40);">0.8165</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">麵條</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(162, 175, 56);">0.6363</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5990</td>
+                    <td class="heatmap-cell" style="background-color: rgb(159, 176, 58);">0.6176</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">菜色</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.2612</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 176, 57);">0.6231</td>
+                    <td class="heatmap-cell" style="background-color: rgb(218, 161, 29);">0.9422</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鳳爪</td>
+                    <td class="count">6</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4912</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4887</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4899</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">草莓</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(209, 164, 34);">0.8905</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.5632</td>
+                    <td class="heatmap-cell" style="background-color: rgb(179, 171, 48);">0.7269</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">起司</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 125, 33);">1.4816</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 40);">0.8175</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.1495</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">店</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 116, 38);">1.6051</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">0.7888</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 146, 22);">1.1969</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">麵</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(190, 168, 43);">0.7871</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 65);">0.5406</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">0.6639</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">炒米粉</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 149, 21);">1.1674</td>
+                    <td class="heatmap-cell" style="background-color: rgb(175, 172, 50);">0.7071</td>
+                    <td class="heatmap-cell" style="background-color: rgb(217, 162, 30);">0.9373</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鴨肉</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5510</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4879</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 67);">0.5194</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">氛圍</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(161, 175, 57);">0.6291</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.4587</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 64);">0.5439</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">豆腐</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(211, 163, 33);">0.9034</td>
+                    <td class="heatmap-cell" style="background-color: rgb(216, 162, 30);">0.9293</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.9164</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蝦子</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 157, 20);">1.0512</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 48);">0.7249</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">0.8881</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">魚肉</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(152, 177, 61);">0.5835</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5477</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.5656</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">壽司</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8462</td>
+                    <td class="heatmap-cell" style="background-color: rgb(131, 183, 71);">0.4660</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 55);">0.6561</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">麵包</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 154, 18);">1.0902</td>
+                    <td class="heatmap-cell" style="background-color: rgb(184, 170, 46);">0.7568</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9235</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">米粒</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(167, 174, 54);">0.6655</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 89);">0.2613</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.4634</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">米飯</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(218, 161, 29);">0.9443</td>
+                    <td class="heatmap-cell" style="background-color: rgb(191, 168, 42);">0.7971</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8707</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">麵體</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.2977</td>
+                    <td class="heatmap-cell" style="background-color: rgb(113, 187, 80);">0.3708</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 189, 83);">0.3342</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">肉燥</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">0.8299</td>
+                    <td class="heatmap-cell" style="background-color: rgb(170, 173, 52);">0.6801</td>
+                    <td class="heatmap-cell" style="background-color: rgb(184, 170, 46);">0.7550</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蛋餅</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 157, 20);">1.0440</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 62);">0.5672</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 168, 41);">0.8056</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">上菜速度</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(169, 173, 53);">0.6731</td>
+                    <td class="heatmap-cell" style="background-color: rgb(133, 182, 70);">0.4757</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 62);">0.5744</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">餐廳環境</td>
+                    <td class="count">5</td>
+                    <td class="heatmap-cell" style="background-color: rgb(170, 173, 53);">0.6771</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.4843</td>
+                    <td class="heatmap-cell" style="background-color: rgb(152, 178, 61);">0.5807</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">叉燒</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 64);">0.5543</td>
+                    <td class="heatmap-cell" style="background-color: rgb(136, 181, 69);">0.4930</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.5237</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">炸雞</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.2115</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.5175</td>
+                    <td class="heatmap-cell" style="background-color: rgb(204, 165, 36);">0.8645</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">CP值</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.2148</td>
+                    <td class="heatmap-cell" style="background-color: rgb(220, 161, 28);">0.9520</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0834</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">滋味</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5980</td>
+                    <td class="heatmap-cell" style="background-color: rgb(139, 181, 67);">0.5113</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 64);">0.5547</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">停車</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 100, 47);">1.8241</td>
+                    <td class="heatmap-cell" style="background-color: rgb(209, 164, 34);">0.8938</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 134, 29);">1.3589</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">豬排</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(231, 76, 60);">2.1511</td>
+                    <td class="heatmap-cell" style="background-color: rgb(223, 160, 27);">0.9667</td>
+                    <td class="heatmap-cell" style="background-color: rgb(237, 120, 36);">1.5589</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">湯品</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 156, 18);">1.0697</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 50);">0.7131</td>
+                    <td class="heatmap-cell" style="background-color: rgb(209, 164, 34);">0.8914</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">白斬雞</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 154, 18);">1.1004</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 170, 47);">0.7406</td>
+                    <td class="heatmap-cell" style="background-color: rgb(214, 162, 31);">0.9205</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">椒麻雞</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0762</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 170, 47);">0.7395</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">0.9079</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">調酒</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">0.8540</td>
+                    <td class="heatmap-cell" style="background-color: rgb(101, 190, 86);">0.3016</td>
+                    <td class="heatmap-cell" style="background-color: rgb(151, 178, 61);">0.5778</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">外皮</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(221, 161, 28);">0.9580</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4890</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 49);">0.7235</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">高麗菜</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(85, 194, 93);">0.2155</td>
+                    <td class="heatmap-cell" style="background-color: rgb(132, 182, 71);">0.4706</td>
+                    <td class="heatmap-cell" style="background-color: rgb(108, 188, 82);">0.3430</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">配菜</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 152, 20);">1.1284</td>
+                    <td class="heatmap-cell" style="background-color: rgb(157, 176, 59);">0.6065</td>
+                    <td class="heatmap-cell" style="background-color: rgb(204, 165, 36);">0.8675</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">薯條</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(170, 173, 53);">0.6778</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 90);">0.2500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.4639</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">醬</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.5656</td>
+                    <td class="heatmap-cell" style="background-color: rgb(160, 175, 57);">0.6276</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 60);">0.5966</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">櫻桃鴨腿</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(150, 178, 62);">0.5714</td>
+                    <td class="heatmap-cell" style="background-color: rgb(133, 182, 70);">0.4785</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">0.5249</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">甜點</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(239, 132, 30);">1.3898</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">0.5590</td>
+                    <td class="heatmap-cell" style="background-color: rgb(224, 160, 26);">0.9744</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">馬鈴薯</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 167, 40);">0.8245</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 69);">0.4872</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 55);">0.6558</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">食材</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 55);">0.6552</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 79);">0.3829</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 67);">0.5190</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">松阪豬</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(223, 160, 27);">0.9697</td>
+                    <td class="heatmap-cell" style="background-color: rgb(88, 193, 92);">0.2325</td>
+                    <td class="heatmap-cell" style="background-color: rgb(156, 177, 59);">0.6011</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蒸蛋</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 21);">1.1529</td>
+                    <td class="heatmap-cell" style="background-color: rgb(132, 182, 71);">0.4709</td>
+                    <td class="heatmap-cell" style="background-color: rgb(194, 167, 41);">0.8119</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">油雞</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 143, 24);">1.2461</td>
+                    <td class="heatmap-cell" style="background-color: rgb(125, 184, 74);">0.4364</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8413</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">豬腳</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 168, 41);">0.8041</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.4859</td>
+                    <td class="heatmap-cell" style="background-color: rgb(164, 175, 56);">0.6450</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鍋貼</td>
+                    <td class="count">4</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 156, 18);">1.0751</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 64);">0.5449</td>
+                    <td class="heatmap-cell" style="background-color: rgb(194, 167, 41);">0.8100</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">服務人員</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 140, 26);">1.2818</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.9825</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.1321</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">油豆腐</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 156, 18);">1.0680</td>
+                    <td class="heatmap-cell" style="background-color: rgb(106, 189, 83);">0.3314</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">0.6997</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鹹度</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(147, 179, 63);">0.5552</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 179, 65);">0.5401</td>
+                    <td class="heatmap-cell" style="background-color: rgb(146, 179, 64);">0.5476</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">老闆</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(238, 156, 19);">1.0534</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">0.7696</td>
+                    <td class="heatmap-cell" style="background-color: rgb(212, 163, 32);">0.9115</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">湯頭味道</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.9811</td>
+                    <td class="heatmap-cell" style="background-color: rgb(188, 169, 44);">0.7758</td>
+                    <td class="heatmap-cell" style="background-color: rgb(206, 164, 35);">0.8785</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">檸檬塔</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(229, 159, 24);">1.0015</td>
+                    <td class="heatmap-cell" style="background-color: rgb(197, 166, 39);">0.8297</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.9156</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">交通</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.4622</td>
+                    <td class="heatmap-cell" style="background-color: rgb(84, 194, 94);">0.2093</td>
+                    <td class="heatmap-cell" style="background-color: rgb(107, 189, 83);">0.3357</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">臭豆腐</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 137, 27);">1.3257</td>
+                    <td class="heatmap-cell" style="background-color: rgb(198, 166, 39);">0.8345</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0801</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">冷麵</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 115, 39);">1.6219</td>
+                    <td class="heatmap-cell" style="background-color: rgb(126, 184, 74);">0.4379</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 158, 22);">1.0299</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">豆乾肉絲</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(130, 183, 72);">0.4587</td>
+                    <td class="heatmap-cell" style="background-color: rgb(105, 189, 84);">0.3227</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.3907</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">空間</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(205, 165, 36);">0.8698</td>
+                    <td class="heatmap-cell" style="background-color: rgb(174, 172, 51);">0.7003</td>
+                    <td class="heatmap-cell" style="background-color: rgb(189, 168, 43);">0.7851</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">白飯</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(202, 165, 37);">0.8547</td>
+                    <td class="heatmap-cell" style="background-color: rgb(191, 168, 43);">0.7920</td>
+                    <td class="heatmap-cell" style="background-color: rgb(196, 167, 40);">0.8233</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">醬汁</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 145, 23);">1.2167</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 171, 47);">0.7372</td>
+                    <td class="heatmap-cell" style="background-color: rgb(224, 160, 26);">0.9769</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">肉汁</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(189, 168, 43);">0.7856</td>
+                    <td class="heatmap-cell" style="background-color: rgb(84, 194, 94);">0.2093</td>
+                    <td class="heatmap-cell" style="background-color: rgb(137, 181, 69);">0.4974</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">粥</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(186, 169, 45);">0.7667</td>
+                    <td class="heatmap-cell" style="background-color: rgb(182, 170, 46);">0.7474</td>
+                    <td class="heatmap-cell" style="background-color: rgb(184, 170, 46);">0.7570</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">餐廳</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(236, 109, 42);">1.6958</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5951</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 150, 20);">1.1455</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">風味</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(144, 179, 65);">0.5397</td>
+                    <td class="heatmap-cell" style="background-color: rgb(183, 170, 46);">0.7500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(164, 175, 56);">0.6448</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">螺旋蛋</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(235, 157, 21);">1.0355</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9265</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.9810</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">抹茶歐蕾</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(163, 175, 56);">0.6432</td>
+                    <td class="heatmap-cell" style="background-color: rgb(105, 189, 84);">0.3227</td>
+                    <td class="heatmap-cell" style="background-color: rgb(134, 182, 70);">0.4830</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">料理</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(215, 162, 31);">0.9231</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5951</td>
+                    <td class="heatmap-cell" style="background-color: rgb(185, 170, 45);">0.7591</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">海鮮</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(135, 182, 70);">0.4867</td>
+                    <td class="heatmap-cell" style="background-color: rgb(149, 178, 63);">0.5655</td>
+                    <td class="heatmap-cell" style="background-color: rgb(142, 180, 66);">0.5261</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">香菇</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(158, 176, 58);">0.6139</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 168, 41);">0.8061</td>
+                    <td class="heatmap-cell" style="background-color: rgb(176, 172, 50);">0.7100</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">餅皮</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 48);">0.7260</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.3922</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">0.5591</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">烏龍麵</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(121, 185, 76);">0.4138</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 81);">0.3536</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 79);">0.3837</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">麵衣</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 78);">0.3858</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.3922</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.3890</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">魷魚</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(158, 176, 58);">0.6146</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 158, 22);">1.0233</td>
+                    <td class="heatmap-cell" style="background-color: rgb(195, 167, 40);">0.8189</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">芋泥</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(234, 157, 21);">1.0314</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 158, 22);">1.0206</td>
+                    <td class="heatmap-cell" style="background-color: rgb(233, 158, 22);">1.0260</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">酸辣湯</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(193, 168, 41);">0.8054</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 181, 67);">0.5150</td>
+                    <td class="heatmap-cell" style="background-color: rgb(166, 174, 54);">0.6602</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">牛肉</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0850</td>
+                    <td class="heatmap-cell" style="background-color: rgb(183, 170, 46);">0.7482</td>
+                    <td class="heatmap-cell" style="background-color: rgb(213, 163, 32);">0.9166</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">魚</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 181, 67);">0.5149</td>
+                    <td class="heatmap-cell" style="background-color: rgb(108, 188, 82);">0.3412</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 75);">0.4280</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">牛排</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 88, 53);">1.9783</td>
+                    <td class="heatmap-cell" style="background-color: rgb(101, 190, 86);">0.3035</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.1409</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">茶碗蒸</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(240, 142, 25);">1.2600</td>
+                    <td class="heatmap-cell" style="background-color: rgb(89, 193, 91);">0.2385</td>
+                    <td class="heatmap-cell" style="background-color: rgb(183, 170, 46);">0.7493</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">排骨</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(216, 162, 30);">0.9313</td>
+                    <td class="heatmap-cell" style="background-color: rgb(200, 166, 38);">0.8450</td>
+                    <td class="heatmap-cell" style="background-color: rgb(208, 164, 34);">0.8881</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">梅干扣肉</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(225, 160, 26);">0.9773</td>
+                    <td class="heatmap-cell" style="background-color: rgb(140, 180, 67);">0.5168</td>
+                    <td class="heatmap-cell" style="background-color: rgb(182, 170, 47);">0.7471</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">態度</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(155, 177, 59);">0.6004</td>
+                    <td class="heatmap-cell" style="background-color: rgb(76, 196, 98);">0.1691</td>
+                    <td class="heatmap-cell" style="background-color: rgb(116, 186, 79);">0.3847</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">菜</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(241, 147, 22);">1.1845</td>
+                    <td class="heatmap-cell" style="background-color: rgb(100, 190, 86);">0.2983</td>
+                    <td class="heatmap-cell" style="background-color: rgb(181, 170, 47);">0.7414</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">燙青菜</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(175, 172, 50);">0.7068</td>
+                    <td class="heatmap-cell" style="background-color: rgb(133, 182, 70);">0.4787</td>
+                    <td class="heatmap-cell" style="background-color: rgb(154, 177, 60);">0.5928</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蒸餃</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(203, 165, 37);">0.8600</td>
+                    <td class="heatmap-cell" style="background-color: rgb(46, 204, 113);">0.0000</td>
+                    <td class="heatmap-cell" style="background-color: rgb(124, 184, 75);">0.4300</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">炒水蓮</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(178, 171, 48);">0.7261</td>
+                    <td class="heatmap-cell" style="background-color: rgb(117, 186, 78);">0.3922</td>
+                    <td class="heatmap-cell" style="background-color: rgb(148, 179, 63);">0.5592</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">唐揚雞</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(191, 168, 42);">0.7935</td>
+                    <td class="heatmap-cell" style="background-color: rgb(91, 192, 90);">0.2500</td>
+                    <td class="heatmap-cell" style="background-color: rgb(141, 180, 66);">0.5217</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蝦仁</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(121, 185, 76);">0.4138</td>
+                    <td class="heatmap-cell" style="background-color: rgb(73, 197, 99);">0.1515</td>
+                    <td class="heatmap-cell" style="background-color: rgb(97, 191, 88);">0.2827</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">蝦棗</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(192, 168, 42);">0.8021</td>
+                    <td class="heatmap-cell" style="background-color: rgb(84, 194, 94);">0.2093</td>
+                    <td class="heatmap-cell" style="background-color: rgb(138, 181, 68);">0.5057</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">粉腸</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(145, 179, 65);">0.5420</td>
+                    <td class="heatmap-cell" style="background-color: rgb(76, 196, 98);">0.1691</td>
+                    <td class="heatmap-cell" style="background-color: rgb(111, 188, 81);">0.3556</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">小管</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(93, 192, 90);">0.2594</td>
+                    <td class="heatmap-cell" style="background-color: rgb(75, 196, 99);">0.1584</td>
+                    <td class="heatmap-cell" style="background-color: rgb(84, 194, 94);">0.2089</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">出餐</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.1425</td>
+                    <td class="heatmap-cell" style="background-color: rgb(110, 188, 81);">0.3539</td>
+                    <td class="heatmap-cell" style="background-color: rgb(183, 170, 46);">0.7482</td>
+                </tr>
+
+                <tr>
+                    <td class="aspect">鮮肉蒸餃</td>
+                    <td class="count">3</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 151, 20);">1.1385</td>
+                    <td class="heatmap-cell" style="background-color: rgb(232, 158, 22);">1.0209</td>
+                    <td class="heatmap-cell" style="background-color: rgb(242, 155, 18);">1.0797</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
