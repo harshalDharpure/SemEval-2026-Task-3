@@ -89,16 +89,31 @@ def gold_records_from_file(gold_file):
 
 
 def preds_from_file(pred_file):
-    """Extract predictions: {(id, aspect): (valence, arousal)}"""
+    """Extract predictions: {(id, aspect): (valence, arousal)}.
+    Supports both: (1) flat records with id, aspect, valence, arousal,
+    (2) gold-like records with ID and Aspect_VA list of {Aspect, VA}."""
     preds = {}
     for record in load_jsonl(pred_file):
         id_ = record.get("id") or record.get("ID")
         aspect = record.get("aspect") or record.get("Aspect")
         v = record.get("valence")
         a = record.get("arousal")
-        if id_ is None or aspect is None or v is None or a is None:
+        if v is not None and a is not None and id_ is not None and aspect is not None:
+            preds[(id_, aspect)] = (float(v), float(a))
             continue
-        preds[(id_, aspect)] = (float(v), float(a))
+        # Gold-like format: ID + Aspect_VA list
+        aspect_list = record.get("Aspect_VA", []) or record.get("Quadruplet", [])
+        if id_ is None or not aspect_list:
+            continue
+        for item in aspect_list:
+            asp = item.get("Aspect") or item.get("Category") or "UNKNOWN"
+            va_str = item.get("VA", "")
+            try:
+                vv, aa = parse_va_string(va_str)
+                if vv is not None and aa is not None:
+                    preds[(id_, asp)] = (float(vv), float(aa))
+            except Exception:
+                continue
     return preds
 
 
